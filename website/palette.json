@@ -1,0 +1,269 @@
+{
+ "pairs": [
+  {
+   "name": "light: text on page",
+   "fg": "#111827",
+   "bg": "#f5f7fa",
+   "kind": "text"
+  },
+  {
+   "name": "light: text2 on page",
+   "fg": "#4b5565",
+   "bg": "#f5f7fa",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted on page",
+   "fg": "#5d6577",
+   "bg": "#f5f7fa",
+   "kind": "text"
+  },
+  {
+   "name": "light: accent_text on page",
+   "fg": "#962a5b",
+   "bg": "#f5f7fa",
+   "kind": "text"
+  },
+  {
+   "name": "light: accent on page",
+   "fg": "#c4467c",
+   "bg": "#f5f7fa",
+   "kind": "ui"
+  },
+  {
+   "name": "light: ink on page",
+   "fg": "#374151",
+   "bg": "#f5f7fa",
+   "kind": "ui"
+  },
+  {
+   "name": "light: text on card",
+   "fg": "#111827",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light: text2 on card",
+   "fg": "#4b5565",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted on card",
+   "fg": "#5d6577",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light: accent_text on card",
+   "fg": "#962a5b",
+   "bg": "#ffffff",
+   "kind": "text"
+  },
+  {
+   "name": "light: accent on card",
+   "fg": "#c4467c",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light: ink on card",
+   "fg": "#374151",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "light: text on raised",
+   "fg": "#111827",
+   "bg": "#eceff4",
+   "kind": "text"
+  },
+  {
+   "name": "light: text2 on raised",
+   "fg": "#4b5565",
+   "bg": "#eceff4",
+   "kind": "text"
+  },
+  {
+   "name": "light: muted on raised",
+   "fg": "#5d6577",
+   "bg": "#eceff4",
+   "kind": "text"
+  },
+  {
+   "name": "light: accent_text on raised",
+   "fg": "#962a5b",
+   "bg": "#eceff4",
+   "kind": "text"
+  },
+  {
+   "name": "light: accent on raised",
+   "fg": "#c4467c",
+   "bg": "#eceff4",
+   "kind": "ui"
+  },
+  {
+   "name": "light: ink on raised",
+   "fg": "#374151",
+   "bg": "#eceff4",
+   "kind": "ui"
+  },
+  {
+   "name": "light: button text on button",
+   "fg": "#ffffff",
+   "bg": "#111827",
+   "kind": "text"
+  },
+  {
+   "name": "light: text on order A table row (accent at 16% over card)",
+   "fg": "#111827",
+   "bg": "#f6e1ea",
+   "kind": "text"
+  },
+  {
+   "name": "light: focus ring (accent) on page",
+   "fg": "#c4467c",
+   "bg": "#f5f7fa",
+   "kind": "ui"
+  },
+  {
+   "name": "light: control border (muted) on card",
+   "fg": "#5d6577",
+   "bg": "#ffffff",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: text on page",
+   "fg": "#eef0f5",
+   "bg": "#0b0d14",
+   "kind": "text"
+  },
+  {
+   "name": "dark: text2 on page",
+   "fg": "#a3a9b8",
+   "bg": "#0b0d14",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted on page",
+   "fg": "#8a91a3",
+   "bg": "#0b0d14",
+   "kind": "text"
+  },
+  {
+   "name": "dark: accent_text on page",
+   "fg": "#ee82b0",
+   "bg": "#0b0d14",
+   "kind": "text"
+  },
+  {
+   "name": "dark: accent on page",
+   "fg": "#ee82b0",
+   "bg": "#0b0d14",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: ink on page",
+   "fg": "#c5cad6",
+   "bg": "#0b0d14",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: text on card",
+   "fg": "#eef0f5",
+   "bg": "#11141c",
+   "kind": "text"
+  },
+  {
+   "name": "dark: text2 on card",
+   "fg": "#a3a9b8",
+   "bg": "#11141c",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted on card",
+   "fg": "#8a91a3",
+   "bg": "#11141c",
+   "kind": "text"
+  },
+  {
+   "name": "dark: accent_text on card",
+   "fg": "#ee82b0",
+   "bg": "#11141c",
+   "kind": "text"
+  },
+  {
+   "name": "dark: accent on card",
+   "fg": "#ee82b0",
+   "bg": "#11141c",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: ink on card",
+   "fg": "#c5cad6",
+   "bg": "#11141c",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: text on raised",
+   "fg": "#eef0f5",
+   "bg": "#1a1e28",
+   "kind": "text"
+  },
+  {
+   "name": "dark: text2 on raised",
+   "fg": "#a3a9b8",
+   "bg": "#1a1e28",
+   "kind": "text"
+  },
+  {
+   "name": "dark: muted on raised",
+   "fg": "#8a91a3",
+   "bg": "#1a1e28",
+   "kind": "text"
+  },
+  {
+   "name": "dark: accent_text on raised",
+   "fg": "#ee82b0",
+   "bg": "#1a1e28",
+   "kind": "text"
+  },
+  {
+   "name": "dark: accent on raised",
+   "fg": "#ee82b0",
+   "bg": "#1a1e28",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: ink on raised",
+   "fg": "#c5cad6",
+   "bg": "#1a1e28",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: button text on button",
+   "fg": "#0b0d14",
+   "bg": "#eef0f5",
+   "kind": "text"
+  },
+  {
+   "name": "dark: text on order A table row (accent at 18% over card)",
+   "fg": "#eef0f5",
+   "bg": "#392837",
+   "kind": "text"
+  },
+  {
+   "name": "dark: focus ring (accent) on page",
+   "fg": "#ee82b0",
+   "bg": "#0b0d14",
+   "kind": "ui"
+  },
+  {
+   "name": "dark: control border (muted) on card",
+   "fg": "#8a91a3",
+   "bg": "#11141c",
+   "kind": "ui"
+  }
+ ],
+ "note": "Light and dark ink ramps with one rose highlighter accent; see UI-SPEC.md, Addendum 2."
+}

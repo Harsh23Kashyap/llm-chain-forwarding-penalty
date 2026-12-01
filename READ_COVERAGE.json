@@ -1,0 +1,66 @@
+{
+  "paper": {
+    "title": "LLM Chain Ensembles for Scalable and Accurate Data Annotation",
+    "version": "arXiv 2410.13006v2 (1 Nov 2024); published as IEEE BigData 2024 pages 2110-2118, doi 10.1109/BigData62323.2024.10826109 (published version not read)",
+    "url": "https://arxiv.org/pdf/2410.13006v2",
+    "pdf_sha256": "ab3839b4b88a6532469cbfe57bed997eb2b2aa33d7dc2d789ab97e7e83efca97"
+  },
+  "pages_total": 9,
+  "pages_read": 9,
+  "figures_total": 3,
+  "figures_inspected": [
+    "Fig. 1, page 1: system diagram, viewed as an image; link 1 threshold at the 67th percentile, link 2 at the 50th percentile, link 3 labels n/3",
+    "Fig. 2, page 4: confidence-score histograms by correct and incorrect label, viewed as an image; link 1 N=4163, 67th percentile 8.29; link 2 N=2776, 50th percentile 2.13",
+    "Fig. 3, page 6: average F1 by chain link (1 to 4) for random forwarding, forward chain and rank ensemble on three tasks, viewed as an image",
+    "Tables I to V, pages 5 and 7: viewed as images because text extraction scrambled their layout"
+  ],
+  "code": {
+    "repo": "https://github.com/davidthfarr/ChainEnsembles",
+    "commit": "37d946bc3a1ddb8892c4ba2ac0b3bd5afa4047bd",
+    "license": "none: no LICENSE or COPYING file, GitHub API license null, PyPI chain-ensembles 0.1.2 declares no license; kept in private/third_party only",
+    "files_read": [
+      {"path": "README.md", "lines": 186},
+      {"path": "pyproject.toml", "lines": 38},
+      {"path": ".python-version", "lines": 1},
+      {"path": "scripts/chain_example.py", "lines": 95},
+      {"path": "scripts/data_utils.py", "lines": 187},
+      {"path": "scripts/llm_label.py", "lines": 164},
+      {"path": "src/chain_ensembles/__init__.py", "lines": 20},
+      {"path": "src/chain_ensembles/chain_sim.py", "lines": 228},
+      {"path": "src/chain_ensembles/hf_link.py", "lines": 342},
+      {"path": "src/chain_ensembles/llm_chain.py", "lines": 142},
+      {"path": "src/chain_ensembles/openai_link.py", "lines": 192},
+      {"path": "src/chain_ensembles/prompters/__init__.py", "lines": 8},
+      {"path": "src/chain_ensembles/prompters/prompter.py", "lines": 66},
+      {"path": "src/chain_ensembles/prompters/stance_prompter.py", "lines": 70},
+      {"path": "src/chain_ensembles/prompters/ibc_prompter.py", "lines": 30},
+      {"path": "src/chain_ensembles/prompters/misinfo_prompter.py", "lines": 34},
+      {"path": "tests/test_chain_sim.py", "lines": 18},
+      {"path": "tests/test_hf_link.py", "lines": 8},
+      {"path": "tests/test_llm_chain.py", "lines": 7},
+      {"path": "tests/test_openai_link.py", "lines": 8}
+    ]
+  },
+  "excluded": [
+    {"path": "uv.lock", "reason": "dependency lockfile (582,472 bytes), not code; stage 5 reads the pinned versions it needs"},
+    {"path": ".gitignore", "reason": "ignore patterns only"},
+    {"path": "data/SemEval2016_all.csv", "reason": "data, not code; schema, row count (4,163) and label counts checked; third-party copy of NRC data, not used for public files"},
+    {"path": "data/ibc.csv", "reason": "data, not code; schema and row count (4,326) checked; IBC terms not verified"},
+    {"path": "data/misinfo.tsv", "reason": "data, not code; schema and row count (19,897) checked"},
+    {"path": "IEEE published version", "reason": "not retrieved in this stage; the arXiv v2 text (CC BY 4.0) was read instead and may differ"}
+  ],
+  "open_questions": [
+    "Forwarding fraction: the text (page 3) says each link retains the top (m-i+1)/m of its labeled items, but Fig. 1, Fig. 2, the Table II counts (1387, 1388, 1388 of 4163) and chain_sim.py retain the top 1/(m-i+1) of the items that reach link i, so every link keeps n/m. The README diagram says link 1 forwards its lowest 1/3, which matches neither. The reimplementation follows the code and figures.",
+    "Ideology: the text says Production Chain 1 beats the best individual LLM (Llama) by 2.23 points, but Table IV names GPT as the best single LLM at 60.85, a gap of 1.71 to 62.56. The 2.23 gap equals 62.56 minus the random-forwarding score 60.33.",
+    "Mistral version: the paper's Availability section lists Mistral-7B-Instruct-v0.3; llm_label.py and MODELS_TESTED use v0.2.",
+    "Quantization per open model is not stated in the paper; llm_label.py defaults to Quanto int8, chain_example.py uses int4, and the -q 2 branch assigns a misspelled variable and would fail.",
+    "Favg (the SemEval-2016 metric, mean F1 of FAVOR and AGAINST) appears in Table II but no released code computes it; pooled or per-target computation is not stated.",
+    "The paper says 1800 experiments from 600 permutations; five models give 200 ordered chains of length 2 to 4 per task, 600 across three tasks; the source of 1800 is not stated.",
+    "Misinfo Reaction Frames: the paper says 25k headlines; the repo copy has 19,897 rows (9,591 misinfo, 10,306 real).",
+    "The number of random-forwarding trials behind the reported random baselines is not stated (the README example uses n_trails=20).",
+    "Stance results use all 4,163 SemEval-2016 tweets (train and test), while the zero-shot benchmarks the paper compares against may use the 1,249-tweet test split; split equality not checked.",
+    "Label tokens are the first sub-token of each label word with no leading space, scored by argmax over those tokens only; how often the models' free first token differs from the scored label is not reported.",
+    "Footnote 2 points to an Ethics and Availability section; v2 has only an Availability section.",
+    "No released per-item labels or confidence scores, so the paper's own runs cannot be replayed; every link must be relabeled."
+  ]
+}

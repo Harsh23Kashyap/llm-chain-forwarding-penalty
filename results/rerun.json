@@ -1,0 +1,82 @@
+{
+ "label": "clean rerun",
+ "scope": "Development slice dev-1 (416 items), the four kept models, compared with results/dev/dev-1-k4/analysis.json. The evaluation-cohort run is unrun, so it has not been rerun.",
+ "environment": "fresh venv built by uv sync --frozen --no-build from environment/uv.lock with UV_NO_CACHE=1; model passes and analyses under sandbox-exec with network denied and an empty environment; PYTHONDONTWRITEBYTECODE=1 and python -B, with PYTHONPYCACHEPREFIX, HF_HOME and XDG_CACHE_HOME set to new empty directories; pinned model files and the NRC zip read from the shared cache after the sha256 check",
+ "commands": [
+  "cd toolkit && python3 -m prt heavy -- python3 <pkg>/validate/rerun_clean.py --name rerun-1",
+  "python3 validate/compare_rerun.py --name rerun-1 --out results/rerun.json"
+ ],
+ "new_directories": [
+  "environment/clean/rerun-1",
+  "private/runs/rerun/dev/rerun-1",
+  "results/rerun/dev/rerun-1",
+  "results/rerun/dev/rerun-1-original-labels"
+ ],
+ "compared": [
+  "analysis.json from the original dev-1 labels in the fresh environment: all 1098 leaf values, exact",
+  "labels-granite33_2b.jsonl: pred and conf per item (416 items)",
+  "labels-qwen25_05b.jsonl: pred and conf per item (416 items)",
+  "labels-qwen25_15b.jsonl: pred and conf per item (416 items)",
+  "labels-qwen3_17b.jsonl: pred and conf per item (416 items)",
+  "penalty.pooled_penalty (rerun labels) within 0.005",
+  "verdict (rerun labels), same category"
+ ],
+ "excluded_fields": [
+  "seconds and other timings in progress.jsonl and receipts",
+  "receipt stdout and stderr",
+  "absolute paths in receipts"
+ ],
+ "tolerances": {
+  "analysis from identical labels": "exact",
+  "same label per model": ">= 99.5% of items",
+  "confidence per model": "within 0.001 on >= 99% of items",
+  "primary endpoint": "within 0.5 points",
+  "verdict": "same category"
+ },
+ "matched": true,
+ "differences": [],
+ "details": {
+  "inputs_verified": true,
+  "analysis_identical_labels": {
+   "leaves": 1098,
+   "differing": 0,
+   "first_differences": []
+  },
+  "model_passes": {
+   "granite33_2b": {
+    "items": 416,
+    "same_label": 416,
+    "conf_within_0.001": 416,
+    "max_abs_conf_difference": 0.0,
+    "rows_identical": 416
+   },
+   "qwen25_05b": {
+    "items": 416,
+    "same_label": 416,
+    "conf_within_0.001": 416,
+    "max_abs_conf_difference": 0.0,
+    "rows_identical": 416
+   },
+   "qwen25_15b": {
+    "items": 416,
+    "same_label": 416,
+    "conf_within_0.001": 416,
+    "max_abs_conf_difference": 0.0,
+    "rows_identical": 416
+   },
+   "qwen3_17b": {
+    "items": 416,
+    "same_label": 416,
+    "conf_within_0.001": 416,
+    "max_abs_conf_difference": 0.0,
+    "rows_identical": 416
+   }
+  },
+  "primary_endpoint": {
+   "original": 0.016359519353031662,
+   "rerun": 0.016359519353031662,
+   "abs_difference": 0.0
+  },
+  "analysis_rerun_labels_leaves_differing": 0
+ }
+}

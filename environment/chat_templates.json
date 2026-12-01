@@ -1,0 +1,79 @@
+{
+ "granite33_2b": {
+  "chat_template_kwargs": {},
+  "label_first_tokens": [
+   979,
+   25478,
+   14661
+  ],
+  "label_token_counts": [
+   1,
+   2,
+   1
+  ],
+  "prefix": "<|start_of_role|>system<|end_of_role|> Knowledge Cutoff Date: April 2024.\n Today's Date: December 01, 2026. You are Granite, developed by IBM. You are a helpful AI assistant.<|end_of_text|>\n<|start_of_role|>user<|end_of_role|>",
+  "suffix": "<|end_of_text|>\n<|start_of_role|>assistant<|end_of_role|>"
+ },
+ "qwen25_05b": {
+  "chat_template_kwargs": {},
+  "label_first_tokens": [
+   1958,
+   68749,
+   59568
+  ],
+  "label_token_counts": [
+   1,
+   1,
+   1
+  ],
+  "prefix": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\n",
+  "suffix": "<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "qwen25_15b": {
+  "chat_template_kwargs": {},
+  "label_first_tokens": [
+   1958,
+   68749,
+   59568
+  ],
+  "label_token_counts": [
+   1,
+   1,
+   1
+  ],
+  "prefix": "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\n",
+  "suffix": "<|im_end|>\n<|im_start|>assistant\n"
+ },
+ "qwen3_17b": {
+  "chat_template_kwargs": {
+   "enable_thinking": false
+  },
+  "label_first_tokens": [
+   1958,
+   68749,
+   59568
+  ],
+  "label_token_counts": [
+   1,
+   1,
+   1
+  ],
+  "prefix": "<|im_start|>user\n",
+  "suffix": "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+ },
+ "smollm2_360m": {
+  "chat_template_kwargs": {},
+  "label_first_tokens": [
+   1710,
+   40462,
+   30627
+  ],
+  "label_token_counts": [
+   1,
+   1,
+   1
+  ],
+  "prefix": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\n",
+  "suffix": "<|im_end|>\n<|im_start|>assistant\n"
+ }
+}

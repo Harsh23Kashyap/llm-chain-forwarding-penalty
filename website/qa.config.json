@@ -1,0 +1,232 @@
+{
+ "base": "/",
+ "readySelector": "#app[data-ready]",
+ "retrySelector": "#retry",
+ "errorSelector": "#error",
+ "storageKeys": [
+  "chain-order-prefs"
+ ],
+ "steps": [
+  {
+   "name": "open the application from the hero action",
+   "actions": [
+    {
+     "click": "#open-app"
+    },
+    {
+     "wait": 300
+    }
+   ],
+   "expect": [
+    {
+     "count": [
+      "#application[open]",
+      1
+     ]
+    },
+    {
+     "visible": "#strip"
+    },
+    {
+     "count": [
+      "#strip .tick",
+      72
+     ]
+    }
+   ]
+  },
+  {
+   "name": "choose order A",
+   "actions": [
+    {
+     "focus": "#order-a"
+    },
+    {
+     "select": [
+      "#order-a",
+      "qwen25_15b,granite33_2b,qwen3_17b,qwen25_05b"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#slip-a dl",
+      "56\\.81"
+     ]
+    },
+    {
+     "text": [
+      "#slip-a dl",
+      "59\\.25"
+     ]
+    },
+    {
+     "count": [
+      "#strip .tick.a",
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "name": "choose order B",
+   "actions": [
+    {
+     "focus": "#order-b"
+    },
+    {
+     "select": [
+      "#order-b",
+      "granite33_2b,qwen25_05b,qwen3_17b,qwen25_15b"
+     ]
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#slip-b",
+      "105"
+     ]
+    },
+    {
+     "text": [
+      "#slip-b dl",
+      "52\\.65"
+     ]
+    },
+    {
+     "count": [
+      "#orders-table tr.is-b",
+      1
+     ]
+    }
+   ]
+  },
+  {
+   "name": "inspect evidence for A",
+   "actions": [
+    {
+     "click": "#evidence-a summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "#evidence-a .claim-text"
+    },
+    {
+     "text": [
+      "#evidence-a",
+      "C39"
+     ]
+    },
+    {
+     "text": [
+      "#evidence-a",
+      "baseline_rows/4/13"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open the table of all orders",
+   "actions": [
+    {
+     "click": ".table-part summary"
+    }
+   ],
+   "expect": [
+    {
+     "visible": "#orders-table"
+    },
+    {
+     "count": [
+      "#orders-table tbody tr",
+      24
+     ]
+    }
+   ]
+  },
+  {
+   "name": "play the relay",
+   "actions": [
+    {
+     "click": "#play"
+    },
+    {
+     "wait": 1500
+    }
+   ],
+   "expect": [
+    {
+     "text": [
+      "#playstate",
+      "playing|done"
+     ]
+    },
+    {
+     "text": [
+      "#relay-caption",
+      "receives"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "open the extension",
+   "actions": [
+    {
+     "click": "#extension > summary"
+    },
+    {
+     "wait": 300
+    }
+   ],
+   "expect": [
+    {
+     "visible": "#extension .rules-figure"
+    },
+    {
+     "visible": "#measured-range"
+    },
+    {
+     "text": [
+      "#measured-label",
+      "plus 2\\.37"
+     ]
+    },
+    {
+     "text": [
+      "#extension",
+      "C54"
+     ]
+    }
+   ]
+  }
+ ],
+ "motion": {
+  "reducedExpect": [
+   {
+    "hidden": "#play"
+   }
+  ],
+  "play": "#play",
+  "pausedExpect": [
+   {
+    "text": [
+     "#playstate",
+     "paused"
+    ]
+   }
+  ]
+ },
+ "export": {
+  "trigger": "#export",
+  "checker": "python3 tools/check_export.py {file}"
+ },
+ "colorSchemes": [
+  "light",
+  "dark"
+ ],
+ "minTabStops": 8
+}

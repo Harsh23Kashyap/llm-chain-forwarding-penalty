@@ -1,0 +1,110 @@
+{
+ "ran": true,
+ "command": "cd toolkit && python3 -m prt heavy -- /bin/sh <pkg>/scripts/extension_run.sh run-1",
+ "started": "2026-12-01T03:52:55+0530",
+ "finished": "2026-12-01T04:22:15+0530",
+ "exit_code": 0,
+ "outputs": [
+  "results/extension/run-1/analysis.json",
+  "results/extension/run-1/progress.jsonl",
+  "results/extension/run-1/receipts/label-granite33_2b.json.gz",
+  "results/extension/run-1/receipts/label-qwen25_05b.json.gz",
+  "results/extension/run-1/receipts/label-qwen25_15b.json.gz",
+  "results/extension/run-1/receipts/label-qwen3_17b.json.gz",
+  "private/runs/extension/run-1/labels-granite33_2b.jsonl",
+  "private/runs/extension/run-1/labels-qwen25_05b.jsonl",
+  "private/runs/extension/run-1/labels-qwen25_15b.jsonl",
+  "private/runs/extension/run-1/labels-qwen3_17b.jsonl"
+ ],
+ "receipts": 4,
+ "run": "run-1",
+ "slice": "eval",
+ "items": 3747,
+ "protocol_commands": [
+  "cd toolkit && python3 -m prt heavy -- <pkg>/environment/.venv/bin/python <pkg>/scripts/run_labels.py --slice eval --run run-1",
+  "cd toolkit && python3 -m prt heavy -- <pkg>/environment/.venv/bin/python <pkg>/scripts/run_analysis.py <pkg>/private/runs/extension/run-1 <pkg>/results/extension/run-1 --chain qwen3_17b,granite33_2b,qwen25_15b,qwen25_05b"
+ ],
+ "how_the_commands_ran": "scripts/extension_run.sh (not sealed) ran the two runner invocations of PROTOCOL.md Methods in order, with the same arguments, inside one heavy-job slot rather than one queue entry each. The analysis started only after all four model passes exited 0. The launching shell ran prt check-seal first and wrote the log with noclobber set.",
+ "wrapper_note": "scripts/extension_run.sh was last modified at 04:41 IST, after the run. Against the version written at 03:41:35 IST, before the job was queued, only its comment lines differ.",
+ "queued": "2026-12-01T03:41:39+0530",
+ "labels_finished": "2026-12-01T04:22:11+0530",
+ "labels_exit_code": 0,
+ "analysis_exit_code": 0,
+ "log": "results/logs/extension_run-1.attempt2.log",
+ "progress_lines": 4,
+ "model_passes": [
+  {
+   "model": "granite33_2b",
+   "returncode": 0,
+   "timed_out": false,
+   "seconds": 851.531,
+   "items": 3747,
+   "output_sha256": "2cf885a9e0d3e9b48ce0c98aef3535c703c4b80478fdd5597d2f228a78556b34"
+  },
+  {
+   "model": "qwen25_05b",
+   "returncode": 0,
+   "timed_out": false,
+   "seconds": 138.666,
+   "items": 3747,
+   "output_sha256": "657809a10008afd2fa10273c45dfd8d5e0b2edf68bf57a3d0a4900efc8406877"
+  },
+  {
+   "model": "qwen25_15b",
+   "returncode": 0,
+   "timed_out": false,
+   "seconds": 387.285,
+   "items": 3747,
+   "output_sha256": "a8bc54ec4b3a1ba2f087e13fc6624703588eafd64da27df1ba103fbb68149c3a"
+  },
+  {
+   "model": "qwen3_17b",
+   "returncode": 0,
+   "timed_out": false,
+   "seconds": 378.119,
+   "items": 3747,
+   "output_sha256": "963b420ddb031478ac079f97c8e37d090cfbdbf02edba3707651cc1274673764"
+  }
+ ],
+ "output_sha256": {
+  "results/extension/run-1/analysis.json": "7efd8d3fd958102a6a1cf0b05d9c4b8ef1609971d8b67a3b226437d9ea803b81",
+  "results/extension/run-1/progress.jsonl": "ac1fa0f372b1d369e568bc1c417e9177394de8c88f8becb025bbe45190825b15",
+  "results/extension/run-1/receipts/label-granite33_2b.json.gz": "7682604536b04a6ba12143f0913f52219e0ee8626fbab45ce6b01756c72cdb5a",
+  "results/extension/run-1/receipts/label-qwen25_05b.json.gz": "0f4ff9822c18115146f1229da95eeda5aa0bf2283c632c8b15b21b188255d118",
+  "results/extension/run-1/receipts/label-qwen25_15b.json.gz": "19f9eec69f5cea3c9cabe84d615a1019ae24b128bd96f9dd8f87752e79f305a4",
+  "results/extension/run-1/receipts/label-qwen3_17b.json.gz": "50211b7efbb823e071b9752bf03fe5cd4e2716a6b794374e44585b53ef73f4dd"
+ },
+ "primary_result": {
+  "source": "results/extension/run-1/analysis.json: penalty.pooled_penalty, penalty.ci95, verdict",
+  "pooled_penalty": 0.023690267346283378,
+  "ci95": [
+   0.014063996258830199,
+   0.033395899255758886
+  ],
+  "pooled_penalty_points": 2.37,
+  "ci95_points": [
+   1.41,
+   3.34
+  ],
+  "n_pairs": 12,
+  "verdict": "correlated, below the 5-point target",
+  "outcome_rule": 4,
+  "target_5_points_met": false
+ },
+ "earlier_attempts_kept": [
+  {
+   "log": "results/logs/extension_run-1_labels.log",
+   "queued": "2026-12-01T01:37:31+0530",
+   "exit_code": 143,
+   "what_happened": "cancelled with SIGTERM at 01:48:31 IST while waiting for a heavy slot; the runner never started, so it left no run directory, receipt or progress line"
+  }
+ ],
+ "amendments": [],
+ "record": {
+  "written": "2026-12-01T08:28:36+0530",
+  "stage": "9, record pass",
+  "seal_check": "PASS at 2026-12-01T08:23:40+0530 (19 of 19 sealed files unchanged)",
+  "rerun_in_this_pass": false,
+  "why_not_rerun": "run-1 is the first and only output on the evaluation cohort and it ended with exit 0. run_labels.py refuses an existing run directory, and PROTOCOL.md Failure handling opens a new run directory only after a failed pass, under an amendment. Another pass would be a second look at the cohort with nothing to correct. The pass was already repeated once as the clean rerun (results/rerun-extension-run-1.json: 4 of 4 label files byte-identical)."
+ }
+}

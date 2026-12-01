@@ -1,0 +1,5204 @@
+{
+ "validator": "validate/crosscheck_eval.py",
+ "scope": "Evaluation cohort, run-1 (3,747 items, four models) and its clean rerun rerun-1. A second validation by a fresh agent; results/extension-run-1-validation.json is the first.",
+ "independence": "Imports nothing from src/chainerr, scripts/ or the other files in validate/; none of them was read. Definitions from PROTOCOL.md; field names from analysis.json.",
+ "inputs": {
+  "results/extension/run-1/analysis.json": "7efd8d3fd958102a6a1cf0b05d9c4b8ef1609971d8b67a3b226437d9ea803b81",
+  "results/extension/run-1/progress.jsonl": "ac1fa0f372b1d369e568bc1c417e9177394de8c88f8becb025bbe45190825b15",
+  "results/extension-run.json": "b8b98fe483ddd6f16161b6adde9cbd4c7934ed918452f347e1fe12c45a4443c6",
+  "results/RESULT_HASHES.sha256": "54353d85774c852a76e493012acfe7493c314f0e2e0f5ceef4756977ddbb0080",
+  "PROTOCOL.md": "88d143fcc03dffa272dc64a8d735048bfdfd46b2a7f30f6f8e2af076c4ed4a2b",
+  "results/freeze.json": "ea5ce603fc6c0b160a6a70ca579363fb17bcff70abc3bd26024428d7c5422d69",
+  "private/runs/extension/run-1/labels-granite33_2b.jsonl": "2cf885a9e0d3e9b48ce0c98aef3535c703c4b80478fdd5597d2f228a78556b34",
+  "private/runs/extension/run-1/labels-qwen25_05b.jsonl": "657809a10008afd2fa10273c45dfd8d5e0b2edf68bf57a3d0a4900efc8406877",
+  "private/runs/extension/run-1/labels-qwen25_15b.jsonl": "a8bc54ec4b3a1ba2f087e13fc6624703588eafd64da27df1ba103fbb68149c3a",
+  "private/runs/extension/run-1/labels-qwen3_17b.jsonl": "963b420ddb031478ac079f97c8e37d090cfbdbf02edba3707651cc1274673764",
+  "cache/semeval2016/stance-data-all-annotations.zip": "3e5d6696699beff30167e9692d30965d3d044862b3c10a278e9fb7d5adb78427",
+  "validate/crosscheck_eval.py": "61796738057623bc0592b45d9fff0b4b242d52a9c362c23c7a12bf22f4c30ae5"
+ },
+ "passed": true,
+ "summary": {
+  "checks": 813,
+  "gating": 807,
+  "gating_passed": 807,
+  "corruptions": 17,
+  "corruptions_rejected": 17
+ },
+ "tolerances": {
+  "exact": "1e-09 absolute for recomputed values; 1e-12 for identities; 1e-6 relative for p values",
+  "bootstrap": "interval bounds within 0.4 reported bootstrap SD, SD within 10%, same outcome rule (own draws, seed 4417)",
+  "random forwarding": "reported 20-trial means within 5 standard errors of 200 validator trials"
+ },
+ "checks": [
+  {
+   "name": "hash: NRC zip sha256 equals PROTOCOL.md Data",
+   "ok": true,
+   "gating": true,
+   "detail": "3e5d6696699beff30167e9692d30965d3d044862b3c10a278e9fb7d5adb78427"
+  },
+  {
+   "name": "hash: 19 sealed files unchanged since the seal",
+   "ok": true,
+   "gating": true,
+   "detail": "0 changed: []"
+  },
+  {
+   "name": "progress: one line per model",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed ['granite33_2b', 'qwen25_05b', 'qwen25_15b', 'qwen3_17b'], reported ['granite33_2b', 'qwen25_05b', 'qwen25_15b', 'qwen3_17b']"
+  },
+  {
+   "name": "progress: granite33_2b pass exited 0 on the eval slice with 3,747 items",
+   "ok": true,
+   "gating": true,
+   "detail": "{\"model\": \"granite33_2b\", \"slice\": \"eval\", \"items\": 3747, \"seconds\": 848.48, \"seconds_per_item\": 0.2264, \"label_token_ids\": [979, 25478, 14661]}"
+  },
+  {
+   "name": "hash: granite33_2b label file equals progress.jsonl output_sha256",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed '2cf885a9e0d3e9b48ce0c98aef3535c703c4b80478fdd5597d2f228a78556b34', reported '2cf885a9e0d3e9b48ce0c98aef3535c703c4b80478fdd5597d2f228a78556b34'"
+  },
+  {
+   "name": "hash: granite33_2b label file equals results/extension-run.json",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed '2cf885a9e0d3e9b48ce0c98aef3535c703c4b80478fdd5597d2f228a78556b34', reported '2cf885a9e0d3e9b48ce0c98aef3535c703c4b80478fdd5597d2f228a78556b34'"
+  },
+  {
+   "name": "progress: granite33_2b three distinct label token ids",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3, reported 3"
+  },
+  {
+   "name": "progress: qwen25_05b pass exited 0 on the eval slice with 3,747 items",
+   "ok": true,
+   "gating": true,
+   "detail": "{\"model\": \"qwen25_05b\", \"slice\": \"eval\", \"items\": 3747, \"seconds\": 136.04, \"seconds_per_item\": 0.0363, \"label_token_ids\": [1958, 68749, 59568]}"
+  },
+  {
+   "name": "hash: qwen25_05b label file equals progress.jsonl output_sha256",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed '657809a10008afd2fa10273c45dfd8d5e0b2edf68bf57a3d0a4900efc8406877', reported '657809a10008afd2fa10273c45dfd8d5e0b2edf68bf57a3d0a4900efc8406877'"
+  },
+  {
+   "name": "hash: qwen25_05b label file equals results/extension-run.json",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed '657809a10008afd2fa10273c45dfd8d5e0b2edf68bf57a3d0a4900efc8406877', reported '657809a10008afd2fa10273c45dfd8d5e0b2edf68bf57a3d0a4900efc8406877'"
+  },
+  {
+   "name": "progress: qwen25_05b three distinct label token ids",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3, reported 3"
+  },
+  {
+   "name": "progress: qwen25_15b pass exited 0 on the eval slice with 3,747 items",
+   "ok": true,
+   "gating": true,
+   "detail": "{\"model\": \"qwen25_15b\", \"slice\": \"eval\", \"items\": 3747, \"seconds\": 385.07, \"seconds_per_item\": 0.1028, \"label_token_ids\": [1958, 68749, 59568]}"
+  },
+  {
+   "name": "hash: qwen25_15b label file equals progress.jsonl output_sha256",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 'a8bc54ec4b3a1ba2f087e13fc6624703588eafd64da27df1ba103fbb68149c3a', reported 'a8bc54ec4b3a1ba2f087e13fc6624703588eafd64da27df1ba103fbb68149c3a'"
+  },
+  {
+   "name": "hash: qwen25_15b label file equals results/extension-run.json",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 'a8bc54ec4b3a1ba2f087e13fc6624703588eafd64da27df1ba103fbb68149c3a', reported 'a8bc54ec4b3a1ba2f087e13fc6624703588eafd64da27df1ba103fbb68149c3a'"
+  },
+  {
+   "name": "progress: qwen25_15b three distinct label token ids",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3, reported 3"
+  },
+  {
+   "name": "progress: qwen3_17b pass exited 0 on the eval slice with 3,747 items",
+   "ok": true,
+   "gating": true,
+   "detail": "{\"model\": \"qwen3_17b\", \"slice\": \"eval\", \"items\": 3747, \"seconds\": 375.75, \"seconds_per_item\": 0.1003, \"label_token_ids\": [1958, 68749, 59568]}"
+  },
+  {
+   "name": "hash: qwen3_17b label file equals progress.jsonl output_sha256",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed '963b420ddb031478ac079f97c8e37d090cfbdbf02edba3707651cc1274673764', reported '963b420ddb031478ac079f97c8e37d090cfbdbf02edba3707651cc1274673764'"
+  },
+  {
+   "name": "hash: qwen3_17b label file equals results/extension-run.json",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed '963b420ddb031478ac079f97c8e37d090cfbdbf02edba3707651cc1274673764', reported '963b420ddb031478ac079f97c8e37d090cfbdbf02edba3707651cc1274673764'"
+  },
+  {
+   "name": "progress: qwen3_17b three distinct label token ids",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3, reported 3"
+  },
+  {
+   "name": "hash: results/extension/run-1/analysis.json equals results/RESULT_HASHES.sha256",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed '7efd8d3fd958102a6a1cf0b05d9c4b8ef1609971d8b67a3b226437d9ea803b81', reported '7efd8d3fd958102a6a1cf0b05d9c4b8ef1609971d8b67a3b226437d9ea803b81'"
+  },
+  {
+   "name": "hash: results/extension/run-1/analysis.json equals results/extension-run.json",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed '7efd8d3fd958102a6a1cf0b05d9c4b8ef1609971d8b67a3b226437d9ea803b81', reported '7efd8d3fd958102a6a1cf0b05d9c4b8ef1609971d8b67a3b226437d9ea803b81'"
+  },
+  {
+   "name": "hash: results/extension/run-1/progress.jsonl equals results/RESULT_HASHES.sha256",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 'ac1fa0f372b1d369e568bc1c417e9177394de8c88f8becb025bbe45190825b15', reported 'ac1fa0f372b1d369e568bc1c417e9177394de8c88f8becb025bbe45190825b15'"
+  },
+  {
+   "name": "hash: results/extension/run-1/progress.jsonl equals results/extension-run.json",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 'ac1fa0f372b1d369e568bc1c417e9177394de8c88f8becb025bbe45190825b15', reported 'ac1fa0f372b1d369e568bc1c417e9177394de8c88f8becb025bbe45190825b15'"
+  },
+  {
+   "name": "split: NRC trial file holds 100 items",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 100, reported 100"
+  },
+  {
+   "name": "split: NRC train file holds 2814 items",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 2814, reported 2814"
+  },
+  {
+   "name": "split: NRC test file holds 1249 items",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1249, reported 1249"
+  },
+  {
+   "name": "split: NRC items in all three files",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 4163, reported 4163"
+  },
+  {
+   "name": "split: cohort rule gives 416 development items",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 416, reported 416"
+  },
+  {
+   "name": "split: cohort rule gives 3,747 evaluation items",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3747, reported 3747"
+  },
+  {
+   "name": "cohort: granite33_2b holds exactly the evaluation keys in NRC file order",
+   "ok": true,
+   "gating": true,
+   "detail": "3747 rows, 3747 distinct keys, 0 development keys"
+  },
+  {
+   "name": "cohort: granite33_2b gold labels equal the NRC zip",
+   "ok": true,
+   "gating": true,
+   "detail": "0 of 3747 differ"
+  },
+  {
+   "name": "cohort: granite33_2b targets equal the NRC zip",
+   "ok": true,
+   "gating": true,
+   "detail": "0 of 3747 differ"
+  },
+  {
+   "name": "scoring: granite33_2b label is the argmax of the three label log probabilities",
+   "ok": true,
+   "gating": true,
+   "detail": "0 of 3747 differ"
+  },
+  {
+   "name": "scoring: granite33_2b confidence is top-1 minus top-2 label log probability",
+   "ok": true,
+   "gating": true,
+   "detail": "0 of 3747 differ by more than 1e-6"
+  },
+  {
+   "name": "cohort: qwen25_05b holds exactly the evaluation keys in NRC file order",
+   "ok": true,
+   "gating": true,
+   "detail": "3747 rows, 3747 distinct keys, 0 development keys"
+  },
+  {
+   "name": "cohort: qwen25_05b gold labels equal the NRC zip",
+   "ok": true,
+   "gating": true,
+   "detail": "0 of 3747 differ"
+  },
+  {
+   "name": "cohort: qwen25_05b targets equal the NRC zip",
+   "ok": true,
+   "gating": true,
+   "detail": "0 of 3747 differ"
+  },
+  {
+   "name": "scoring: qwen25_05b label is the argmax of the three label log probabilities",
+   "ok": true,
+   "gating": true,
+   "detail": "0 of 3747 differ"
+  },
+  {
+   "name": "scoring: qwen25_05b confidence is top-1 minus top-2 label log probability",
+   "ok": true,
+   "gating": true,
+   "detail": "0 of 3747 differ by more than 1e-6"
+  },
+  {
+   "name": "cohort: qwen25_15b holds exactly the evaluation keys in NRC file order",
+   "ok": true,
+   "gating": true,
+   "detail": "3747 rows, 3747 distinct keys, 0 development keys"
+  },
+  {
+   "name": "cohort: qwen25_15b gold labels equal the NRC zip",
+   "ok": true,
+   "gating": true,
+   "detail": "0 of 3747 differ"
+  },
+  {
+   "name": "cohort: qwen25_15b targets equal the NRC zip",
+   "ok": true,
+   "gating": true,
+   "detail": "0 of 3747 differ"
+  },
+  {
+   "name": "scoring: qwen25_15b label is the argmax of the three label log probabilities",
+   "ok": true,
+   "gating": true,
+   "detail": "0 of 3747 differ"
+  },
+  {
+   "name": "scoring: qwen25_15b confidence is top-1 minus top-2 label log probability",
+   "ok": true,
+   "gating": true,
+   "detail": "0 of 3747 differ by more than 1e-6"
+  },
+  {
+   "name": "cohort: qwen3_17b holds exactly the evaluation keys in NRC file order",
+   "ok": true,
+   "gating": true,
+   "detail": "3747 rows, 3747 distinct keys, 0 development keys"
+  },
+  {
+   "name": "cohort: qwen3_17b gold labels equal the NRC zip",
+   "ok": true,
+   "gating": true,
+   "detail": "0 of 3747 differ"
+  },
+  {
+   "name": "cohort: qwen3_17b targets equal the NRC zip",
+   "ok": true,
+   "gating": true,
+   "detail": "0 of 3747 differ"
+  },
+  {
+   "name": "scoring: qwen3_17b label is the argmax of the three label log probabilities",
+   "ok": true,
+   "gating": true,
+   "detail": "0 of 3747 differ"
+  },
+  {
+   "name": "scoring: qwen3_17b confidence is top-1 minus top-2 label log probability",
+   "ok": true,
+   "gating": true,
+   "detail": "0 of 3747 differ by more than 1e-6"
+  },
+  {
+   "name": "cohort: the four label files list the same keys in the same order",
+   "ok": true,
+   "gating": true,
+   "detail": ""
+  },
+  {
+   "name": "analysis: n_items",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3747, reported 3747"
+  },
+  {
+   "name": "analysis: models",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed ['granite33_2b', 'qwen25_05b', 'qwen25_15b', 'qwen3_17b'], reported ['granite33_2b', 'qwen25_05b', 'qwen25_15b', 'qwen3_17b']"
+  },
+  {
+   "name": "singles: granite33_2b free_token_not_label read as token ids instead of words",
+   "ok": true,
+   "gating": false,
+   "detail": "1.0 when a free token counts only if its id is one of the three label token ids; the word reading (case and spaces ignored) is the gating one"
+  },
+  {
+   "name": "singles: granite33_2b macro_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5441739232818686, reported 0.5441739232818685, tolerance 1e-09"
+  },
+  {
+   "name": "singles: granite33_2b accuracy",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5649853215906058, reported 0.5649853215906058, tolerance 1e-09"
+  },
+  {
+   "name": "singles: granite33_2b free_token_not_label",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1.0, reported 1.0, tolerance 1e-09"
+  },
+  {
+   "name": "singles: granite33_2b acc_top_third",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6357085668534828, reported 0.6357085668534828, tolerance 1e-09"
+  },
+  {
+   "name": "singles: granite33_2b acc_rest",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5296236989591674, reported 0.5296236989591674, tolerance 1e-09"
+  },
+  {
+   "name": "singles: granite33_2b n_top_third",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1249, reported 1249"
+  },
+  {
+   "name": "singles: qwen25_05b free_token_not_label read as token ids instead of words",
+   "ok": true,
+   "gating": false,
+   "detail": "0.45102748865759273 when a free token counts only if its id is one of the three label token ids; the word reading (case and spaces ignored) is the gating one"
+  },
+  {
+   "name": "singles: qwen25_05b macro_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.2879854444987963, reported 0.2879854444987963, tolerance 1e-09"
+  },
+  {
+   "name": "singles: qwen25_05b accuracy",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.3119829196690686, reported 0.3119829196690686, tolerance 1e-09"
+  },
+  {
+   "name": "singles: qwen25_05b free_token_not_label",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.19348812383239924, reported 0.19348812383239924, tolerance 1e-09"
+  },
+  {
+   "name": "singles: qwen25_05b acc_top_third",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.36904761904761907, reported 0.36904761904761907, tolerance 1e-09"
+  },
+  {
+   "name": "singles: qwen25_05b acc_rest",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.28307197426618413, reported 0.28307197426618413, tolerance 1e-09"
+  },
+  {
+   "name": "singles: qwen25_05b n_top_third",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1260, reported 1260"
+  },
+  {
+   "name": "singles: qwen25_15b free_token_not_label read as token ids instead of words",
+   "ok": true,
+   "gating": false,
+   "detail": "0.3127835601814785 when a free token counts only if its id is one of the three label token ids; the word reading (case and spaces ignored) is the gating one"
+  },
+  {
+   "name": "singles: qwen25_15b macro_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.36134134166049786, reported 0.36134134166049786, tolerance 1e-09"
+  },
+  {
+   "name": "singles: qwen25_15b accuracy",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5593808380037363, reported 0.5593808380037363, tolerance 1e-09"
+  },
+  {
+   "name": "singles: qwen25_15b free_token_not_label",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.013877768881772085, reported 0.013877768881772085, tolerance 1e-09"
+  },
+  {
+   "name": "singles: qwen25_15b acc_top_third",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.7140575079872205, reported 0.7140575079872205, tolerance 1e-09"
+  },
+  {
+   "name": "singles: qwen25_15b acc_rest",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.48176352705410824, reported 0.48176352705410824, tolerance 1e-09"
+  },
+  {
+   "name": "singles: qwen25_15b n_top_third",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1252, reported 1252"
+  },
+  {
+   "name": "singles: qwen3_17b free_token_not_label read as token ids instead of words",
+   "ok": true,
+   "gating": false,
+   "detail": "0.5551107552708834 when a free token counts only if its id is one of the three label token ids; the word reading (case and spaces ignored) is the gating one"
+  },
+  {
+   "name": "singles: qwen3_17b macro_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "singles: qwen3_17b accuracy",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5817987723512144, reported 0.5817987723512144, tolerance 1e-09"
+  },
+  {
+   "name": "singles: qwen3_17b free_token_not_label",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5551107552708834, reported 0.5551107552708834, tolerance 1e-09"
+  },
+  {
+   "name": "singles: qwen3_17b acc_top_third",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6432, reported 0.6432, tolerance 1e-09"
+  },
+  {
+   "name": "singles: qwen3_17b acc_rest",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5510612735282339, reported 0.5510612735282339, tolerance 1e-09"
+  },
+  {
+   "name": "singles: qwen3_17b n_top_third",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1250, reported 1250"
+  },
+  {
+   "name": "pairs: 12 distinct ordered pairs reported",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed (12, [('granite33_2b', 'qwen25_05b'), ('granite33_2b', 'qwen25_15b'), ('granite33_2b', 'qwen3_17b'), ('qwen25_05b', 'granite33_2b'), ('qwen25_05b', 'qwen25_15b'), ('qwen25_05b', 'qwen3_17b'), ('qwen25_15b', 'granite33_2b'), ('qwen25_15b', 'qwen25_05b'), ('qwen25_15b', 'qwen3_17b'), ('qwen3_17b', 'granite33_2b'), ('qwen3_17b', 'qwen25_05b'), ('qwen3_17b', 'qwen25_15b')]), reported (12, [('granite33_2b', 'qwen25_05b'), ('granite33_2b', 'qwen25_15b'), ('granite33_2b', 'qwen3_17b'), ('qwen25_05b', 'granite33_2b'), ('qwen25_05b', 'qwen25_15b'), ('qwen25_05b', 'qwen3_17b'), ('qwen25_15b', 'granite33_2b'), ('qwen25_15b', 'qwen25_05b'), ('qwen25_15b', 'qwen3_17b'), ('qwen3_17b', 'granite33_2b'), ('qwen3_17b', 'qwen25_05b'), ('qwen3_17b', 'qwen25_15b')])"
+  },
+  {
+   "name": "pairs: penalty.n_pairs",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 12, reported 12"
+  },
+  {
+   "name": "pairs: penalty.n_items",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3747, reported 3747"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_05b: n_keep",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1875, reported 1875"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_05b: n_fwd",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1872, reported 1872"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_05b: penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.06088290598290602, reported 0.06088290598290602, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_05b: selection",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.03486856739194402, reported 0.03486856739194402, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_05b: transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.015220716738856771, reported -0.015220716738856771, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_05b: chain_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4582332532692821, reported 0.4582332532692821, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_05b: acc_a",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5649853215906058, reported 0.5649853215906058, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_05b: acc_b",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.31198291966906855, reported 0.31198291966906855, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_05b: gain_over_better",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.10675206832132367, reported -0.10675206832132367, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_05b: phi_errors",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.022620309301470125, reported -0.022620309301470114, tolerance 1e-09"
+  },
+  {
+   "name": "identity granite33_2b>qwen25_05b: transfer = -(kept share)(forwarded share)(penalty)",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.015220716738856771, reported -0.0152207167388568, tolerance 1e-12"
+  },
+  {
+   "name": "identity granite33_2b>qwen25_05b: gain over random forwarding = selection + transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.019647850653087218, reported 0.019647850653087252, tolerance 1e-12"
+  },
+  {
+   "name": "identity granite33_2b>qwen25_05b: kept + forwarded = cohort",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3747, reported 3747"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_15b: n_keep",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1875, reported 1875"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_15b: n_fwd",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1872, reported 1872"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_15b: penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.05888547008547007, reported 0.05888547008547007, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_15b: selection",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.03486856739194402, reported 0.03486856739194402, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_15b: transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.01472135808459955, reported -0.01472135808459955, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_15b: chain_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5823325326928209, reported 0.5823325326928209, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_15b: acc_a",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5649853215906058, reported 0.5649853215906058, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_15b: acc_b",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5593808380037364, reported 0.5593808380037364, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_15b: gain_over_better",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.017347211102215154, reported 0.017347211102215154, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen25_15b: phi_errors",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.24808401294954172, reported 0.24808401294954158, tolerance 1e-09"
+  },
+  {
+   "name": "identity granite33_2b>qwen25_15b: transfer = -(kept share)(forwarded share)(penalty)",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.01472135808459955, reported -0.014721358084599515, tolerance 1e-12"
+  },
+  {
+   "name": "identity granite33_2b>qwen25_15b: gain over random forwarding = selection + transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.02014720930734437, reported 0.020147209307344472, tolerance 1e-12"
+  },
+  {
+   "name": "identity granite33_2b>qwen25_15b: kept + forwarded = cohort",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3747, reported 3747"
+  },
+  {
+   "name": "pair granite33_2b>qwen3_17b: n_keep",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1875, reported 1875"
+  },
+  {
+   "name": "pair granite33_2b>qwen3_17b: n_fwd",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1872, reported 1872"
+  },
+  {
+   "name": "pair granite33_2b>qwen3_17b: penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.06632222222222223, reported 0.06632222222222223, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen3_17b: selection",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.03486856739194402, reported 0.03486856739194402, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen3_17b: transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.016580544927001117, reported -0.016580544927001117, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen3_17b: chain_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5916733386709367, reported 0.5916733386709367, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen3_17b: acc_a",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5649853215906058, reported 0.5649853215906058, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen3_17b: acc_b",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5817987723512144, reported 0.5817987723512144, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen3_17b: gain_over_better",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.009874566319722389, reported 0.009874566319722389, tolerance 1e-09"
+  },
+  {
+   "name": "pair granite33_2b>qwen3_17b: phi_errors",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.3626927518708773, reported 0.3626927518708771, tolerance 1e-09"
+  },
+  {
+   "name": "identity granite33_2b>qwen3_17b: transfer = -(kept share)(forwarded share)(penalty)",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.016580544927001117, reported -0.016580544927001117, tolerance 1e-12"
+  },
+  {
+   "name": "identity granite33_2b>qwen3_17b: gain over random forwarding = selection + transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.018288022464942877, reported 0.018288022464942905, tolerance 1e-12"
+  },
+  {
+   "name": "identity granite33_2b>qwen3_17b: kept + forwarded = cohort",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3747, reported 3747"
+  },
+  {
+   "name": "pair qwen25_05b>granite33_2b: n_keep",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1876, reported 1876"
+  },
+  {
+   "name": "pair qwen25_05b>granite33_2b: n_fwd",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1871, reported 1871"
+  },
+  {
+   "name": "pair qwen25_05b>granite33_2b: penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.0020415977682025632, reported -0.0020415977682025632, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>granite33_2b: selection",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.008732330584688407, reported 0.008732330584688407, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>granite33_2b: transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.0005103985332202993, reported 0.0005103985332202993, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>granite33_2b: chain_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4475580464371497, reported 0.4475580464371497, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>granite33_2b: acc_a",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.31198291966906855, reported 0.31198291966906855, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>granite33_2b: acc_b",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5649853215906058, reported 0.5649853215906058, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>granite33_2b: gain_over_better",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.11742727515345608, reported -0.11742727515345608, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>granite33_2b: phi_errors",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.02262030930147013, reported -0.022620309301470118, tolerance 1e-09"
+  },
+  {
+   "name": "identity qwen25_05b>granite33_2b: transfer = -(kept share)(forwarded share)(penalty)",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.0005103985332202993, reported 0.0005103985332203081, tolerance 1e-12"
+  },
+  {
+   "name": "identity qwen25_05b>granite33_2b: gain over random forwarding = selection + transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.009242729117908688, reported 0.009242729117908707, tolerance 1e-12"
+  },
+  {
+   "name": "identity qwen25_05b>granite33_2b: kept + forwarded = cohort",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3747, reported 3747"
+  },
+  {
+   "name": "pair qwen25_05b>qwen25_15b: n_keep",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1876, reported 1876"
+  },
+  {
+   "name": "pair qwen25_05b>qwen25_15b: n_fwd",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1871, reported 1871"
+  },
+  {
+   "name": "pair qwen25_05b>qwen25_15b: penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.04632882772515978, reported -0.04632882772515978, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>qwen25_15b: selection",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.008732330584688407, reported 0.008732330584688407, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>qwen25_15b: transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.011582186307715299, reported 0.011582186307715299, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>qwen25_15b: chain_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4558313317320523, reported 0.4558313317320523, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>qwen25_15b: acc_a",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.31198291966906855, reported 0.31198291966906855, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>qwen25_15b: acc_b",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5593808380037364, reported 0.5593808380037364, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>qwen25_15b: gain_over_better",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.10354950627168408, reported -0.10354950627168408, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>qwen25_15b: phi_errors",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.35379061112731675, reported -0.3537906111273167, tolerance 1e-09"
+  },
+  {
+   "name": "identity qwen25_05b>qwen25_15b: transfer = -(kept share)(forwarded share)(penalty)",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.011582186307715299, reported 0.011582186307715325, tolerance 1e-12"
+  },
+  {
+   "name": "identity qwen25_05b>qwen25_15b: gain over random forwarding = selection + transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.02031451689240371, reported 0.020314516892403704, tolerance 1e-12"
+  },
+  {
+   "name": "identity qwen25_05b>qwen25_15b: kept + forwarded = cohort",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3747, reported 3747"
+  },
+  {
+   "name": "pair qwen25_05b>qwen3_17b: n_keep",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1876, reported 1876"
+  },
+  {
+   "name": "pair qwen25_05b>qwen3_17b: n_fwd",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1871, reported 1871"
+  },
+  {
+   "name": "pair qwen25_05b>qwen3_17b: penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.0037849045981819263, reported 0.0037849045981819263, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>qwen3_17b: selection",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.008732330584688407, reported 0.008732330584688407, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>qwen3_17b: transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.0009462244646709625, reported -0.0009462244646709625, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>qwen3_17b: chain_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4544969308780358, reported 0.4544969308780358, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>qwen3_17b: acc_a",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.31198291966906855, reported 0.31198291966906855, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>qwen3_17b: acc_b",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5817987723512144, reported 0.5817987723512144, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>qwen3_17b: gain_over_better",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.12730184147317858, reported -0.12730184147317858, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_05b>qwen3_17b: phi_errors",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.036345479915635553, reported -0.03634547991563558, tolerance 1e-09"
+  },
+  {
+   "name": "identity qwen25_05b>qwen3_17b: transfer = -(kept share)(forwarded share)(penalty)",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.0009462244646709625, reported -0.0009462244646709393, tolerance 1e-12"
+  },
+  {
+   "name": "identity qwen25_05b>qwen3_17b: gain over random forwarding = selection + transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.007786106120017455, reported 0.007786106120017445, tolerance 1e-12"
+  },
+  {
+   "name": "identity qwen25_05b>qwen3_17b: kept + forwarded = cohort",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3747, reported 3747"
+  },
+  {
+   "name": "pair qwen25_15b>granite33_2b: n_keep",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1880, reported 1880"
+  },
+  {
+   "name": "pair qwen25_15b>granite33_2b: n_fwd",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1867, reported 1867"
+  },
+  {
+   "name": "pair qwen25_15b>granite33_2b: penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.12791997629602614, reported 0.12791997629602614, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>granite33_2b: selection",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.056942627315979606, reported 0.056942627315979606, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>granite33_2b: transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.031979609129880154, reported -0.031979609129880154, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>granite33_2b: chain_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5871363757672805, reported 0.5871363757672805, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>granite33_2b: acc_a",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5593808380037364, reported 0.5593808380037364, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>granite33_2b: acc_b",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5649853215906058, reported 0.5649853215906058, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>granite33_2b: gain_over_better",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.022151054176674734, reported 0.022151054176674734, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>granite33_2b: phi_errors",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.24808401294954172, reported 0.24808401294954158, tolerance 1e-09"
+  },
+  {
+   "name": "identity qwen25_15b>granite33_2b: transfer = -(kept share)(forwarded share)(penalty)",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.031979609129880154, reported -0.03197960912988018, tolerance 1e-12"
+  },
+  {
+   "name": "identity qwen25_15b>granite33_2b: gain over random forwarding = selection + transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.02496301818609936, reported 0.024963018186099452, tolerance 1e-12"
+  },
+  {
+   "name": "identity qwen25_15b>granite33_2b: kept + forwarded = cohort",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3747, reported 3747"
+  },
+  {
+   "name": "pair qwen25_15b>qwen25_05b: n_keep",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1880, reported 1880"
+  },
+  {
+   "name": "pair qwen25_15b>qwen25_05b: n_fwd",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1867, reported 1867"
+  },
+  {
+   "name": "pair qwen25_15b>qwen25_05b: penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.1265324960968216, reported -0.1265324960968216, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>qwen25_05b: selection",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.056942627315979606, reported 0.056942627315979606, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>qwen25_05b: transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.031632743255364006, reported 0.031632743255364006, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>qwen25_05b: chain_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5246864157993061, reported 0.5246864157993061, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>qwen25_05b: acc_a",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5593808380037364, reported 0.5593808380037364, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>qwen25_05b: acc_b",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.31198291966906855, reported 0.31198291966906855, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>qwen25_05b: gain_over_better",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.03469442220443031, reported -0.03469442220443031, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>qwen25_05b: phi_errors",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.35379061112731675, reported -0.3537906111273167, tolerance 1e-09"
+  },
+  {
+   "name": "identity qwen25_15b>qwen25_05b: transfer = -(kept share)(forwarded share)(penalty)",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.031632743255364006, reported 0.03163274325536401, tolerance 1e-12"
+  },
+  {
+   "name": "identity qwen25_15b>qwen25_05b: gain over random forwarding = selection + transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.08857537057134357, reported 0.08857537057134361, tolerance 1e-12"
+  },
+  {
+   "name": "identity qwen25_15b>qwen25_05b: kept + forwarded = cohort",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3747, reported 3747"
+  },
+  {
+   "name": "pair qwen25_15b>qwen3_17b: n_keep",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1880, reported 1880"
+  },
+  {
+   "name": "pair qwen25_15b>qwen3_17b: n_fwd",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1867, reported 1867"
+  },
+  {
+   "name": "pair qwen25_15b>qwen3_17b: penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.03225905708327159, reported 0.03225905708327159, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>qwen3_17b: selection",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.056942627315979606, reported 0.056942627315979606, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>qwen3_17b: transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.008064667195013966, reported -0.008064667195013966, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>qwen3_17b: chain_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.619428876434481, reported 0.619428876434481, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>qwen3_17b: acc_a",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5593808380037364, reported 0.5593808380037364, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>qwen3_17b: acc_b",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5817987723512144, reported 0.5817987723512144, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>qwen3_17b: gain_over_better",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.03763010408326661, reported 0.03763010408326661, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen25_15b>qwen3_17b: phi_errors",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.18913670665487828, reported 0.1891367066548784, tolerance 1e-09"
+  },
+  {
+   "name": "identity qwen25_15b>qwen3_17b: transfer = -(kept share)(forwarded share)(penalty)",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.008064667195013966, reported -0.008064667195013904, tolerance 1e-12"
+  },
+  {
+   "name": "identity qwen25_15b>qwen3_17b: gain over random forwarding = selection + transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.04887796012096568, reported 0.04887796012096564, tolerance 1e-12"
+  },
+  {
+   "name": "identity qwen25_15b>qwen3_17b: kept + forwarded = cohort",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3747, reported 3747"
+  },
+  {
+   "name": "pair qwen3_17b>granite33_2b: n_keep",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1881, reported 1881"
+  },
+  {
+   "name": "pair qwen3_17b>granite33_2b: n_fwd",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1866, reported 1866"
+  },
+  {
+   "name": "pair qwen3_17b>granite33_2b: penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.10276397414661081, reported 0.10276397414661081, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>granite33_2b: selection",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.03486429389040991, reported 0.03486429389040991, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>granite33_2b: transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.025690581822276577, reported -0.025690581822276577, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>granite33_2b: chain_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5825994128636243, reported 0.5825994128636243, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>granite33_2b: acc_a",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5817987723512144, reported 0.5817987723512144, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>granite33_2b: acc_b",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5649853215906058, reported 0.5649853215906058, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>granite33_2b: gain_over_better",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.0008006405124099114, reported 0.0008006405124099114, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>granite33_2b: phi_errors",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.3626927518708773, reported 0.3626927518708771, tolerance 1e-09"
+  },
+  {
+   "name": "identity qwen3_17b>granite33_2b: transfer = -(kept share)(forwarded share)(penalty)",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.025690581822276577, reported -0.025690581822276612, tolerance 1e-12"
+  },
+  {
+   "name": "identity qwen3_17b>granite33_2b: gain over random forwarding = selection + transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.009173712068133333, reported 0.009173712068133333, tolerance 1e-12"
+  },
+  {
+   "name": "identity qwen3_17b>granite33_2b: kept + forwarded = cohort",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3747, reported 3747"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_05b: n_keep",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1881, reported 1881"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_05b: n_fwd",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1866, reported 1866"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_05b: penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.012981396294985736, reported 0.012981396294985736, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_05b: selection",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.03486429389040991, reported 0.03486429389040991, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_05b: transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.003245297064980521, reported -0.003245297064980521, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_05b: chain_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.47904990659194024, reported 0.47904990659194024, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_05b: acc_a",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5817987723512144, reported 0.5817987723512144, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_05b: acc_b",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.31198291966906855, reported 0.31198291966906855, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_05b: gain_over_better",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.10274886575927411, reported -0.10274886575927411, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_05b: phi_errors",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.036345479915635553, reported -0.03634547991563559, tolerance 1e-09"
+  },
+  {
+   "name": "identity qwen3_17b>qwen25_05b: transfer = -(kept share)(forwarded share)(penalty)",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.003245297064980521, reported -0.003245297064980514, tolerance 1e-12"
+  },
+  {
+   "name": "identity qwen3_17b>qwen25_05b: gain over random forwarding = selection + transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.03161899682542946, reported 0.03161899682542939, tolerance 1e-12"
+  },
+  {
+   "name": "identity qwen3_17b>qwen25_05b: kept + forwarded = cohort",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3747, reported 3747"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_15b: n_keep",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1881, reported 1881"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_15b: n_fwd",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1866, reported 1866"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_15b: penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.006613776964090046, reported -0.006613776964090046, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_15b: selection",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.03486429389040991, reported 0.03486429389040991, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_15b: transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.0016534177435355644, reported 0.0016534177435355644, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_15b: chain_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6071523885775287, reported 0.6071523885775287, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_15b: acc_a",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5817987723512144, reported 0.5817987723512144, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_15b: acc_b",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5593808380037364, reported 0.5593808380037364, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_15b: gain_over_better",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.02535361622631438, reported 0.02535361622631438, tolerance 1e-09"
+  },
+  {
+   "name": "pair qwen3_17b>qwen25_15b: phi_errors",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.18913670665487828, reported 0.1891367066548784, tolerance 1e-09"
+  },
+  {
+   "name": "identity qwen3_17b>qwen25_15b: transfer = -(kept share)(forwarded share)(penalty)",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.0016534177435355644, reported 0.0016534177435356342, tolerance 1e-12"
+  },
+  {
+   "name": "identity qwen3_17b>qwen25_15b: gain over random forwarding = selection + transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.03651771163394557, reported 0.036517711633945474, tolerance 1e-12"
+  },
+  {
+   "name": "identity qwen3_17b>qwen25_15b: kept + forwarded = cohort",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3747, reported 3747"
+  },
+  {
+   "name": "primary endpoint: pooled penalty over the 12 pairs",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.023690267346283378, reported 0.023690267346283378, tolerance 1e-09"
+  },
+  {
+   "name": "primary endpoint: reported pooled penalty is the mean of the reported pair penalties",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.023690267346283378, reported 0.023690267346283378, tolerance 1e-12"
+  },
+  {
+   "name": "verdict: outcome rules applied to the reported penalty and interval",
+   "ok": true,
+   "gating": true,
+   "detail": "rule 4, reported verdict 'correlated, below the 5-point target'"
+  },
+  {
+   "name": "verdict: reported interval contains the reported penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "[0.014063996258830199, 0.033395899255758886]"
+  },
+  {
+   "name": "groups: same_series n_pairs",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 2, reported 2"
+  },
+  {
+   "name": "groups: same_series median penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.08643066191099069, reported -0.08643066191099069, tolerance 1e-09"
+  },
+  {
+   "name": "groups: same_vendor_other_series n_pairs",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 4, reported 4"
+  },
+  {
+   "name": "groups: same_vendor_other_series median penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.008383150446583831, reported 0.008383150446583831, tolerance 1e-09"
+  },
+  {
+   "name": "groups: different_vendor n_pairs",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 6, reported 6"
+  },
+  {
+   "name": "groups: different_vendor median penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.06360256410256412, reported 0.06360256410256412, tolerance 1e-09"
+  },
+  {
+   "name": "H2: Spearman of penalty and gain over the better link (average ranks)",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.3006993006993007, reported 0.30069930069930073, tolerance 1e-09"
+  },
+  {
+   "name": "H2: no tied penalties or gains among the 12 pairs (rounded to 1e-12)",
+   "ok": true,
+   "gating": false,
+   "detail": "12 distinct penalties, 12 distinct gains"
+  },
+  {
+   "name": "secondary: mean selection",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.033851954795755486, reported 0.033851954795755486, tolerance 1e-09"
+  },
+  {
+   "name": "secondary: mean transfer",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed -0.005922521132287038, reported -0.005922521132287038, tolerance 1e-09"
+  },
+  {
+   "name": "per_target_penalty: groups",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed ['Atheism', 'Climate Change is a Real Concern', 'Feminist Movement', 'Hillary Clinton', 'Legalization of Abortion'], reported ['Atheism', 'Climate Change is a Real Concern', 'Feminist Movement', 'Hillary Clinton', 'Legalization of Abortion']"
+  },
+  {
+   "name": "per_target_penalty: Atheism n_items",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 652, reported 652"
+  },
+  {
+   "name": "per_target_penalty: Atheism pooled penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.010662077559857786, reported 0.010662077559857786, tolerance 1e-09"
+  },
+  {
+   "name": "per_target_penalty: Climate Change is a Real Concern n_items",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 497, reported 497"
+  },
+  {
+   "name": "per_target_penalty: Climate Change is a Real Concern pooled penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.05090378078119612, reported 0.05090378078119612, tolerance 1e-09"
+  },
+  {
+   "name": "per_target_penalty: Feminist Movement n_items",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 860, reported 860"
+  },
+  {
+   "name": "per_target_penalty: Feminist Movement pooled penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.041449218726956345, reported 0.041449218726956345, tolerance 1e-09"
+  },
+  {
+   "name": "per_target_penalty: Hillary Clinton n_items",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 882, reported 882"
+  },
+  {
+   "name": "per_target_penalty: Hillary Clinton pooled penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.04400652621808706, reported 0.04400652621808706, tolerance 1e-09"
+  },
+  {
+   "name": "per_target_penalty: Legalization of Abortion n_items",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 856, reported 856"
+  },
+  {
+   "name": "per_target_penalty: Legalization of Abortion pooled penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.006129234360268211, reported 0.006129234360268211, tolerance 1e-09"
+  },
+  {
+   "name": "per_gold_class_penalty: groups",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed ['against', 'for', 'neutral'], reported ['against', 'for', 'neutral']"
+  },
+  {
+   "name": "per_gold_class_penalty: against n_items",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1915, reported 1915"
+  },
+  {
+   "name": "per_gold_class_penalty: against pooled penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.07245947519063799, reported 0.07245947519063797, tolerance 1e-09"
+  },
+  {
+   "name": "per_gold_class_penalty: for n_items",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 939, reported 939"
+  },
+  {
+   "name": "per_gold_class_penalty: for pooled penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.010517858382015912, reported 0.010517858382015919, tolerance 1e-09"
+  },
+  {
+   "name": "per_gold_class_penalty: neutral n_items",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 893, reported 893"
+  },
+  {
+   "name": "per_gold_class_penalty: neutral pooled penalty",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.010717400112815125, reported 0.010717400112815125, tolerance 1e-09"
+  },
+  {
+   "name": "chains: length 2 lists every ordered chain once",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [('granite33_2b', 'qwen25_05b'), ('granite33_2b', 'qwen25_15b'), ('granite33_2b', 'qwen3_17b'), ('qwen25_05b', 'granite33_2b'), ('qwen25_05b', 'qwen25_15b'), ('qwen25_05b', 'qwen3_17b'), ('qwen25_15b', 'granite33_2b'), ('qwen25_15b', 'qwen25_05b'), ('qwen25_15b', 'qwen3_17b'), ('qwen3_17b', 'granite33_2b'), ('qwen3_17b', 'qwen25_05b'), ('qwen3_17b', 'qwen25_15b')], reported [('granite33_2b', 'qwen25_05b'), ('granite33_2b', 'qwen25_15b'), ('granite33_2b', 'qwen3_17b'), ('qwen25_05b', 'granite33_2b'), ('qwen25_05b', 'qwen25_15b'), ('qwen25_05b', 'qwen3_17b'), ('qwen25_15b', 'granite33_2b'), ('qwen25_15b', 'qwen25_05b'), ('qwen25_15b', 'qwen3_17b'), ('qwen3_17b', 'granite33_2b'), ('qwen3_17b', 'qwen25_05b'), ('qwen3_17b', 'qwen25_15b')]"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1875, 1872], reported [1875, 1872]"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4587335913522546, reported 0.4587335913522546, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4871925889613436, reported 0.4871925889613436, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.41607968389033245, reported 0.41607968389033245, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5441739232818686, reported 0.5441739232818685, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4582332532692821, reported 0.4582332532692821, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4889244729116627, reported 0.4889244729116627, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.49107329177111647, reported 0.49107329177111647, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1875, 1872], reported [1875, 1872]"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.520635983112928, reported 0.520635983112928, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5435857138937573, reported 0.5435857138937573, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4527576324711833, reported 0.45275763247118317, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5441739232818686, reported 0.5441739232818685, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5823325326928209, reported 0.5823325326928209, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5911395783293302, reported 0.5911395783293302, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.579801647763713, reported 0.579801647763713, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1875, 1872], reported [1875, 1872]"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5751169612433502, reported 0.5751169612433502, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5756691553797546, reported 0.5756691553797546, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5500862246305844, reported 0.5500862246305844, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5916733386709367, reported 0.5916733386709367, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.59274085935415, reported 0.59274085935415, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5941159779675911, reported 0.5941159779675911, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1876, 1871], reported [1876, 1871]"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4447890671663493, reported 0.4447890671663493, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.423104314840885, reported 0.423104314840885, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.41607968389033245, reported 0.41607968389033245, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5441739232818686, reported 0.5441739232818685, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4475580464371497, reported 0.4475580464371497, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.42487323191886844, reported 0.42487323191886844, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4263679900223609, reported 0.4263679900223609, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1876, 1871], reported [1876, 1871]"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.3977453728161205, reported 0.3977453728161205, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.40831567534768903, reported 0.40831567534768903, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.3246633930796471, reported 0.3246633930796471, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.36134134166049786, reported 0.36134134166049786, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4558313317320523, reported 0.4558313317320523, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.44222044302108354, reported 0.44222044302108354, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4771406673741304, reported 0.4771406673741304, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1876, 1871], reported [1876, 1871]"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.44993038172813454, reported 0.44993038172813454, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4318618416040383, reported 0.43186184160403834, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.42199198523904824, reported 0.42199198523904824, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4544969308780358, reported 0.4544969308780358, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4350146784093942, reported 0.4350146784093942, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4435327951750362, reported 0.4435327951750362, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1880, 1867], reported [1880, 1867]"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5362248616158244, reported 0.5362248616158244, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5267949344367462, reported 0.5267949344367462, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4527576324711833, reported 0.45275763247118317, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5441739232818686, reported 0.5441739232818685, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5871363757672805, reported 0.5871363757672805, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5938083800373632, reported 0.5938083800373632, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5864759529283471, reported 0.5864759529283471, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1880, 1867], reported [1880, 1867]"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.46184310919920635, reported 0.46184310919920635, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.45701672337399674, reported 0.45701672337399674, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.3246633930796471, reported 0.3246633930796471, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.36134134166049786, reported 0.36134134166049786, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5246864157993061, reported 0.5246864157993061, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5516413130504404, reported 0.5516413130504404, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5769780765139866, reported 0.5769780765139866, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1880, 1867], reported [1880, 1867]"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5691489443962996, reported 0.5691489443962995, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5649173208738368, reported 0.5649173208738368, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.45866993381989907, reported 0.45866993381989907, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.619428876434481, reported 0.619428876434481, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6266346410461703, reported 0.6266346410461703, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6124893314366999, reported 0.6124893314366999, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1881, 1866], reported [1881, 1866]"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5652176641932928, reported 0.5652176641932928, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5744230984156656, reported 0.5744230984156656, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5500862246305844, reported 0.5500862246305844, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5825994128636243, reported 0.5825994128636243, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5914064585001334, reported 0.5914064585001334, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5933972212528597, reported 0.5933972212528597, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1881, 1866], reported [1881, 1866]"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.47947385184360586, reported 0.47947385184360586, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5116406093190822, reported 0.5116406093190821, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.42199198523904824, reported 0.42199198523904824, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.47904990659194024, reported 0.47904990659194024, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.515879370162797, reported 0.515879370162797, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.518312495487139, reported 0.518312495487139, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1881, 1866], reported [1881, 1866]"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5503133016861331, reported 0.5503133016861331, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5657042301535417, reported 0.5657042301535417, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.45866993381989907, reported 0.45866993381989907, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6071523885775287, reported 0.6071523885775287, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6124899919935949, reported 0.6124899919935949, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6013157271287672, reported 0.6013157271287672, tolerance 1e-09"
+  },
+  {
+   "name": "means: length 2 avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.43737480885511576, tolerance 1e-09"
+  },
+  {
+   "name": "means: length 2 forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.500764424196125, reported 0.5007644241961249, tolerance 1e-09"
+  },
+  {
+   "name": "means: length 2 ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5058521838833614, reported 0.5058521838833615, tolerance 1e-09"
+  },
+  {
+   "name": "means: length 2 best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5196141276936893, reported 0.5196141276936892, tolerance 1e-09"
+  },
+  {
+   "name": "means: length 2 random_f1 is the mean of the reported rows",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4673071564640913, reported 0.4673071564640913, tolerance 1e-12"
+  },
+  {
+   "name": "chains: length 3 lists every ordered chain once",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [('granite33_2b', 'qwen25_05b', 'qwen25_15b'), ('granite33_2b', 'qwen25_05b', 'qwen3_17b'), ('granite33_2b', 'qwen25_15b', 'qwen25_05b'), ('granite33_2b', 'qwen25_15b', 'qwen3_17b'), ('granite33_2b', 'qwen3_17b', 'qwen25_05b'), ('granite33_2b', 'qwen3_17b', 'qwen25_15b'), ('qwen25_05b', 'granite33_2b', 'qwen25_15b'), ('qwen25_05b', 'granite33_2b', 'qwen3_17b'), ('qwen25_05b', 'qwen25_15b', 'granite33_2b'), ('qwen25_05b', 'qwen25_15b', 'qwen3_17b'), ('qwen25_05b', 'qwen3_17b', 'granite33_2b'), ('qwen25_05b', 'qwen3_17b', 'qwen25_15b'), ('qwen25_15b', 'granite33_2b', 'qwen25_05b'), ('qwen25_15b', 'granite33_2b', 'qwen3_17b'), ('qwen25_15b', 'qwen25_05b', 'granite33_2b'), ('qwen25_15b', 'qwen25_05b', 'qwen3_17b'), ('qwen25_15b', 'qwen3_17b', 'granite33_2b'), ('qwen25_15b', 'qwen3_17b', 'qwen25_05b'), ('qwen3_17b', 'granite33_2b', 'qwen25_05b'), ('qwen3_17b', 'granite33_2b', 'qwen25_15b'), ('qwen3_17b', 'qwen25_05b', 'granite33_2b'), ('qwen3_17b', 'qwen25_05b', 'qwen25_15b'), ('qwen3_17b', 'qwen25_15b', 'granite33_2b'), ('qwen3_17b', 'qwen25_15b', 'qwen25_05b')], reported [('granite33_2b', 'qwen25_05b', 'qwen25_15b'), ('granite33_2b', 'qwen25_05b', 'qwen3_17b'), ('granite33_2b', 'qwen25_15b', 'qwen25_05b'), ('granite33_2b', 'qwen25_15b', 'qwen3_17b'), ('granite33_2b', 'qwen3_17b', 'qwen25_05b'), ('granite33_2b', 'qwen3_17b', 'qwen25_15b'), ('qwen25_05b', 'granite33_2b', 'qwen25_15b'), ('qwen25_05b', 'granite33_2b', 'qwen3_17b'), ('qwen25_05b', 'qwen25_15b', 'granite33_2b'), ('qwen25_05b', 'qwen25_15b', 'qwen3_17b'), ('qwen25_05b', 'qwen3_17b', 'granite33_2b'), ('qwen25_05b', 'qwen3_17b', 'qwen25_15b'), ('qwen25_15b', 'granite33_2b', 'qwen25_05b'), ('qwen25_15b', 'granite33_2b', 'qwen3_17b'), ('qwen25_15b', 'qwen25_05b', 'granite33_2b'), ('qwen25_15b', 'qwen25_05b', 'qwen3_17b'), ('qwen25_15b', 'qwen3_17b', 'granite33_2b'), ('qwen25_15b', 'qwen3_17b', 'qwen25_05b'), ('qwen3_17b', 'granite33_2b', 'qwen25_05b'), ('qwen3_17b', 'granite33_2b', 'qwen25_15b'), ('qwen3_17b', 'qwen25_05b', 'granite33_2b'), ('qwen3_17b', 'qwen25_05b', 'qwen25_15b'), ('qwen3_17b', 'qwen25_15b', 'granite33_2b'), ('qwen3_17b', 'qwen25_15b', 'qwen25_05b')]"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen25_15b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1249, 1253, 1245], reported [1249, 1253, 1245]"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen25_15b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4833872487027731, reported 0.48338724870277305, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen25_15b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4902364405249828, reported 0.49023644052498283, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen25_15b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.397833569813721, reported 0.3978335698137209, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen25_15b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5441739232818686, reported 0.5441739232818685, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen25_15b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5012009607686149, reported 0.5012009607686149, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen25_15b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4993327995729917, reported 0.4993327995729917, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen25_15b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5081076285658801, reported 0.5081076285658801, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen3_17b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1249, 1253, 1245], reported [1249, 1253, 1245]"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen3_17b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4887663570419371, reported 0.4887663570419371, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen3_17b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.49336076154988007, reported 0.49336076154988007, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen3_17b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4627192979199884, reported 0.4627192979199884, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen3_17b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen3_17b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.49186015479049905, reported 0.49186015479049905, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen3_17b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.49506271684013875, reported 0.49506271684013875, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen3_17b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.49554114232482005, reported 0.49554114232482005, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen25_05b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1249, 1254, 1244], reported [1249, 1254, 1244]"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen25_05b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5205430102275979, reported 0.5205430102275979, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen25_05b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.544408650174044, reported 0.544408650174044, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen25_05b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.397833569813721, reported 0.3978335698137209, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen25_05b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5441739232818686, reported 0.5441739232818685, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen25_05b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5476381104883907, reported 0.5476381104883907, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen25_05b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5788630904723779, reported 0.5788630904723779, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen25_05b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5892584461668848, reported 0.5892584461668848, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen3_17b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1249, 1254, 1244], reported [1249, 1254, 1244]"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen3_17b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5828444865744881, reported 0.5828444865744881, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen3_17b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5844946892431043, reported 0.5844946892431043, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen3_17b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4871712636405556, reported 0.48717126364055546, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen3_17b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen3_17b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6140912730184147, reported 0.6140912730184147, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen3_17b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6167600747264478, reported 0.6167600747264478, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen3_17b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6114143383044027, reported 0.6114143383044027, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_05b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1249, 1253, 1245], reported [1249, 1253, 1245]"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_05b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5104502429335269, reported 0.5104502429335269, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_05b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5417056798388614, reported 0.5417056798388614, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_05b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4627192979199884, reported 0.4627192979199884, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_05b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_05b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5113424072591406, reported 0.5113424072591406, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_05b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5473712303175874, reported 0.5473712303175874, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_05b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5486438629864925, reported 0.5486438629864925, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_15b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1249, 1253, 1245], reported [1249, 1253, 1245]"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_15b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5628496821250333, reported 0.5628496821250333, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_15b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5759158437359096, reported 0.5759158437359096, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_15b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4871712636405556, reported 0.4871712636405556, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_15b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_15b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5986122231118228, reported 0.5986122231118228, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_15b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6018147851614625, reported 0.6018147851614625, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_15b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6010784900133134, reported 0.6010784900133134, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen25_15b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1260, 1244, 1243], reported [1260, 1244, 1243]"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen25_15b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.49233442037033265, reported 0.4923344203703326, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen25_15b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.48124553241703305, reported 0.48124553241703305, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen25_15b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.397833569813721, reported 0.3978335698137209, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen25_15b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5441739232818686, reported 0.5441739232818685, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen25_15b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5201494528956498, reported 0.5201494528956498, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen25_15b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.49479583666933546, reported 0.49479583666933546, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen25_15b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5100895954726644, reported 0.5100895954726644, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen3_17b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1260, 1244, 1243], reported [1260, 1244, 1243]"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen3_17b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5056952021594774, reported 0.5056952021594774, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen3_17b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.48973012476865757, reported 0.48973012476865757, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen3_17b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4627192979199884, reported 0.4627192979199884, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen3_17b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen3_17b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5129436882839605, reported 0.5129436882839605, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen3_17b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.49186015479049905, reported 0.49186015479049905, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen3_17b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4952526088273572, reported 0.4952526088273572, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>granite33_2b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1260, 1250, 1237], reported [1260, 1250, 1237]"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>granite33_2b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4840953660235119, reported 0.4840953660235119, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>granite33_2b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.46904546244791767, reported 0.46904546244791767, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>granite33_2b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.397833569813721, reported 0.3978335698137209, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>granite33_2b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5441739232818686, reported 0.5441739232818685, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>granite33_2b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5065385641846811, reported 0.5065385641846811, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>granite33_2b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4923939151321057, reported 0.4923939151321057, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>granite33_2b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5155450127317606, reported 0.5155450127317606, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>qwen3_17b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1260, 1250, 1237], reported [1260, 1250, 1237]"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>qwen3_17b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5006478937866611, reported 0.5006478937866611, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>qwen3_17b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.485368621722383, reported 0.485368621722383, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>qwen3_17b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4017751040461981, reported 0.4017751040461981, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>qwen3_17b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>qwen3_17b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5246864157993061, reported 0.5246864157993061, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>qwen3_17b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5054710435014679, reported 0.5054710435014679, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>qwen3_17b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5165744547295508, reported 0.5165744547295508, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>granite33_2b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1260, 1252, 1235], reported [1260, 1252, 1235]"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>granite33_2b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4987887813455531, reported 0.4987887813455531, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>granite33_2b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.48587661285093686, reported 0.48587661285093686, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>granite33_2b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4627192979199884, reported 0.46271929791998834, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>granite33_2b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>granite33_2b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5057379236722711, reported 0.5057379236722711, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>granite33_2b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.48865759274085935, reported 0.48865759274085935, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>granite33_2b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.49221698113207546, reported 0.49221698113207546, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>qwen25_15b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1260, 1252, 1235], reported [1260, 1252, 1235]"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>qwen25_15b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5012799204608457, reported 0.5012799204608457, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>qwen25_15b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.48543509062793094, reported 0.48543509062793094, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>qwen25_15b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4017751040461981, reported 0.4017751040461981, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>qwen25_15b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>qwen25_15b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5313584200693888, reported 0.5313584200693888, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>qwen25_15b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.500400320256205, reported 0.500400320256205, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>qwen25_15b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5093112082063785, reported 0.5093112082063785, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen25_05b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1252, 1248, 1247], reported [1252, 1248, 1247]"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen25_05b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5137458154501795, reported 0.5137458154501795, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen25_05b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5363079154460838, reported 0.5363079154460839, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen25_05b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.397833569813721, reported 0.3978335698137209, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen25_05b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5441739232818686, reported 0.5441739232818685, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen25_05b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5326928209234054, reported 0.5326928209234054, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen25_05b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5721910862022952, reported 0.5721910862022952, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen25_05b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5815516564508596, reported 0.5815516564508596, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen3_17b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1252, 1248, 1247], reported [1252, 1248, 1247]"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen3_17b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5815769156102978, reported 0.5815769156102978, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen3_17b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5825919186374016, reported 0.5825919186374016, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen3_17b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4871712636405556, reported 0.48717126364055546, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen3_17b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen3_17b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6079530290899386, reported 0.6079530290899386, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen3_17b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6159594342140379, reported 0.6159594342140379, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen3_17b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6130183127387111, reported 0.6130183127387111, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>granite33_2b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1252, 1257, 1238], reported [1252, 1257, 1238]"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>granite33_2b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5003035179065018, reported 0.5003035179065018, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>granite33_2b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.502912620432264, reported 0.502912620432264, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>granite33_2b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.397833569813721, reported 0.3978335698137209, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>granite33_2b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5441739232818686, reported 0.5441739232818685, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>granite33_2b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5276220976781425, reported 0.5276220976781425, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>granite33_2b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5433680277555377, reported 0.5433680277555377, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>granite33_2b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5619841611093179, reported 0.5619841611093179, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>qwen3_17b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1252, 1257, 1238], reported [1252, 1257, 1238]"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>qwen3_17b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5081046533545938, reported 0.5081046533545938, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>qwen3_17b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5091920011075922, reported 0.5091920011075922, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>qwen3_17b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4017751040461981, reported 0.4017751040461981, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>qwen3_17b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>qwen3_17b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5388310648518815, reported 0.5388310648518815, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>qwen3_17b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5495062716840139, reported 0.5495062716840139, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>qwen3_17b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5605306726711603, reported 0.5605306726711603, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>granite33_2b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1252, 1252, 1243], reported [1252, 1252, 1243]"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>granite33_2b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5750510161745477, reported 0.5750510161745477, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>granite33_2b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5849623975999495, reported 0.5849623975999495, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>granite33_2b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4871712636405556, reported 0.4871712636405556, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>granite33_2b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>granite33_2b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6020816653322658, reported 0.6020816653322658, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>granite33_2b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.617827595409661, reported 0.617827595409661, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>granite33_2b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6137831189463434, reported 0.6137831189463434, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>qwen25_05b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1252, 1252, 1243], reported [1252, 1252, 1243]"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>qwen25_05b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5371513499403688, reported 0.5371513499403688, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>qwen25_05b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5576494580183692, reported 0.5576494580183692, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>qwen25_05b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4017751040461981, reported 0.40177510404619815, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>qwen25_05b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>qwen25_05b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5540432345876701, reported 0.5540432345876701, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>qwen25_05b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5890045369629037, reported 0.5890045369629037, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>qwen25_05b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5840470025615343, reported 0.5840470025615343, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_05b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1250, 1248, 1249], reported [1250, 1248, 1249]"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_05b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5100343629313279, reported 0.5100343629313279, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_05b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.539025006302238, reported 0.539025006302238, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_05b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4627192979199884, reported 0.4627192979199884, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_05b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_05b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5116092874299439, reported 0.5116092874299439, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_05b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5460368294635709, reported 0.5460368294635709, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_05b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5457775850677238, reported 0.5457775850677238, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_15b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1250, 1248, 1249], reported [1250, 1248, 1249]"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_15b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5498818473340131, reported 0.5498818473340131, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_15b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5786221309571327, reported 0.5786221309571326, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_15b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4871712636405556, reported 0.4871712636405556, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_15b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_15b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.589271417133707, reported 0.589271417133707, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_15b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6042167066986923, reported 0.6042167066986923, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_15b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6047491168337089, reported 0.6047491168337089, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>granite33_2b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1250, 1259, 1238], reported [1250, 1259, 1238]"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>granite33_2b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.49974293237802714, reported 0.49974293237802714, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>granite33_2b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.508303614988685, reported 0.508303614988685, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>granite33_2b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4627192979199884, reported 0.46271929791998834, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>granite33_2b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>granite33_2b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5014678409394182, reported 0.5014678409394182, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>granite33_2b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5102748865759275, reported 0.5102748865759275, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>granite33_2b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5099155095657562, reported 0.5099155095657562, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>qwen25_15b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1250, 1259, 1238], reported [1250, 1259, 1238]"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>qwen25_15b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.49849057932292107, reported 0.49849057932292107, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>qwen25_15b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5038543818527178, reported 0.5038543818527178, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>qwen25_15b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4017751040461981, reported 0.4017751040461981, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>qwen25_15b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>qwen25_15b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5182812917000267, reported 0.5182812917000267, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>qwen25_15b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5148118494795837, reported 0.5148118494795837, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>qwen25_15b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5202977018113348, reported 0.5202977018113348, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>granite33_2b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1250, 1250, 1247], reported [1250, 1250, 1247]"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>granite33_2b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5567935857226514, reported 0.5567935857226515, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>granite33_2b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5776789194896007, reported 0.5776789194896007, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>granite33_2b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4871712636405556, reported 0.4871712636405556, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>granite33_2b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>granite33_2b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5906058179877235, reported 0.5906058179877235, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>granite33_2b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.610088070456365, reported 0.610088070456365, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>granite33_2b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.6122810910988079, reported 0.6122810910988079, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>qwen25_05b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [1250, 1250, 1247], reported [1250, 1250, 1247]"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>qwen25_05b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5303822689997316, reported 0.5303822689997315, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>qwen25_05b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5498498633623601, reported 0.5498498633623601, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>qwen25_05b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4017751040461981, reported 0.40177510404619815, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>qwen25_05b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>qwen25_05b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5593808380037363, reported 0.5593808380037363, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>qwen25_05b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5858019749132639, reported 0.5858019749132639, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>qwen25_05b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5883384729418839, reported 0.5883384729418839, tolerance 1e-09"
+  },
+  {
+   "name": "means: length 3 avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.4373748088551157, tolerance 1e-09"
+  },
+  {
+   "name": "means: length 3 forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5205392273698708, reported 0.5205392273698708, tolerance 1e-09"
+  },
+  {
+   "name": "means: length 3 ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5274072390873349, reported 0.5274072390873349, tolerance 1e-09"
+  },
+  {
+   "name": "means: length 3 best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5530423753049424, reported 0.5530423753049423, tolerance 1e-09"
+  },
+  {
+   "name": "means: length 3 random_f1 is the mean of the reported rows",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4733620369467504, reported 0.4733620369467504, tolerance 1e-12"
+  },
+  {
+   "name": "chains: length 4 lists every ordered chain once",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [('granite33_2b', 'qwen25_05b', 'qwen25_15b', 'qwen3_17b'), ('granite33_2b', 'qwen25_05b', 'qwen3_17b', 'qwen25_15b'), ('granite33_2b', 'qwen25_15b', 'qwen25_05b', 'qwen3_17b'), ('granite33_2b', 'qwen25_15b', 'qwen3_17b', 'qwen25_05b'), ('granite33_2b', 'qwen3_17b', 'qwen25_05b', 'qwen25_15b'), ('granite33_2b', 'qwen3_17b', 'qwen25_15b', 'qwen25_05b'), ('qwen25_05b', 'granite33_2b', 'qwen25_15b', 'qwen3_17b'), ('qwen25_05b', 'granite33_2b', 'qwen3_17b', 'qwen25_15b'), ('qwen25_05b', 'qwen25_15b', 'granite33_2b', 'qwen3_17b'), ('qwen25_05b', 'qwen25_15b', 'qwen3_17b', 'granite33_2b'), ('qwen25_05b', 'qwen3_17b', 'granite33_2b', 'qwen25_15b'), ('qwen25_05b', 'qwen3_17b', 'qwen25_15b', 'granite33_2b'), ('qwen25_15b', 'granite33_2b', 'qwen25_05b', 'qwen3_17b'), ('qwen25_15b', 'granite33_2b', 'qwen3_17b', 'qwen25_05b'), ('qwen25_15b', 'qwen25_05b', 'granite33_2b', 'qwen3_17b'), ('qwen25_15b', 'qwen25_05b', 'qwen3_17b', 'granite33_2b'), ('qwen25_15b', 'qwen3_17b', 'granite33_2b', 'qwen25_05b'), ('qwen25_15b', 'qwen3_17b', 'qwen25_05b', 'granite33_2b'), ('qwen3_17b', 'granite33_2b', 'qwen25_05b', 'qwen25_15b'), ('qwen3_17b', 'granite33_2b', 'qwen25_15b', 'qwen25_05b'), ('qwen3_17b', 'qwen25_05b', 'granite33_2b', 'qwen25_15b'), ('qwen3_17b', 'qwen25_05b', 'qwen25_15b', 'granite33_2b'), ('qwen3_17b', 'qwen25_15b', 'granite33_2b', 'qwen25_05b'), ('qwen3_17b', 'qwen25_15b', 'qwen25_05b', 'granite33_2b')], reported [('granite33_2b', 'qwen25_05b', 'qwen25_15b', 'qwen3_17b'), ('granite33_2b', 'qwen25_05b', 'qwen3_17b', 'qwen25_15b'), ('granite33_2b', 'qwen25_15b', 'qwen25_05b', 'qwen3_17b'), ('granite33_2b', 'qwen25_15b', 'qwen3_17b', 'qwen25_05b'), ('granite33_2b', 'qwen3_17b', 'qwen25_05b', 'qwen25_15b'), ('granite33_2b', 'qwen3_17b', 'qwen25_15b', 'qwen25_05b'), ('qwen25_05b', 'granite33_2b', 'qwen25_15b', 'qwen3_17b'), ('qwen25_05b', 'granite33_2b', 'qwen3_17b', 'qwen25_15b'), ('qwen25_05b', 'qwen25_15b', 'granite33_2b', 'qwen3_17b'), ('qwen25_05b', 'qwen25_15b', 'qwen3_17b', 'granite33_2b'), ('qwen25_05b', 'qwen3_17b', 'granite33_2b', 'qwen25_15b'), ('qwen25_05b', 'qwen3_17b', 'qwen25_15b', 'granite33_2b'), ('qwen25_15b', 'granite33_2b', 'qwen25_05b', 'qwen3_17b'), ('qwen25_15b', 'granite33_2b', 'qwen3_17b', 'qwen25_05b'), ('qwen25_15b', 'qwen25_05b', 'granite33_2b', 'qwen3_17b'), ('qwen25_15b', 'qwen25_05b', 'qwen3_17b', 'granite33_2b'), ('qwen25_15b', 'qwen3_17b', 'granite33_2b', 'qwen25_05b'), ('qwen25_15b', 'qwen3_17b', 'qwen25_05b', 'granite33_2b'), ('qwen3_17b', 'granite33_2b', 'qwen25_05b', 'qwen25_15b'), ('qwen3_17b', 'granite33_2b', 'qwen25_15b', 'qwen25_05b'), ('qwen3_17b', 'qwen25_05b', 'granite33_2b', 'qwen25_15b'), ('qwen3_17b', 'qwen25_05b', 'qwen25_15b', 'granite33_2b'), ('qwen3_17b', 'qwen25_15b', 'granite33_2b', 'qwen25_05b'), ('qwen3_17b', 'qwen25_15b', 'qwen25_05b', 'granite33_2b')]"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen25_15b>qwen3_17b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [936, 953, 935, 923], reported [936, 953, 935, 923]"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen25_15b>qwen3_17b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5212521347893152, reported 0.5212521347893152, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen25_15b>qwen3_17b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5204716067524978, reported 0.5204716067524978, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen25_15b>qwen3_17b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.4373748088551157, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen25_15b>qwen3_17b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen25_15b>qwen3_17b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5353616226314385, reported 0.5353616226314385, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen25_15b>qwen3_17b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5300240192153723, reported 0.5300240192153723, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen25_15b>qwen3_17b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5300407434620802, reported 0.5300407434620802, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen3_17b>qwen25_15b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [936, 953, 931, 927], reported [936, 953, 931, 927]"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen3_17b>qwen25_15b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5216872726878822, reported 0.5216872726878822, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen3_17b>qwen25_15b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5141941957269508, reported 0.5141941957269508, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen3_17b>qwen25_15b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.43737480885511576, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen3_17b>qwen25_15b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen3_17b>qwen25_15b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5382973045102749, reported 0.5382973045102749, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen3_17b>qwen25_15b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5217507339204697, reported 0.5217507339204697, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_05b>qwen3_17b>qwen25_15b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5223243514416659, reported 0.5223243514416659, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen25_05b>qwen3_17b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [936, 945, 935, 931], reported [936, 945, 935, 931]"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen25_05b>qwen3_17b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.529767584083436, reported 0.529767584083436, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen25_05b>qwen3_17b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5439900793897432, reported 0.5439900793897432, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen25_05b>qwen3_17b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.4373748088551157, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen25_05b>qwen3_17b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen25_05b>qwen3_17b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5489725113424072, reported 0.5489725113424072, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen25_05b>qwen3_17b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5655190819322125, reported 0.5655190819322125, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen25_05b>qwen3_17b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5684549324764918, reported 0.5684549324764918, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen3_17b>qwen25_05b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [936, 945, 950, 916], reported [936, 945, 950, 916]"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen3_17b>qwen25_05b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5471947202725539, reported 0.5471947202725539, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen3_17b>qwen25_05b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5717500616469215, reported 0.5717500616469215, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen3_17b>qwen25_05b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.4373748088551157, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen3_17b>qwen25_05b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen3_17b>qwen25_05b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.559914598345343, reported 0.559914598345343, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen3_17b>qwen25_05b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5922070990125433, reported 0.5922070990125433, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen25_15b>qwen3_17b>qwen25_05b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5903134835090789, reported 0.5903134835090789, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_05b>qwen25_15b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [936, 953, 932, 926], reported [936, 953, 932, 926]"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_05b>qwen25_15b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5213032380676962, reported 0.5213032380676962, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_05b>qwen25_15b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5322293397146368, reported 0.5322293397146368, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_05b>qwen25_15b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.43737480885511576, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_05b>qwen25_15b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_05b>qwen25_15b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.533226581265012, reported 0.533226581265012, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_05b>qwen25_15b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5398985855350947, reported 0.5398985855350947, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_05b>qwen25_15b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.541845726099665, reported 0.541845726099665, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_15b>qwen25_05b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [936, 953, 931, 927], reported [936, 953, 931, 927]"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_15b>qwen25_05b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5453202190130949, reported 0.5453202190130949, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_15b>qwen25_05b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5659957236450329, reported 0.5659957236450328, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_15b>qwen25_05b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.43737480885511576, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_15b>qwen25_05b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_15b>qwen25_05b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.563384040565786, reported 0.563384040565786, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_15b>qwen25_05b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5879370162796904, reported 0.5879370162796904, tolerance 1e-09"
+  },
+  {
+   "name": "chain granite33_2b>qwen3_17b>qwen25_15b>qwen25_05b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5919228783968422, reported 0.5919228783968422, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen25_15b>qwen3_17b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [945, 934, 939, 929], reported [945, 934, 939, 929]"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen25_15b>qwen3_17b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5279712824946302, reported 0.5279712824946303, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen25_15b>qwen3_17b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5133817727958162, reported 0.5133817727958162, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen25_15b>qwen3_17b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.4373748088551157, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen25_15b>qwen3_17b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen25_15b>qwen3_17b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5473712303175874, reported 0.5473712303175874, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen25_15b>qwen3_17b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5257539364825193, reported 0.5257539364825193, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen25_15b>qwen3_17b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5307751838918582, reported 0.5307751838918582, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen3_17b>qwen25_15b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [945, 934, 941, 927], reported [945, 934, 941, 927]"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen3_17b>qwen25_15b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5224376272370684, reported 0.5224376272370684, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen3_17b>qwen25_15b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5107107011007354, reported 0.5107107011007354, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen3_17b>qwen25_15b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.43737480885511576, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen3_17b>qwen25_15b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen3_17b>qwen25_15b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5452361889511609, reported 0.5452361889511609, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen3_17b>qwen25_15b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5206832132372565, reported 0.5206832132372565, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>granite33_2b>qwen3_17b>qwen25_15b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5269126124976639, reported 0.5269126124976639, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>granite33_2b>qwen3_17b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [945, 943, 932, 927], reported [945, 943, 932, 927]"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>granite33_2b>qwen3_17b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5241537793513478, reported 0.5241537793513478, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>granite33_2b>qwen3_17b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5138245957885298, reported 0.5138245957885298, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>granite33_2b>qwen3_17b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.4373748088551157, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>granite33_2b>qwen3_17b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>granite33_2b>qwen3_17b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5396317053642914, reported 0.5396317053642914, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>granite33_2b>qwen3_17b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5268214571657326, reported 0.5268214571657326, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>granite33_2b>qwen3_17b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5350504011869638, reported 0.5350504011869638, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>qwen3_17b>granite33_2b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [945, 943, 930, 929], reported [945, 943, 930, 929]"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>qwen3_17b>granite33_2b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5215388638713997, reported 0.5215388638713997, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>qwen3_17b>granite33_2b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5133871692409356, reported 0.5133871692409356, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>qwen3_17b>granite33_2b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.4373748088551157, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>qwen3_17b>granite33_2b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>qwen3_17b>granite33_2b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5372297838270617, reported 0.5372297838270617, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>qwen3_17b>granite33_2b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5268214571657326, reported 0.5268214571657326, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen25_15b>qwen3_17b>granite33_2b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5322488954543239, reported 0.5322488954543239, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>granite33_2b>qwen25_15b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [945, 936, 934, 932], reported [945, 936, 934, 932]"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>granite33_2b>qwen25_15b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5210700826477556, reported 0.5210700826477556, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>granite33_2b>qwen25_15b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.515034198950028, reported 0.515034198950028, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>granite33_2b>qwen25_15b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.4373748088551157, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>granite33_2b>qwen25_15b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>granite33_2b>qwen25_15b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5439017880971444, reported 0.5439017880971444, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>granite33_2b>qwen25_15b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5244195356285029, reported 0.5244195356285029, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>granite33_2b>qwen25_15b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5302070534408815, reported 0.5302070534408815, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>qwen25_15b>granite33_2b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [945, 936, 933, 933], reported [945, 936, 933, 933]"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>qwen25_15b>granite33_2b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5145813975064789, reported 0.5145813975064789, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>qwen25_15b>granite33_2b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5099137761564008, reported 0.5099137761564009, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>qwen25_15b>granite33_2b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.4373748088551157, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>qwen25_15b>granite33_2b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>qwen25_15b>granite33_2b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5340272217774219, reported 0.5340272217774219, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>qwen25_15b>granite33_2b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5230851347744863, reported 0.5230851347744863, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_05b>qwen3_17b>qwen25_15b>granite33_2b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5321454016585924, reported 0.5321454016585924, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen25_05b>qwen3_17b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [938, 936, 943, 930], reported [938, 936, 943, 930]"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen25_05b>qwen3_17b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5217401492701513, reported 0.5217401492701513, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen25_05b>qwen3_17b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5342853196402655, reported 0.5342853196402656, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen25_05b>qwen3_17b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.4373748088551157, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen25_05b>qwen3_17b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen25_05b>qwen3_17b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5361622631438484, reported 0.5361622631438484, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen25_05b>qwen3_17b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5551107552708834, reported 0.5551107552708834, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen25_05b>qwen3_17b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5613180893505082, reported 0.5613180893505082, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen3_17b>qwen25_05b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [938, 936, 954, 919], reported [938, 936, 954, 919]"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen3_17b>qwen25_05b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5374103926514634, reported 0.5374103926514634, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen3_17b>qwen25_05b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5653833078227354, reported 0.5653833078227354, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen3_17b>qwen25_05b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.4373748088551157, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen3_17b>qwen25_05b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen3_17b>qwen25_05b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5465705898051775, reported 0.5465705898051775, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen3_17b>qwen25_05b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5847344542300507, reported 0.5847344542300507, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>granite33_2b>qwen3_17b>qwen25_05b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5876476982549576, reported 0.5876476982549576, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>granite33_2b>qwen3_17b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [938, 954, 929, 926], reported [938, 954, 929, 926]"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>granite33_2b>qwen3_17b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5312001098693034, reported 0.5312001098693034, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>granite33_2b>qwen3_17b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5297611341655791, reported 0.5297611341655791, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>granite33_2b>qwen3_17b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.4373748088551157, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>granite33_2b>qwen3_17b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>granite33_2b>qwen3_17b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5492393915132106, reported 0.5492393915132106, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>granite33_2b>qwen3_17b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5505737923672271, reported 0.5505737923672271, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>granite33_2b>qwen3_17b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5582163618818528, reported 0.5582163618818528, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>qwen3_17b>granite33_2b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [938, 954, 935, 920], reported [938, 954, 935, 920]"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>qwen3_17b>granite33_2b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5259861898416242, reported 0.5259861898416243, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>qwen3_17b>granite33_2b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5282010418196893, reported 0.5282010418196893, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>qwen3_17b>granite33_2b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.4373748088551157, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>qwen3_17b>granite33_2b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>qwen3_17b>granite33_2b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5441686682679477, reported 0.5441686682679477, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>qwen3_17b>granite33_2b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5497731518548172, reported 0.5497731518548172, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen25_05b>qwen3_17b>granite33_2b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5563465065497586, reported 0.5563465065497586, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>granite33_2b>qwen25_05b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [938, 947, 932, 930], reported [938, 947, 932, 930]"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>granite33_2b>qwen25_05b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5361945572575255, reported 0.5361945572575255, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>granite33_2b>qwen25_05b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5613315457311195, reported 0.5613315457311197, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>granite33_2b>qwen25_05b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.43737480885511576, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>granite33_2b>qwen25_05b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>granite33_2b>qwen25_05b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5460368294635709, reported 0.5460368294635709, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>granite33_2b>qwen25_05b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5823325326928209, reported 0.5823325326928209, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>granite33_2b>qwen25_05b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5835183874558778, reported 0.5835183874558778, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>qwen25_05b>granite33_2b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [938, 947, 935, 927], reported [938, 947, 935, 927]"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>qwen25_05b>granite33_2b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5282903746403129, reported 0.528290374640313, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>qwen25_05b>granite33_2b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.544353048854851, reported 0.544353048854851, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>qwen25_05b>granite33_2b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.43737480885511576, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>qwen25_05b>granite33_2b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>qwen25_05b>granite33_2b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5393648251934882, reported 0.5393648251934882, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>qwen25_05b>granite33_2b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.562583400053376, reported 0.562583400053376, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen25_15b>qwen3_17b>qwen25_05b>granite33_2b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5658699426754165, reported 0.5658699426754165, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_05b>qwen25_15b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [941, 935, 949, 922], reported [941, 935, 949, 922]"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_05b>qwen25_15b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5166756189307607, reported 0.5166756189307607, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_05b>qwen25_15b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5307402121549721, reported 0.5307402121549721, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_05b>qwen25_15b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.43737480885511576, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_05b>qwen25_15b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_05b>qwen25_15b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5284227381905524, reported 0.5284227381905524, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_05b>qwen25_15b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5382973045102749, reported 0.5382973045102749, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_05b>qwen25_15b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5385720087910346, reported 0.5385720087910346, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_15b>qwen25_05b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [941, 935, 943, 928], reported [941, 935, 943, 928]"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_15b>qwen25_05b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.545322152448644, reported 0.545322152448644, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_15b>qwen25_05b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5649246951349256, reported 0.5649246951349256, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_15b>qwen25_05b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.43737480885511576, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_15b>qwen25_05b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_15b>qwen25_05b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5639178009073926, reported 0.5639178009073926, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_15b>qwen25_05b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5868694955964772, reported 0.5868694955964772, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>granite33_2b>qwen25_15b>qwen25_05b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5911719234735706, reported 0.5911719234735706, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>granite33_2b>qwen25_15b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [941, 939, 933, 934], reported [941, 939, 933, 934]"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>granite33_2b>qwen25_15b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.53314336977631, reported 0.5331433697763102, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>granite33_2b>qwen25_15b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5290567041526866, reported 0.5290567041526866, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>granite33_2b>qwen25_15b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.4373748088551157, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>granite33_2b>qwen25_15b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>granite33_2b>qwen25_15b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5497731518548172, reported 0.5497731518548172, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>granite33_2b>qwen25_15b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5369629036562583, reported 0.5369629036562583, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>granite33_2b>qwen25_15b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5422079906306323, reported 0.5422079906306323, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>qwen25_15b>granite33_2b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [941, 939, 935, 932], reported [941, 939, 935, 932]"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>qwen25_15b>granite33_2b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5226272492635965, reported 0.5226272492635965, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>qwen25_15b>granite33_2b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5245844522253248, reported 0.5245844522253248, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>qwen25_15b>granite33_2b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.4373748088551157, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>qwen25_15b>granite33_2b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>qwen25_15b>granite33_2b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5356285028022418, reported 0.5356285028022418, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>qwen25_15b>granite33_2b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5350947424606352, reported 0.5350947424606352, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_05b>qwen25_15b>granite33_2b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5433668133327951, reported 0.5433668133327951, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>granite33_2b>qwen25_05b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [941, 937, 934, 935], reported [941, 937, 934, 935]"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>granite33_2b>qwen25_05b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5318040762851974, reported 0.5318040762851974, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>granite33_2b>qwen25_05b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5556916001792541, reported 0.5556916001792541, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>granite33_2b>qwen25_05b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.43737480885511576, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>granite33_2b>qwen25_05b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>granite33_2b>qwen25_05b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5457699492927676, reported 0.5457699492927676, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>granite33_2b>qwen25_05b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.578062449959968, reported 0.578062449959968, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>granite33_2b>qwen25_05b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5812009516707504, reported 0.5812009516707504, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>qwen25_05b>granite33_2b: kept_sizes",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed [941, 937, 946, 923], reported [941, 937, 946, 923]"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>qwen25_05b>granite33_2b: forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5289073331498384, reported 0.5289073331498383, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>qwen25_05b>granite33_2b: ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5424239685379312, reported 0.5424239685379311, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>qwen25_05b>granite33_2b: avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.43737480885511576, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>qwen25_05b>granite33_2b: best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>qwen25_05b>granite33_2b: forward_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5455030691219642, reported 0.5455030691219642, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>qwen25_05b>granite33_2b: ensemble_acc",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.563384040565786, reported 0.563384040565786, tolerance 1e-09"
+  },
+  {
+   "name": "chain qwen3_17b>qwen25_15b>qwen25_05b>granite33_2b: ensemble_favg",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5684231868494498, reported 0.5684231868494498, tolerance 1e-09"
+  },
+  {
+   "name": "means: length 4 avg_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.43737480885511576, reported 0.4373748088551157, tolerance 1e-09"
+  },
+  {
+   "name": "means: length 4 forward_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5282324906419745, reported 0.5282324906419745, tolerance 1e-09"
+  },
+  {
+   "name": "means: length 4 ensemble_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5348175104719818, reported 0.5348175104719818, tolerance 1e-09"
+  },
+  {
+   "name": "means: length 4 best_single_f1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "means: length 4 random_f1 is the mean of the reported rows",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.4756270500155315, reported 0.4756270500155315, tolerance 1e-12"
+  },
+  {
+   "name": "secondary: share of length-4 chains where the ensemble beats its best single link",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.20833333333333334, reported 0.20833333333333334, tolerance 1e-09"
+  },
+  {
+   "name": "chain tests: fixed order",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed ['qwen3_17b', 'granite33_2b', 'qwen25_15b', 'qwen25_05b'], reported ['qwen3_17b', 'granite33_2b', 'qwen25_15b', 'qwen25_05b']"
+  },
+  {
+   "name": "chain tests: best single link by macro F1",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 'qwen3_17b', reported 'qwen3_17b'"
+  },
+  {
+   "name": "chain tests: the same link is best by accuracy",
+   "ok": true,
+   "gating": false,
+   "detail": "qwen3_17b"
+  },
+  {
+   "name": "chain tests: ensemble_vs_best_single x_only_correct",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 409, reported 409"
+  },
+  {
+   "name": "chain tests: ensemble_vs_best_single y_only_correct",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 390, reported 390"
+  },
+  {
+   "name": "chain tests: ensemble_vs_best_single discordant",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 799, reported 799"
+  },
+  {
+   "name": "chain tests: ensemble_vs_forward x_only_correct",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 183, reported 183"
+  },
+  {
+   "name": "chain tests: ensemble_vs_forward y_only_correct",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 97, reported 97"
+  },
+  {
+   "name": "chain tests: ensemble_vs_forward discordant",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 280, reported 280"
+  },
+  {
+   "name": "chain tests: ensemble_vs_best_single exact McNemar p",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5242846903030186, reported 0.524284690303018, tolerance 5.242846903030186e-07"
+  },
+  {
+   "name": "chain tests: ensemble_vs_best_single discordant = x_only + y_only",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 799, reported 799"
+  },
+  {
+   "name": "chain tests: ensemble_vs_best_single 30-pair floor",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed True, reported True"
+  },
+  {
+   "name": "chain tests: ensemble_vs_forward exact McNemar p",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 3.079252493364411e-07, reported 3.079252493364441e-07, tolerance 1e-12"
+  },
+  {
+   "name": "chain tests: ensemble_vs_forward discordant = x_only + y_only",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 280, reported 280"
+  },
+  {
+   "name": "chain tests: ensemble_vs_forward 30-pair floor",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed True, reported True"
+  },
+  {
+   "name": "chain tests: forward_vs_random exact McNemar p",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 2.6307641872284408e-09, reported 2.630764187228436e-09, tolerance 1e-12"
+  },
+  {
+   "name": "chain tests: forward_vs_random discordant = x_only + y_only",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 1262, reported 1262"
+  },
+  {
+   "name": "chain tests: forward_vs_random 30-pair floor",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed True, reported True"
+  },
+  {
+   "name": "chain tests: forward_vs_random Holm-adjusted p",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 7.892292561685323e-09, reported 7.892292561685308e-09, tolerance 1e-12"
+  },
+  {
+   "name": "chain tests: ensemble_vs_forward Holm-adjusted p",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 6.158504986728822e-07, reported 6.158504986728882e-07, tolerance 1e-12"
+  },
+  {
+   "name": "chain tests: ensemble_vs_best_single Holm-adjusted p",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.5242846903030186, reported 0.524284690303018, tolerance 5.242846903030186e-07"
+  },
+  {
+   "name": "chain tests: three tests reported",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed ['ensemble_vs_best_single', 'ensemble_vs_forward', 'forward_vs_random'], reported ['ensemble_vs_best_single', 'ensemble_vs_forward', 'forward_vs_random']"
+  },
+  {
+   "name": "bootstrap: lower bound within 0.4 bootstrap SD of the reported bound",
+   "ok": true,
+   "gating": true,
+   "detail": "validator 0.014743, reported 0.014064, tolerance 0.001923"
+  },
+  {
+   "name": "bootstrap: upper bound within 0.4 bootstrap SD of the reported bound",
+   "ok": true,
+   "gating": true,
+   "detail": "validator 0.032776, reported 0.033396, tolerance 0.001923"
+  },
+  {
+   "name": "bootstrap: SD within 10% of the reported SD",
+   "ok": true,
+   "gating": true,
+   "detail": "validator 0.004639, reported 0.004806"
+  },
+  {
+   "name": "verdict: the validator's own interval gives the same outcome rule",
+   "ok": true,
+   "gating": true,
+   "detail": "rule 4"
+  },
+  {
+   "name": "random forwarding: all 60 reported random_f1 within 5 standard errors of 200 validator trials",
+   "ok": true,
+   "gating": true,
+   "detail": "worst z 2.99"
+  },
+  {
+   "name": "chain tests: forward_vs_random implied random-draw correct count within 5 SD of validator draws",
+   "ok": true,
+   "gating": true,
+   "detail": "implied 1901, validator mean 1893.0, z 0.34"
+  },
+  {
+   "name": "chain tests: forward_vs_random discordant count within 5 SD of validator draws",
+   "ok": true,
+   "gating": true,
+   "detail": "reported 1262, validator mean 1223.6, z 1.48"
+  },
+  {
+   "name": "rerun: granite33_2b clean-rerun label file is byte-identical to run-1",
+   "ok": true,
+   "gating": true,
+   "detail": "2cf885a9e0d3 against 2cf885a9e0d3"
+  },
+  {
+   "name": "rerun: qwen25_05b clean-rerun label file is byte-identical to run-1",
+   "ok": true,
+   "gating": true,
+   "detail": "657809a10008 against 657809a10008"
+  },
+  {
+   "name": "rerun: qwen25_15b clean-rerun label file is byte-identical to run-1",
+   "ok": true,
+   "gating": true,
+   "detail": "a8bc54ec4b3a against a8bc54ec4b3a"
+  },
+  {
+   "name": "rerun: qwen3_17b clean-rerun label file is byte-identical to run-1",
+   "ok": true,
+   "gating": true,
+   "detail": "963b420ddb03 against 963b420ddb03"
+  },
+  {
+   "name": "rerun: results/rerun/extension/rerun-1/analysis.json equals run-1 in every leaf",
+   "ok": true,
+   "gating": true,
+   "detail": "1108 leaves, 0 differ"
+  },
+  {
+   "name": "rerun: results/rerun/extension/rerun-1-original-labels/analysis.json equals run-1 in every leaf",
+   "ok": true,
+   "gating": true,
+   "detail": "1108 leaves, 0 differ"
+  },
+  {
+   "name": "rerun: the rerun record says matched with no differences",
+   "ok": true,
+   "gating": true,
+   "detail": ""
+  },
+  {
+   "name": "rerun: the rerun record's primary endpoint equals the validator's",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 0.023690267346283378, reported 0.023690267346283378, tolerance 1e-09"
+  },
+  {
+   "name": "rerun: every rerun step exited 0",
+   "ok": true,
+   "gating": true,
+   "detail": "9 steps: ['uv-sync', 'uv-pip-freeze', 'verify-inputs', 'label-granite33_2b', 'label-qwen25_05b', 'label-qwen25_15b', 'label-qwen3_17b', 'analysis-rerun-labels', 'analysis-original-labels']"
+  },
+  {
+   "name": "rerun: one rerun model pass per model",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed ['granite33_2b', 'qwen25_05b', 'qwen25_15b', 'qwen3_17b'], reported ['granite33_2b', 'qwen25_05b', 'qwen25_15b', 'qwen3_17b']"
+  },
+  {
+   "name": "rerun: granite33_2b rerun pass output_sha256 equals the run-1 label file",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed '2cf885a9e0d3e9b48ce0c98aef3535c703c4b80478fdd5597d2f228a78556b34', reported '2cf885a9e0d3e9b48ce0c98aef3535c703c4b80478fdd5597d2f228a78556b34'"
+  },
+  {
+   "name": "rerun: qwen25_05b rerun pass output_sha256 equals the run-1 label file",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed '657809a10008afd2fa10273c45dfd8d5e0b2edf68bf57a3d0a4900efc8406877', reported '657809a10008afd2fa10273c45dfd8d5e0b2edf68bf57a3d0a4900efc8406877'"
+  },
+  {
+   "name": "rerun: qwen25_15b rerun pass output_sha256 equals the run-1 label file",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed 'a8bc54ec4b3a1ba2f087e13fc6624703588eafd64da27df1ba103fbb68149c3a', reported 'a8bc54ec4b3a1ba2f087e13fc6624703588eafd64da27df1ba103fbb68149c3a'"
+  },
+  {
+   "name": "rerun: qwen3_17b rerun pass output_sha256 equals the run-1 label file",
+   "ok": true,
+   "gating": true,
+   "detail": "recomputed '963b420ddb031478ac079f97c8e37d090cfbdbf02edba3707651cc1274673764', reported '963b420ddb031478ac079f97c8e37d090cfbdbf02edba3707651cc1274673764'"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: two rows swapped in one label file (qwen25_15b)",
+   "rejected": true,
+   "new_failed_checks": 2,
+   "first_failed": [
+    "cohort: qwen25_15b holds exactly the evaluation keys in NRC file order",
+    "cohort: the four label files list the same keys in the same order"
+   ],
+   "rejected_by_non_hash_check": true
+  },
+  {
+   "name": "reorder: the same two rows swapped in all four label files",
+   "rejected": true,
+   "new_failed_checks": 4,
+   "first_failed": [
+    "cohort: granite33_2b holds exactly the evaluation keys in NRC file order",
+    "cohort: qwen25_05b holds exactly the evaluation keys in NRC file order",
+    "cohort: qwen25_15b holds exactly the evaluation keys in NRC file order",
+    "cohort: qwen3_17b holds exactly the evaluation keys in NRC file order"
+   ],
+   "rejected_by_non_hash_check": true
+  },
+  {
+   "name": "score change: one confidence raised across the two-link cutoff, log probabilities kept consistent",
+   "rejected": true,
+   "new_failed_checks": 32,
+   "first_failed": [
+    "pair qwen3_17b>granite33_2b: n_keep",
+    "pair qwen3_17b>granite33_2b: n_fwd",
+    "pair qwen3_17b>granite33_2b: penalty",
+    "pair qwen3_17b>granite33_2b: selection"
+   ],
+   "rejected_by_non_hash_check": true
+  },
+  {
+   "name": "membership change: one evaluation item dropped from all four label files",
+   "rejected": true,
+   "new_failed_checks": 670,
+   "first_failed": [
+    "cohort: granite33_2b holds exactly the evaluation keys in NRC file order",
+    "cohort: qwen25_05b holds exactly the evaluation keys in NRC file order",
+    "cohort: qwen25_15b holds exactly the evaluation keys in NRC file order",
+    "cohort: qwen3_17b holds exactly the evaluation keys in NRC file order"
+   ],
+   "rejected_by_non_hash_check": true
+  },
+  {
+   "name": "membership change: one evaluation item replaced by a development item in all four files",
+   "rejected": true,
+   "new_failed_checks": 552,
+   "first_failed": [
+    "cohort: granite33_2b holds exactly the evaluation keys in NRC file order",
+    "cohort: qwen25_05b holds exactly the evaluation keys in NRC file order",
+    "cohort: qwen25_15b holds exactly the evaluation keys in NRC file order",
+    "cohort: qwen3_17b holds exactly the evaluation keys in NRC file order"
+   ],
+   "rejected_by_non_hash_check": true
+  },
+  {
+   "name": "label flip: one prediction changed by swapping its top two log probabilities (qwen3_17b)",
+   "rejected": true,
+   "new_failed_checks": 255,
+   "first_failed": [
+    "singles: qwen3_17b macro_f1",
+    "singles: qwen3_17b accuracy",
+    "singles: qwen3_17b acc_top_third",
+    "pair granite33_2b>qwen3_17b: penalty"
+   ],
+   "rejected_by_non_hash_check": true
+  },
+  {
+   "name": "label flip: one gold label changed in one label file",
+   "rejected": true,
+   "new_failed_checks": 381,
+   "first_failed": [
+    "cohort: granite33_2b gold labels equal the NRC zip",
+    "singles: granite33_2b macro_f1",
+    "singles: qwen25_05b macro_f1",
+    "singles: qwen25_05b accuracy"
+   ],
+   "rejected_by_non_hash_check": true
+  },
+  {
+   "name": "label flip: one gold label changed in all four label files",
+   "rejected": true,
+   "new_failed_checks": 384,
+   "first_failed": [
+    "cohort: granite33_2b gold labels equal the NRC zip",
+    "cohort: qwen25_05b gold labels equal the NRC zip",
+    "cohort: qwen25_15b gold labels equal the NRC zip",
+    "cohort: qwen3_17b gold labels equal the NRC zip"
+   ],
+   "rejected_by_non_hash_check": true
+  },
+  {
+   "name": "score change: pooled penalty raised by 0.001",
+   "rejected": true,
+   "new_failed_checks": 2,
+   "first_failed": [
+    "primary endpoint: pooled penalty over the 12 pairs",
+    "primary endpoint: reported pooled penalty is the mean of the reported pair penalties"
+   ],
+   "rejected_by_non_hash_check": true
+  },
+  {
+   "name": "score change: one pair penalty raised by 0.0005",
+   "rejected": true,
+   "new_failed_checks": 3,
+   "first_failed": [
+    "pair qwen25_05b>granite33_2b: penalty",
+    "identity qwen25_05b>granite33_2b: transfer = -(kept share)(forwarded share)(penalty)",
+    "primary endpoint: reported pooled penalty is the mean of the reported pair penalties"
+   ],
+   "rejected_by_non_hash_check": true
+  },
+  {
+   "name": "score change: one length-4 ensemble F1 raised by 0.0001",
+   "rejected": true,
+   "new_failed_checks": 1,
+   "first_failed": [
+    "chain qwen25_05b>granite33_2b>qwen3_17b>qwen25_15b: ensemble_f1"
+   ],
+   "rejected_by_non_hash_check": true
+  },
+  {
+   "name": "reorder: two pair penalties swapped in the analysis",
+   "rejected": true,
+   "new_failed_checks": 4,
+   "first_failed": [
+    "pair granite33_2b>qwen25_05b: penalty",
+    "identity granite33_2b>qwen25_05b: transfer = -(kept share)(forwarded share)(penalty)",
+    "pair qwen25_05b>qwen3_17b: penalty",
+    "identity qwen25_05b>qwen3_17b: transfer = -(kept share)(forwarded share)(penalty)"
+   ],
+   "rejected_by_non_hash_check": true
+  },
+  {
+   "name": "membership change: one item moved from kept to forwarded in one pair's counts",
+   "rejected": true,
+   "new_failed_checks": 4,
+   "first_failed": [
+    "pair granite33_2b>qwen3_17b: n_keep",
+    "pair granite33_2b>qwen3_17b: n_fwd",
+    "identity granite33_2b>qwen3_17b: transfer = -(kept share)(forwarded share)(penalty)",
+    "identity granite33_2b>qwen3_17b: gain over random forwarding = selection + transfer"
+   ],
+   "rejected_by_non_hash_check": true
+  },
+  {
+   "name": "membership change: one length-3 chain's kept sizes shifted by one item",
+   "rejected": true,
+   "new_failed_checks": 1,
+   "first_failed": [
+    "chain granite33_2b>qwen3_17b>qwen25_15b: kept_sizes"
+   ],
+   "rejected_by_non_hash_check": true
+  },
+  {
+   "name": "label flip: verdict replaced by the rule 3 text",
+   "rejected": true,
+   "new_failed_checks": 1,
+   "first_failed": [
+    "verdict: outcome rules applied to the reported penalty and interval"
+   ],
+   "rejected_by_non_hash_check": true
+  },
+  {
+   "name": "score change: one discordant count in the paired tests raised by one",
+   "rejected": true,
+   "new_failed_checks": 4,
+   "first_failed": [
+    "chain tests: ensemble_vs_best_single x_only_correct",
+    "chain tests: ensemble_vs_best_single discordant",
+    "chain tests: ensemble_vs_best_single exact McNemar p",
+    "chain tests: ensemble_vs_best_single Holm-adjusted p"
+   ],
+   "rejected_by_non_hash_check": true
+  },
+  {
+   "name": "score change: one Holm-adjusted p halved",
+   "rejected": true,
+   "new_failed_checks": 1,
+   "first_failed": [
+    "chain tests: ensemble_vs_forward Holm-adjusted p"
+   ],
+   "rejected_by_non_hash_check": true
+  }
+ ],
+ "corruption_note": "Each corruption is applied to an in-memory copy and the whole deterministic suite is rerun on it. A corruption counts as rejected only if a gating check that passed on the clean data fails. The suite holds no file-hash checks, so every rejection comes from recomputation, cohort or consistency checks.",
+ "rerun_crosscheck": {
+  "rerun-1": {
+   "leaves": 1108,
+   "differing": 0
+  },
+  "rerun-1-original-labels": {
+   "leaves": 1108,
+   "differing": 0
+  }
+ },
+ "recomputed": {
+  "primary_endpoint": 0.023690267346283378,
+  "primary_endpoint_points": 2.369,
+  "pair_penalties": {
+   "granite33_2b>qwen25_05b": 0.06088290598290602,
+   "granite33_2b>qwen25_15b": 0.05888547008547007,
+   "granite33_2b>qwen3_17b": 0.06632222222222223,
+   "qwen25_05b>granite33_2b": -0.0020415977682025632,
+   "qwen25_05b>qwen25_15b": -0.04632882772515978,
+   "qwen25_05b>qwen3_17b": 0.0037849045981819263,
+   "qwen25_15b>granite33_2b": 0.12791997629602614,
+   "qwen25_15b>qwen25_05b": -0.1265324960968216,
+   "qwen25_15b>qwen3_17b": 0.03225905708327159,
+   "qwen3_17b>granite33_2b": 0.10276397414661081,
+   "qwen3_17b>qwen25_05b": 0.012981396294985736,
+   "qwen3_17b>qwen25_15b": -0.006613776964090046
+  },
+  "kept_and_forwarded": {
+   "granite33_2b>qwen25_05b": [
+    1875,
+    1872
+   ],
+   "granite33_2b>qwen25_15b": [
+    1875,
+    1872
+   ],
+   "granite33_2b>qwen3_17b": [
+    1875,
+    1872
+   ],
+   "qwen25_05b>granite33_2b": [
+    1876,
+    1871
+   ],
+   "qwen25_05b>qwen25_15b": [
+    1876,
+    1871
+   ],
+   "qwen25_05b>qwen3_17b": [
+    1876,
+    1871
+   ],
+   "qwen25_15b>granite33_2b": [
+    1880,
+    1867
+   ],
+   "qwen25_15b>qwen25_05b": [
+    1880,
+    1867
+   ],
+   "qwen25_15b>qwen3_17b": [
+    1880,
+    1867
+   ],
+   "qwen3_17b>granite33_2b": [
+    1881,
+    1866
+   ],
+   "qwen3_17b>qwen25_05b": [
+    1881,
+    1866
+   ],
+   "qwen3_17b>qwen25_15b": [
+    1881,
+    1866
+   ]
+  },
+  "outcome_rule_from_reported_interval": 4,
+  "spearman_average_ranks": 0.3006993006993007,
+  "length4_means": {
+   "forward_f1": 0.5282324906419745,
+   "ensemble_f1": 0.5348175104719818,
+   "avg_single_f1": 0.43737480885511576,
+   "best_single_f1": 0.5559985259793002
+  },
+  "monte_carlo": {
+   "bootstrap_resamples": 2000,
+   "seed": 4417,
+   "ci95": [
+    0.014742728238846571,
+    0.03277566468252608
+   ],
+   "boot_sd": 0.004638612148733467,
+   "interval_tolerance": 0.0019225221262887911,
+   "rule_from_validator_interval": 4,
+   "random_forwarding_worst_z": 2.986723378233051,
+   "forward_vs_random_z": {
+    "random_correct": 0.33839370167655203,
+    "discordant": 1.4802315124315675
+   }
+  }
+ }
+}

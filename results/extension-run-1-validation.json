@@ -1,0 +1,1215 @@
+{
+ "validator": "validate/validate_chain.py",
+ "label": "separately implemented local validation",
+ "scope": "Evaluation cohort, run-1",
+ "inputs": {
+  "private/runs/extension/run-1/labels-granite33_2b.jsonl": "2cf885a9e0d3e9b48ce0c98aef3535c703c4b80478fdd5597d2f228a78556b34",
+  "private/runs/extension/run-1/labels-qwen25_05b.jsonl": "657809a10008afd2fa10273c45dfd8d5e0b2edf68bf57a3d0a4900efc8406877",
+  "private/runs/extension/run-1/labels-qwen25_15b.jsonl": "a8bc54ec4b3a1ba2f087e13fc6624703588eafd64da27df1ba103fbb68149c3a",
+  "private/runs/extension/run-1/labels-qwen3_17b.jsonl": "963b420ddb031478ac079f97c8e37d090cfbdbf02edba3707651cc1274673764",
+  "results/extension/run-1/analysis.json": "7efd8d3fd958102a6a1cf0b05d9c4b8ef1609971d8b67a3b226437d9ea803b81",
+  "results/extension/run-1/progress.jsonl": "ac1fa0f372b1d369e568bc1c417e9177394de8c88f8becb025bbe45190825b15",
+  "PROTOCOL.md": "88d143fcc03dffa272dc64a8d735048bfdfd46b2a7f30f6f8e2af076c4ed4a2b",
+  "results/freeze.json": "ea5ce603fc6c0b160a6a70ca579363fb17bcff70abc3bd26024428d7c5422d69",
+  "cache/semeval2016/stance-data-all-annotations.zip (shared cache)": "3e5d6696699beff30167e9692d30965d3d044862b3c10a278e9fb7d5adb78427"
+ },
+ "passed": true,
+ "n_checks": 133,
+ "n_gating_failed": 0,
+ "checks": [
+  {
+   "name": "label files parse as JSON lines",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "4 files"
+  },
+  {
+   "name": "hash: labels-granite33_2b.jsonl matches progress output_sha256",
+   "ok": true,
+   "kind": "hash",
+   "gating": true,
+   "detail": "progress 2cf885a9e0d3e9b4..."
+  },
+  {
+   "name": "hash: labels-qwen25_05b.jsonl matches progress output_sha256",
+   "ok": true,
+   "kind": "hash",
+   "gating": true,
+   "detail": "progress 657809a10008afd2..."
+  },
+  {
+   "name": "hash: labels-qwen25_15b.jsonl matches progress output_sha256",
+   "ok": true,
+   "kind": "hash",
+   "gating": true,
+   "detail": "progress a8bc54ec4b3a1ba2..."
+  },
+  {
+   "name": "hash: labels-qwen3_17b.jsonl matches progress output_sha256",
+   "ok": true,
+   "kind": "hash",
+   "gating": true,
+   "detail": "progress 963b420ddb031478..."
+  },
+  {
+   "name": "split counts in the NRC zip are 100, 2814, 1249",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "{\"trial\": 100, \"train\": 2814, \"test\": 1249}"
+  },
+  {
+   "name": "NRC stance values map to for, against, neutral",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "4163 items"
+  },
+  {
+   "name": "NRC keys are unique",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "4163 keys"
+  },
+  {
+   "name": "cohort rule gives 416 development and 3747 evaluation items",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "416 development, 3747 evaluation of 4163"
+  },
+  {
+   "name": "membership: granite33_2b keys equal the eval cohort",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "3747 rows, 0 outside the cohort, 0 missing"
+  },
+  {
+   "name": "order: granite33_2b item order equals the NRC file order",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "trial, train, test file order"
+  },
+  {
+   "name": "order: granite33_2b item order equals granite33_2b",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": ""
+  },
+  {
+   "name": "gold and target: granite33_2b rows match the NRC zip",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: granite33_2b pred is the argmax of label_logprobs",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "0 rows differ"
+  },
+  {
+   "name": "identity: granite33_2b conf is top-1 minus top-2 label log probability",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "max abs difference 0, tolerance 1e-4"
+  },
+  {
+   "name": "membership: qwen25_05b keys equal the eval cohort",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "3747 rows, 0 outside the cohort, 0 missing"
+  },
+  {
+   "name": "order: qwen25_05b item order equals the NRC file order",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "trial, train, test file order"
+  },
+  {
+   "name": "order: qwen25_05b item order equals granite33_2b",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": ""
+  },
+  {
+   "name": "gold and target: qwen25_05b rows match the NRC zip",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: qwen25_05b pred is the argmax of label_logprobs",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "0 rows differ"
+  },
+  {
+   "name": "identity: qwen25_05b conf is top-1 minus top-2 label log probability",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "max abs difference 0, tolerance 1e-4"
+  },
+  {
+   "name": "membership: qwen25_15b keys equal the eval cohort",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "3747 rows, 0 outside the cohort, 0 missing"
+  },
+  {
+   "name": "order: qwen25_15b item order equals the NRC file order",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "trial, train, test file order"
+  },
+  {
+   "name": "order: qwen25_15b item order equals granite33_2b",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": ""
+  },
+  {
+   "name": "gold and target: qwen25_15b rows match the NRC zip",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: qwen25_15b pred is the argmax of label_logprobs",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "0 rows differ"
+  },
+  {
+   "name": "identity: qwen25_15b conf is top-1 minus top-2 label log probability",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "max abs difference 0, tolerance 1e-4"
+  },
+  {
+   "name": "membership: qwen3_17b keys equal the eval cohort",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "3747 rows, 0 outside the cohort, 0 missing"
+  },
+  {
+   "name": "order: qwen3_17b item order equals the NRC file order",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "trial, train, test file order"
+  },
+  {
+   "name": "order: qwen3_17b item order equals granite33_2b",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": ""
+  },
+  {
+   "name": "gold and target: qwen3_17b rows match the NRC zip",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": ""
+  },
+  {
+   "name": "identity: qwen3_17b pred is the argmax of label_logprobs",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "0 rows differ"
+  },
+  {
+   "name": "identity: qwen3_17b conf is top-1 minus top-2 label log probability",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "max abs difference 0, tolerance 1e-4"
+  },
+  {
+   "name": "count: n_items",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "3747"
+  },
+  {
+   "name": "models list",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "[\"granite33_2b\", \"qwen25_05b\", \"qwen25_15b\", \"qwen3_17b\"]"
+  },
+  {
+   "name": "singles.granite33_2b.macro_f1",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.5441739232818686, reported 0.5441739232818685, tolerance 1e-09"
+  },
+  {
+   "name": "singles.granite33_2b.accuracy",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.5649853215906058, reported 0.5649853215906058, tolerance 1e-09"
+  },
+  {
+   "name": "singles.granite33_2b.free_token_not_label",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 1.0, reported 1.0, tolerance 1e-09"
+  },
+  {
+   "name": "singles.granite33_2b.acc_top_third",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.6357085668534828, reported 0.6357085668534828, tolerance 1e-09"
+  },
+  {
+   "name": "singles.granite33_2b.acc_rest",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.5296236989591674, reported 0.5296236989591674, tolerance 1e-09"
+  },
+  {
+   "name": "count: singles.granite33_2b.n_top_third",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "1249 vs 1249"
+  },
+  {
+   "name": "singles.qwen25_05b.macro_f1",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.2879854444987963, reported 0.2879854444987963, tolerance 1e-09"
+  },
+  {
+   "name": "singles.qwen25_05b.accuracy",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.3119829196690686, reported 0.3119829196690686, tolerance 1e-09"
+  },
+  {
+   "name": "singles.qwen25_05b.free_token_not_label",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.19348812383239924, reported 0.19348812383239924, tolerance 1e-09"
+  },
+  {
+   "name": "singles.qwen25_05b.acc_top_third",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.36904761904761907, reported 0.36904761904761907, tolerance 1e-09"
+  },
+  {
+   "name": "singles.qwen25_05b.acc_rest",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.28307197426618413, reported 0.28307197426618413, tolerance 1e-09"
+  },
+  {
+   "name": "count: singles.qwen25_05b.n_top_third",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "1260 vs 1260"
+  },
+  {
+   "name": "singles.qwen25_15b.macro_f1",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.36134134166049786, reported 0.36134134166049786, tolerance 1e-09"
+  },
+  {
+   "name": "singles.qwen25_15b.accuracy",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.5593808380037363, reported 0.5593808380037363, tolerance 1e-09"
+  },
+  {
+   "name": "singles.qwen25_15b.free_token_not_label",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.013877768881772085, reported 0.013877768881772085, tolerance 1e-09"
+  },
+  {
+   "name": "singles.qwen25_15b.acc_top_third",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.7140575079872205, reported 0.7140575079872205, tolerance 1e-09"
+  },
+  {
+   "name": "singles.qwen25_15b.acc_rest",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.48176352705410824, reported 0.48176352705410824, tolerance 1e-09"
+  },
+  {
+   "name": "count: singles.qwen25_15b.n_top_third",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "1252 vs 1252"
+  },
+  {
+   "name": "singles.qwen3_17b.macro_f1",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "singles.qwen3_17b.accuracy",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.5817987723512144, reported 0.5817987723512144, tolerance 1e-09"
+  },
+  {
+   "name": "singles.qwen3_17b.free_token_not_label",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.5551107552708834, reported 0.5551107552708834, tolerance 1e-09"
+  },
+  {
+   "name": "singles.qwen3_17b.acc_top_third",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.6432, reported 0.6432, tolerance 1e-09"
+  },
+  {
+   "name": "singles.qwen3_17b.acc_rest",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.5510612735282339, reported 0.5510612735282339, tolerance 1e-09"
+  },
+  {
+   "name": "count: singles.qwen3_17b.n_top_third",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "1250 vs 1250"
+  },
+  {
+   "name": "chains of length 2: every ordered chain once",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "12 expected, 12 reported"
+  },
+  {
+   "name": "chains of length 2: forward, ensemble, single, accuracy and Favg values",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "max abs difference 1.11e-16 over 12 chains"
+  },
+  {
+   "name": "count: chains of length 2: kept sizes per link",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "0 chains differ"
+  },
+  {
+   "name": "baseline_means.2.avg_single_f1",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.43737480885511576, reported 0.43737480885511576, tolerance 1e-09"
+  },
+  {
+   "name": "baseline_means.2.forward_f1",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.500764424196125, reported 0.5007644241961249, tolerance 1e-09"
+  },
+  {
+   "name": "baseline_means.2.ensemble_f1",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.5058521838833614, reported 0.5058521838833615, tolerance 1e-09"
+  },
+  {
+   "name": "baseline_means.2.best_single_f1",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.5196141276936893, reported 0.5196141276936892, tolerance 1e-09"
+  },
+  {
+   "name": "chains of length 2: random forwarding F1 within 5 Monte Carlo standard errors",
+   "ok": true,
+   "kind": "tolerance",
+   "gating": true,
+   "detail": "worst z 1.43; validator 200 trials against the reported 20"
+  },
+  {
+   "name": "baseline_means.2.random_f1 within 0.01",
+   "ok": true,
+   "kind": "tolerance",
+   "gating": true,
+   "detail": "validator 0.46698037446683544, reported 0.4673071564640913, tolerance 0.01"
+  },
+  {
+   "name": "chains of length 3: every ordered chain once",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "24 expected, 24 reported"
+  },
+  {
+   "name": "chains of length 3: forward, ensemble, single, accuracy and Favg values",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "max abs difference 1.11e-16 over 24 chains"
+  },
+  {
+   "name": "count: chains of length 3: kept sizes per link",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "0 chains differ"
+  },
+  {
+   "name": "baseline_means.3.avg_single_f1",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.43737480885511576, reported 0.4373748088551157, tolerance 1e-09"
+  },
+  {
+   "name": "baseline_means.3.forward_f1",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.5205392273698708, reported 0.5205392273698708, tolerance 1e-09"
+  },
+  {
+   "name": "baseline_means.3.ensemble_f1",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.5274072390873349, reported 0.5274072390873349, tolerance 1e-09"
+  },
+  {
+   "name": "baseline_means.3.best_single_f1",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.5530423753049424, reported 0.5530423753049423, tolerance 1e-09"
+  },
+  {
+   "name": "chains of length 3: random forwarding F1 within 5 Monte Carlo standard errors",
+   "ok": true,
+   "kind": "tolerance",
+   "gating": true,
+   "detail": "worst z 2.98; validator 200 trials against the reported 20"
+  },
+  {
+   "name": "baseline_means.3.random_f1 within 0.01",
+   "ok": true,
+   "kind": "tolerance",
+   "gating": true,
+   "detail": "validator 0.47296346762081704, reported 0.4733620369467504, tolerance 0.01"
+  },
+  {
+   "name": "chains of length 4: every ordered chain once",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "24 expected, 24 reported"
+  },
+  {
+   "name": "chains of length 4: forward, ensemble, single, accuracy and Favg values",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "max abs difference 1.11e-16 over 24 chains"
+  },
+  {
+   "name": "count: chains of length 4: kept sizes per link",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "0 chains differ"
+  },
+  {
+   "name": "baseline_means.4.avg_single_f1",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.43737480885511576, reported 0.4373748088551157, tolerance 1e-09"
+  },
+  {
+   "name": "baseline_means.4.forward_f1",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.5282324906419745, reported 0.5282324906419745, tolerance 1e-09"
+  },
+  {
+   "name": "baseline_means.4.ensemble_f1",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.5348175104719818, reported 0.5348175104719818, tolerance 1e-09"
+  },
+  {
+   "name": "baseline_means.4.best_single_f1",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.5559985259793002, reported 0.5559985259793002, tolerance 1e-09"
+  },
+  {
+   "name": "chains of length 4: random forwarding F1 within 5 Monte Carlo standard errors",
+   "ok": true,
+   "kind": "tolerance",
+   "gating": true,
+   "detail": "worst z 2.86; validator 200 trials against the reported 20"
+  },
+  {
+   "name": "baseline_means.4.random_f1 within 0.01",
+   "ok": true,
+   "kind": "tolerance",
+   "gating": true,
+   "detail": "validator 0.4756546335063439, reported 0.4756270500155315, tolerance 0.01"
+  },
+  {
+   "name": "primary endpoint: pooled penalty",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.023690267346283378, reported 0.023690267346283378, tolerance 1e-09"
+  },
+  {
+   "name": "count: n_pairs is 12 ordered pairs",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "12"
+  },
+  {
+   "name": "pairs: penalty, selection, transfer, accuracies, gain and phi",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "max abs difference 1.67e-16 over 12 pairs"
+  },
+  {
+   "name": "count: pairs: kept and forwarded sizes",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "0 pairs differ"
+  },
+  {
+   "name": "identity (reported): transfer = minus kept share x forwarded share x penalty",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "max 6.98e-17"
+  },
+  {
+   "name": "identity (reported): chain gain over random forwarding = selection + transfer, kept + forwarded = n",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "max 1.01e-16"
+  },
+  {
+   "name": "mean_selection",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.03385195479575547, reported 0.033851954795755486, tolerance 1e-09"
+  },
+  {
+   "name": "mean_transfer",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator -0.005922521132287012, reported -0.005922521132287038, tolerance 1e-09"
+  },
+  {
+   "name": "spearman_penalty_vs_gain equals the rank correlation of the reported pair values, ties not merged",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.3006993006993007, reported 0.30069930069930073, tolerance 1e-09"
+  },
+  {
+   "name": "finding: spearman_penalty_vs_gain with exact ties merged (average ranks; 0 tied penalties, 0 tied gains in exact arithmetic)",
+   "ok": true,
+   "kind": "definition",
+   "gating": false,
+   "detail": "validator 0.3006993006993007, reported 0.30069930069930073, tolerance 1e-09"
+  },
+  {
+   "name": "share_len4_ensemble_beats_best_single",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.20833333333333334, reported 0.20833333333333334, tolerance 1e-09"
+  },
+  {
+   "name": "count: pair_groups.same_series.n_pairs",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "2"
+  },
+  {
+   "name": "pair_groups.same_series.median_penalty",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator -0.08643066191099069, reported -0.08643066191099069, tolerance 1e-09"
+  },
+  {
+   "name": "count: pair_groups.same_vendor_other_series.n_pairs",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "4"
+  },
+  {
+   "name": "pair_groups.same_vendor_other_series.median_penalty",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.008383150446583831, reported 0.008383150446583831, tolerance 1e-09"
+  },
+  {
+   "name": "count: pair_groups.different_vendor.n_pairs",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "6"
+  },
+  {
+   "name": "pair_groups.different_vendor.median_penalty",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.06360256410256412, reported 0.06360256410256412, tolerance 1e-09"
+  },
+  {
+   "name": "per_target_penalty: same strata",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "Atheism, Climate Change is a Real Concern, Feminist Movement, Hillary Clinton, Legalization of Abortion"
+  },
+  {
+   "name": "per_target_penalty: pooled penalty per stratum",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "max abs difference 0"
+  },
+  {
+   "name": "count: per_target_penalty: items per stratum",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "0 strata differ"
+  },
+  {
+   "name": "per_gold_class_penalty: same strata",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "against, for, neutral"
+  },
+  {
+   "name": "per_gold_class_penalty: pooled penalty per stratum",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "max abs difference 1.39e-17"
+  },
+  {
+   "name": "count: per_gold_class_penalty: items per stratum",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "0 strata differ"
+  },
+  {
+   "name": "verdict follows the outcome rules from the reported penalty and interval",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "reported 'correlated, below the 5-point target'"
+  },
+  {
+   "name": "bootstrap: interval lower bound within 0.005",
+   "ok": true,
+   "kind": "tolerance",
+   "gating": true,
+   "detail": "validator 0.014374873498381137, reported 0.014063996258830199, tolerance 0.005"
+  },
+  {
+   "name": "bootstrap: interval upper bound within 0.005",
+   "ok": true,
+   "kind": "tolerance",
+   "gating": true,
+   "detail": "validator 0.032862466899595405, reported 0.033395899255758886, tolerance 0.005"
+  },
+  {
+   "name": "bootstrap: standard deviation within 10 percent",
+   "ok": true,
+   "kind": "tolerance",
+   "gating": true,
+   "detail": "validator 0.00471, reported 0.00481"
+  },
+  {
+   "name": "verdict from the validator's own interval equals the reported verdict",
+   "ok": true,
+   "kind": "tolerance",
+   "gating": true,
+   "detail": "validator 'correlated, below target'"
+  },
+  {
+   "name": "chain_tests: order is the chain fixed in PROTOCOL.md Secondary measures item 2",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "[\"qwen3_17b\", \"granite33_2b\", \"qwen25_15b\", \"qwen25_05b\"]"
+  },
+  {
+   "name": "chain_tests: best single link is the chain's link with the highest macro F1",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator qwen3_17b (highest accuracy: qwen3_17b), reported qwen3_17b"
+  },
+  {
+   "name": "chain_tests: the three protocol tests are reported",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "ensemble_vs_best_single, ensemble_vs_forward, forward_vs_random"
+  },
+  {
+   "name": "count: chain_tests.ensemble_vs_best_single discordant counts",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 409 and 390, reported 409 and 390"
+  },
+  {
+   "name": "count: chain_tests.ensemble_vs_forward discordant counts",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 183 and 97, reported 183 and 97"
+  },
+  {
+   "name": "chain_tests.ensemble_vs_best_single: exact McNemar p from the reported counts",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.5242846903030186, reported 0.524284690303018, relative tolerance 1e-9"
+  },
+  {
+   "name": "chain_tests.ensemble_vs_best_single: discordant-pair floor of 30",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "799 discordant, floor_met True"
+  },
+  {
+   "name": "chain_tests.ensemble_vs_forward: exact McNemar p from the reported counts",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 3.079252493364411e-07, reported 3.079252493364441e-07, relative tolerance 1e-9"
+  },
+  {
+   "name": "chain_tests.ensemble_vs_forward: discordant-pair floor of 30",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "280 discordant, floor_met True"
+  },
+  {
+   "name": "chain_tests.forward_vs_random: exact McNemar p from the reported counts",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 2.6307641872284408e-09, reported 2.630764187228436e-09, relative tolerance 1e-9"
+  },
+  {
+   "name": "chain_tests.forward_vs_random: discordant-pair floor of 30",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "1262 discordant, floor_met True"
+  },
+  {
+   "name": "chain_tests.ensemble_vs_best_single: Holm-adjusted p over the three tests",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 0.524284690303018, reported 0.524284690303018"
+  },
+  {
+   "name": "chain_tests.ensemble_vs_forward: Holm-adjusted p over the three tests",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 6.158504986728882e-07, reported 6.158504986728882e-07"
+  },
+  {
+   "name": "chain_tests.forward_vs_random: Holm-adjusted p over the three tests",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "validator 7.892292561685308e-09, reported 7.892292561685308e-09"
+  },
+  {
+   "name": "count: chain_tests.forward_vs_random counts fit the forward chain (x at most its correct items, y at most its errors)",
+   "ok": true,
+   "kind": "exact",
+   "gating": true,
+   "detail": "forward chain correct on 2113 of 3747; reported 737 and 525"
+  },
+  {
+   "name": "chain_tests.forward_vs_random: discordant count within 5 SD of the validator's 200 random draws",
+   "ok": true,
+   "kind": "tolerance",
+   "gating": true,
+   "detail": "reported 1262, validator mean 1220.2, SD 24.0, z 1.74"
+  },
+  {
+   "name": "chain_tests.forward_vs_random: random-forwarding correct count within 5 SD of the validator's 200 random draws",
+   "ok": true,
+   "kind": "tolerance",
+   "gating": true,
+   "detail": "reported 1901, validator mean 1891.7, SD 24.9, z 0.37"
+  },
+  {
+   "name": "hash: NRC zip sha256 equals the value in PROTOCOL.md Data",
+   "ok": true,
+   "kind": "hash",
+   "gating": true,
+   "detail": "3e5d6696699beff3..."
+  },
+  {
+   "name": "hash: the 19 sealed files match results/freeze.json",
+   "ok": true,
+   "kind": "hash",
+   "gating": true,
+   "detail": "19 files, 0 changed"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder: swap two items in one label file",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "order: qwen3_17b item order equals the NRC file order",
+    "order: qwen3_17b item order equals granite33_2b",
+    "recomputation possible (aligned files)",
+    "hash: labels-qwen3_17b.jsonl matches progress output_sha256"
+   ]
+  },
+  {
+   "name": "reorder: shuffle item order in every label file the same way",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "order: granite33_2b item order equals the NRC file order",
+    "order: qwen25_05b item order equals the NRC file order",
+    "order: qwen25_15b item order equals the NRC file order",
+    "order: qwen3_17b item order equals the NRC file order",
+    "hash: labels-granite33_2b.jsonl matches progress output_sha256"
+   ]
+  },
+  {
+   "name": "score change: perturb one confidence by 0.5",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "identity: qwen3_17b conf is top-1 minus top-2 label log probability",
+    "chains of length 2: forward, ensemble, single, accuracy and Favg values",
+    "baseline_means.2.ensemble_f1",
+    "hash: labels-qwen3_17b.jsonl matches progress output_sha256"
+   ]
+  },
+  {
+   "name": "score change: raise one forwarded item's confidence above the cutoff, consistent with its log probabilities",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "singles.granite33_2b.acc_top_third",
+    "singles.granite33_2b.acc_rest",
+    "count: singles.granite33_2b.n_top_third",
+    "chains of length 2: forward, ensemble, single, accuracy and Favg values",
+    "hash: labels-granite33_2b.jsonl matches progress output_sha256"
+   ]
+  },
+  {
+   "name": "label flip: change one predicted label",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "identity: qwen3_17b pred is the argmax of label_logprobs",
+    "singles.qwen3_17b.macro_f1",
+    "singles.qwen3_17b.accuracy",
+    "singles.qwen3_17b.acc_rest",
+    "hash: labels-qwen3_17b.jsonl matches progress output_sha256"
+   ]
+  },
+  {
+   "name": "label flip: change one predicted label together with its log probabilities",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "singles.qwen3_17b.macro_f1",
+    "singles.qwen3_17b.accuracy",
+    "singles.qwen3_17b.acc_rest",
+    "chains of length 2: forward, ensemble, single, accuracy and Favg values",
+    "hash: labels-qwen3_17b.jsonl matches progress output_sha256"
+   ]
+  },
+  {
+   "name": "label flip: change one gold label in every label file",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "gold and target: granite33_2b rows match the NRC zip",
+    "gold and target: qwen25_05b rows match the NRC zip",
+    "gold and target: qwen25_15b rows match the NRC zip",
+    "gold and target: qwen3_17b rows match the NRC zip",
+    "hash: labels-granite33_2b.jsonl matches progress output_sha256"
+   ]
+  },
+  {
+   "name": "membership change: replace one item key with a key outside the cohort",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "membership: qwen3_17b keys equal the eval cohort",
+    "order: qwen3_17b item order equals the NRC file order",
+    "order: qwen3_17b item order equals granite33_2b",
+    "gold and target: qwen3_17b rows match the NRC zip",
+    "hash: labels-qwen3_17b.jsonl matches progress output_sha256"
+   ]
+  },
+  {
+   "name": "membership change: drop the last item from every label file",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "membership: granite33_2b keys equal the eval cohort",
+    "order: granite33_2b item order equals the NRC file order",
+    "membership: qwen25_05b keys equal the eval cohort",
+    "order: qwen25_05b item order equals the NRC file order",
+    "hash: labels-granite33_2b.jsonl matches progress output_sha256"
+   ]
+  },
+  {
+   "name": "membership change: swap one evaluation item for a real development item (key, target, gold) in every file",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "membership: granite33_2b keys equal the eval cohort",
+    "order: granite33_2b item order equals the NRC file order",
+    "membership: qwen25_05b keys equal the eval cohort",
+    "order: qwen25_05b item order equals the NRC file order",
+    "hash: labels-granite33_2b.jsonl matches progress output_sha256"
+   ]
+  },
+  {
+   "name": "score change: pooled penalty in the analysis +0.001",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "primary endpoint: pooled penalty"
+   ]
+  },
+  {
+   "name": "reorder: swap the penalties of two pairs in the analysis",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "pairs: penalty, selection, transfer, accuracies, gain and phi",
+    "identity (reported): transfer = minus kept share x forwarded share x penalty",
+    "spearman_penalty_vs_gain equals the rank correlation of the reported pair values, ties not merged"
+   ]
+  },
+  {
+   "name": "membership change: kept size of one pair +1 in the analysis",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "count: pairs: kept and forwarded sizes",
+    "identity (reported): transfer = minus kept share x forwarded share x penalty",
+    "identity (reported): chain gain over random forwarding = selection + transfer, kept + forwarded = n"
+   ]
+  },
+  {
+   "name": "score change: one length-4 ensemble F1 in the analysis +0.01",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "chains of length 4: forward, ensemble, single, accuracy and Favg values"
+   ]
+  },
+  {
+   "name": "label flip: verdict replaced with 'not correlated'",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "verdict follows the outcome rules from the reported penalty and interval"
+   ]
+  },
+  {
+   "name": "score change: one discordant count of a paired test in the analysis +1",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "count: chain_tests.ensemble_vs_forward discordant counts",
+    "chain_tests.ensemble_vs_forward: exact McNemar p from the reported counts",
+    "chain_tests.ensemble_vs_forward: discordant-pair floor of 30"
+   ]
+  },
+  {
+   "name": "score change: one McNemar p in the analysis doubled",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "chain_tests.ensemble_vs_best_single: exact McNemar p from the reported counts",
+    "chain_tests.ensemble_vs_best_single: Holm-adjusted p over the three tests"
+   ]
+  },
+  {
+   "name": "reorder: swap the Holm-adjusted p of two paired tests in the analysis",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "chain_tests.ensemble_vs_forward: Holm-adjusted p over the three tests",
+    "chain_tests.forward_vs_random: Holm-adjusted p over the three tests"
+   ]
+  },
+  {
+   "name": "label flip: best single link of the fixed chain replaced",
+   "rejected": true,
+   "rejected_without_hash_checks": true,
+   "caught_by": [
+    "chain_tests: best single link is the chain's link with the highest macro F1"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 0.023690267346283378,
+  "primary_endpoint_ci95_validator_bootstrap": [
+   0.014374873498381137,
+   0.032862466899595405
+  ],
+  "boot_sd_validator": 0.004709321710194799,
+  "verdict_validator": "correlated, below target",
+  "n_items": 3747,
+  "baseline_means": {
+   "2": {
+    "avg_single_f1": 0.43737480885511576,
+    "forward_f1": 0.500764424196125,
+    "ensemble_f1": 0.5058521838833614,
+    "best_single_f1": 0.5196141276936893,
+    "random_f1": 0.46698037446683544
+   },
+   "3": {
+    "avg_single_f1": 0.43737480885511576,
+    "forward_f1": 0.5205392273698708,
+    "ensemble_f1": 0.5274072390873349,
+    "best_single_f1": 0.5530423753049424,
+    "random_f1": 0.47296346762081704
+   },
+   "4": {
+    "avg_single_f1": 0.43737480885511576,
+    "forward_f1": 0.5282324906419745,
+    "ensemble_f1": 0.5348175104719818,
+    "best_single_f1": 0.5559985259793002,
+    "random_f1": 0.4756546335063439
+   }
+  },
+  "mean_selection": 0.03385195479575547,
+  "mean_transfer": -0.005922521132287012,
+  "chain_tests": {
+   "best_single": "qwen3_17b",
+   "tests": {
+    "ensemble_vs_best_single": {
+     "x_only_correct": 409,
+     "y_only_correct": 390,
+     "p": 0.5242846903030186,
+     "p_holm_from_reported_p": 0.524284690303018
+    },
+    "ensemble_vs_forward": {
+     "x_only_correct": 183,
+     "y_only_correct": 97,
+     "p": 3.079252493364411e-07,
+     "p_holm_from_reported_p": 6.158504986728882e-07
+    },
+    "forward_vs_random": {
+     "p_holm_from_reported_p": 7.892292561685308e-09
+    }
+   },
+   "forward_vs_random_validator_draws": {
+    "draws": 200,
+    "discordant_mean": 1220.235,
+    "discordant_sd": 23.950986931648558,
+    "random_correct_mean": 1891.705,
+    "random_correct_sd": 24.88268424025029
+   }
+  }
+ },
+ "independence": "Standard library only; imports nothing from src/chainerr or scripts/. Written from PROTOCOL.md, the paper's macro F1 and the raw label files. The validator author read scripts/run_labels.py and scripts/run_analysis.py (runner command lines and output field names, needed for the clean rerun) but not the metric code in src/chainerr."
+}

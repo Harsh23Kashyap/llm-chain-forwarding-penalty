@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='9' width='14' height='14' rx='3' fill='%23c4467c'/%3E%3Crect x='18' y='9' width='12' height='14' rx='3' fill='%23374151'/%3E%3C/svg%3E">
+  <title>Do chained language models fail on the same tweets? An independent study of LLM chain ensembles</title>
+  <meta name="description" content="An independent reimplementation of LLM chain ensembles for stance annotation, a sealed measurement of whether a link's forwarded tweets are harder for the next link, and a tool to compare the orders of four small open models.">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap masthead-row">
+      <p class="wordmark"><span class="mark" aria-hidden="true"></span>Chain order study</p>
+      <a class="quiet-link" href="https://arxiv.org/abs/2410.13006v2">The paper on arXiv</a>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <p id="status" role="status" aria-live="polite" aria-busy="true">Loading saved results</p>
+    <div id="error" class="error-box" hidden>
+      <p><strong>The saved results could not be loaded.</strong> The page reads every number from one data file, data.json, and that file did not arrive or could not be read. Nothing below is shown without it.</p>
+      <button id="retry" class="btn secondary" type="button">Retry</button>
+    </div>
+    <div id="app" hidden>
+      <section class="hero" aria-labelledby="question">
+        <div class="hero-text">
+          <p class="eyebrow">An independent study of LLM chain ensembles for data annotation</p>
+          <h1 id="question">When a language model passes on the tweets it is unsure about, does the next model fail on them too?</h1>
+          <p class="lead" data-claim="C3"></p>
+          <div class="status-card" aria-labelledby="status-title">
+            <h2 id="status-title" class="status-title">Main result, on the evaluation tweets</h2>
+            <p data-claim="C11"></p>
+            <p class="small" data-claim="C12"></p>
+          </div>
+          <div class="control-line">
+            <h2 class="minor">Control on the evaluation tweets: random forwarding with the same counts</h2>
+            <p data-claim="C50"></p>
+          </div>
+          <p class="hero-action"><a class="btn primary" href="#application" id="open-app">Compare two orders of the four links</a></p>
+        </div>
+        <aside class="hero-example" aria-labelledby="example-title">
+          <h2 id="example-title" class="minor">Saved example: the order fixed in the protocol, on the development slice</h2>
+          <div id="example-slip"></div>
+          <p class="small" data-claim="C13"></p>
+        </aside>
+      </section>
+
+      <details id="application" class="part" open>
+        <summary><span class="part-title">Application: compare two orders of the four links on the development slice</span><span class="part-note">Exploratory</span></summary>
+        <div class="part-body">
+          <p class="measure">The four links can run in any order, and the order decides which model sees which tweets. Pick two of the orders that ran, see where each one's tweets went and how it scored, then download the comparison with its provenance.</p>
+          <p class="measure" data-claim="C25"></p>
+
+          <figure class="strip-figure">
+            <figcaption>
+              <span class="fig-title">Every order as one tick, on one macro F1 scale</span>
+              <span class="fig-key"><span class="kp"><span class="key key-a" aria-hidden="true"></span>order A</span> <span class="kp"><span class="key key-b" aria-hidden="true"></span>order B</span> <span class="kp"><span class="key key-rest" aria-hidden="true"></span>the other orders</span></span>
+            </figcaption>
+            <div id="strip" class="strip" aria-hidden="true"></div>
+            <p class="small fig-note">Dashed lines mark the average single link and the best single link. Values are in the slips below and in the table of all orders.</p>
+          </figure>
+
+          <div class="pickers">
+            <label class="picker"><span>Order A</span><select id="order-a"></select></label>
+            <label class="picker"><span>Order B</span><select id="order-b"></select></label>
+          </div>
+
+          <div class="slips">
+            <article class="slip-wrap" aria-labelledby="slip-a-title">
+              <h3 id="slip-a-title" class="slip-title"><span class="key key-a" aria-hidden="true"></span>Order A</h3>
+              <div id="slip-a"></div>
+              <div class="relay" id="relay">
+                <div class="relay-controls">
+                  <button id="play" class="btn secondary" type="button">Play the relay</button>
+                  <button id="reset" class="btn secondary" type="button">Reset</button>
+                  <span id="playstate" class="mono small">ready</span>
+                </div>
+                <p id="relay-caption" class="small" aria-live="polite"></p>
+              </div>
+              <details class="evidence" id="evidence-a"><summary>Evidence for order A</summary><div class="evidence-body"></div></details>
+            </article>
+            <article class="slip-wrap" aria-labelledby="slip-b-title">
+              <h3 id="slip-b-title" class="slip-title"><span class="key key-b" aria-hidden="true"></span>Order B</h3>
+              <div id="slip-b"></div>
+              <details class="evidence" id="evidence-b"><summary>Evidence for order B</summary><div class="evidence-body"></div></details>
+            </article>
+          </div>
+
+          <div class="checks">
+            <h3 class="minor">Checks on these development-slice numbers</h3>
+            <p data-claim="C17"></p>
+            <p data-claim="C18"></p>
+            <p data-claim="C19"></p>
+          </div>
+
+          <div class="export-row">
+            <button id="export" class="btn primary" type="button">Download the comparison (JSON)</button>
+            <p class="small measure">The file lists both orders, their values and claim ids, the data file's sha256 and the package version. <a href="/llm-chain-forwarding-penalty/check_export.py" download>check_export.py</a> (Python 3, standard library) checks it against <a href="/llm-chain-forwarding-penalty/data.json">data.json</a>: <code class="cmd">python3 check_export.py order-comparison.json --data data.json</code></p>
+          </div>
+
+          <details class="table-part">
+            <summary>All orders as a table</summary>
+            <p class="small scroll-note">The table scrolls sideways; the claim column is at the right end.</p>
+            <div class="scroll" role="region" aria-label="All orders, macro F1 on the development slice" tabindex="0">
+              <table id="orders-table">
+                <thead><tr><th scope="col">Order of links</th><th scope="col" class="num">Forward chain</th><th scope="col" class="num">Rank ensemble</th><th scope="col" class="num">Random forwarding</th><th scope="col">Claim</th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </details>
+        </div>
+      </details>
+
+      <details id="extension" class="part">
+        <summary><span class="part-title">Extension: the forwarding penalty on the evaluation tweets</span><span class="part-note">Sealed protocol, one run</span></summary>
+        <div class="part-body measure-wide">
+          <p data-claim="C4"></p>
+          <p data-claim="C5"></p>
+          <p data-claim="C9"></p>
+          <figure class="rules-figure">
+            <figcaption class="fig-title">The outcome rules and the interval measured on the evaluation tweets, in points of penalty</figcaption>
+            <div class="rules" aria-hidden="true">
+              <div class="rules-measured"><span class="rl rl-measured" id="measured-label"></span></div>
+              <div class="rules-axis">
+                <span class="zone zone-tie"></span>
+                <span class="zone zone-target"></span>
+                <span class="zero-line"></span>
+                <span class="measured-range" id="measured-range"></span>
+                <span class="measured-dot" id="measured-dot"></span>
+              </div>
+              <div class="rules-labels">
+                <span class="rl rl-tie">tie: the whole interval inside plus or minus&nbsp;3</span>
+                <span class="rl rl-zero">zero</span>
+                <span class="rl rl-target">correlated: at least 5, interval above zero</span>
+              </div>
+              <ul class="rules-list">
+                <li>Shaded band: tie, the whole interval inside plus or minus 3</li>
+                <li>Dashed line: zero</li>
+                <li>Hatched band: correlated, at least 5 with the interval above zero</li>
+                <li id="measured-item"></li>
+              </ul>
+              <div class="scale-bar"><span class="bar"></span><span class="small">projected interval width, plus or minus 0.95 (a width, not a result)</span></div>
+            </div>
+            <p class="small">The tie zone runs from minus 3 to plus 3 points and the target starts at plus 5. An interval wider than 6 points is inconclusive whatever its position. The dark bar is the measured 95% interval of the pooled penalty and the dot its estimate; the open bar below shows the width projected before the run.</p>
+          </figure>
+          <p data-claim="C11"></p>
+          <h3 class="minor">What the penalty costs the chain on the evaluation tweets</h3>
+          <p data-claim="C51"></p>
+          <h3 class="minor">The penalty by pair, model group and class, on the evaluation tweets</h3>
+          <p data-claim="C52"></p>
+          <p data-claim="C53"></p>
+          <h3 class="minor">Paired tests on the evaluation tweets</h3>
+          <p data-claim="C54"></p>
+          <h3 class="minor">Checks of the evaluation run</h3>
+          <p data-claim="C10"></p>
+          <p data-claim="C55"></p>
+          <p data-claim="C58"></p>
+          <p data-claim="C56"></p>
+          <h3 class="minor">Precision: projected from the development slice, measured on the evaluation tweets</h3>
+          <p data-claim="C20"></p>
+        </div>
+      </details>
+
+      <details id="reproduction" class="part">
+        <summary><span class="part-title">Reproduction: what the paper did and how close we came</span><span class="part-note">Development slice, then the evaluation tweets</span></summary>
+        <div class="part-body measure-wide">
+          <h3 class="minor first">What the paper set out to do</h3>
+          <p data-claim="C1"></p>
+          <p>The paper sets out to label social media text more cheaply with language models used zero-shot. Running a large model on every item is expensive, so it puts several models in a sequence and routes items between them by how uncertain each one is. It reports that the chain often beats the best individual model in it and gives substantial cost savings.</p>
+          <h3 class="minor">The method in plain terms</h3>
+          <p data-claim="C2"></p>
+          <p>Each link is a language model asked, with no examples, whether a tweet is for, against or neutral toward a target. It scores the three answers in one pass and takes the gap between the scores of its top two answers as its confidence. Each link keeps the items it is most sure about: with four links, the first keeps a quarter of the tweets, the second a third of what is left, the third half of the rest, and the last keeps everything that reaches it. The forward chain gives each item the label of the link that kept it. The rank ensemble compares every link that saw the item by where the item fell in that link's own confidence ranking, and takes the label of the link that ranked it highest.</p>
+          <p data-claim="C23"></p>
+          <p data-claim="C7"></p>
+          <h3 class="minor">How close we came on the development slice</h3>
+          <p data-claim="C13"></p>
+          <p data-claim="C14"></p>
+          <p data-claim="C15"></p>
+          <p data-claim="C16"></p>
+          <p data-claim="C8"></p>
+          <h3 class="minor">How close we came on the evaluation tweets</h3>
+          <p data-claim="C50"></p>
+          <p data-claim="C57"></p>
+          <h3 class="minor">Checks on the development-slice reimplementation</h3>
+          <p data-claim="C17"></p>
+          <p data-claim="C18"></p>
+          <p data-claim="C19"></p>
+        </div>
+      </details>
+
+      <details id="methods" class="part">
+        <summary><span class="part-title">Methods and limits</span></summary>
+        <div class="part-body measure-wide">
+          <p data-claim="C6"></p>
+          <p data-claim="C22"></p>
+          <p>Forwarding follows the protocol: each link keeps the top share by confidence of the items that reach it, ties at the cutoff kept, so the counts in a slip can differ by a tweet or two between links. Random forwarding, the paper's own baseline and the control here, keeps the same counts but picks the items at random.</p>
+          <h3 class="minor">Limits</h3>
+          <p data-claim="C21"></p>
+          <ul class="limits">
+            <li>The tweets have been public since 2016 and may be in the pretraining data of all four models. That applies to every method and control equally.</li>
+            <li>Five targets are too few for a cluster bootstrap, so the bootstrap is stratified by target and per-target results are descriptive.</li>
+            <li>Forwarding sets are fixed on the full cohort, so any interval is conditional on the cohort's thresholds.</li>
+            <li>The development-slice numbers on this page were seen before the seal. They check the pipeline and do not answer the question; the evaluation-tweet numbers come from the one sealed run.</li>
+            <li>Label-word scoring follows the paper's open-model path but ignores the option letter some models prefer.</li>
+            <li>The arXiv text was read, not the IEEE version. Peak memory of the model passes was not measured.</li>
+          </ul>
+          <h3 class="minor">Not run</h3>
+          <p data-claim="C24"></p>
+        </div>
+      </details>
+
+      <details id="evidence" class="part">
+        <summary><span class="part-title">Evidence: every claim on this page</span></summary>
+        <div class="part-body">
+          <p class="measure">Every result and count on this page comes from one of these claims, and each sentence tagged with a claim id quotes its claim word for word. The label says how the claim was established. The pointers give the file in the study package, and the place in it, that holds each value.</p>
+          <ol id="claims-list" class="claims-list"></ol>
+        </div>
+      </details>
+
+      <details id="sources" class="part">
+        <summary><span class="part-title">Sources and licenses</span></summary>
+        <div class="part-body measure-wide">
+          <ul class="sources">
+            <li>Paper: Farr, Manzonelli, Cruickshank, Starbird and West, LLM Chain Ensembles for Scalable and Accurate Data Annotation, <a href="https://arxiv.org/abs/2410.13006v2">arXiv 2410.13006v2</a>, listed under CC-BY-4.0.</li>
+            <li>The paper's code repository has no license file, so this study does not use or redistribute it.</li>
+            <li>Data: SemEval-2016 Task 6 stance tweets from the <a href="https://www.saifmohammad.com/WebPages/StanceDataset.htm">NRC stance dataset page</a>, free for research use and not to be redistributed. No tweet, item key or gold label appears on this page.</li>
+            <li>Models: Granite-3.3-2B-Instruct, Qwen2.5-0.5B-Instruct, Qwen2.5-1.5B-Instruct and Qwen3-1.7B, each under Apache-2.0, run locally in MLX form.</li>
+            <li>Type: Atkinson Hyperlegible Next and Atkinson Hyperlegible Mono, SIL Open Font License (OFL-1.1), self-hosted from the Fontsource packages.</li>
+            <li>Build: Vite (MIT) and TypeScript (Apache-2.0). The design review used unslop by Damir Sokolovsky (CC-BY-4.0).</li>
+          </ul>
+        </div>
+      </details>
+    </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Built by Harsh Kashyap.</p>
+      <p>An independent study of LLM Chain Ensembles for Scalable and Accurate Data Annotation; not affiliated with or endorsed by its authors.</p>
+    </div>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

@@ -1,0 +1,1378 @@
+{
+ "claims": [
+  {
+   "id": "C1",
+   "text": "This study builds on LLM Chain Ensembles for Scalable and Accurate Data Annotation by Farr, Manzonelli, Cruickshank, Starbird and West (IEEE BigData 2024; arXiv 2410.13006v2).",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Question",
+    "SOURCES.md#Chosen paper and its artifacts"
+   ],
+   "display_values": [
+    "2024",
+    "2410.13006v2"
+   ],
+   "use": [
+    "site",
+    "email"
+   ],
+   "note": "Venue from SOURCES.md; the arXiv v2 text is the version read."
+  },
+  {
+   "id": "C2",
+   "text": "In a chain ensemble, each link keeps the items it is most confident about and forwards the rest to the next link.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Question",
+    "PROTOCOL.md#Methods"
+   ],
+   "display_values": [],
+   "use": [
+    "site",
+    "email"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "This study asks whether the next link fails more often on the items a link forwards than on the items it keeps, which would mean the links' errors are correlated where the chain relies on them.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Question"
+   ],
+   "display_values": [],
+   "use": [
+    "site",
+    "email"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "For a two-link chain A then B, the forwarding penalty is B's error rate on the items A forwards minus B's error rate on the items A keeps; under random forwarding with the same sizes it is zero in expectation.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Hypothesis",
+    "PROTOCOL.md#Control"
+   ],
+   "display_values": [],
+   "use": [
+    "site"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "For a two-link chain, the accuracy gain over random forwarding with the same sizes is exactly a selection term plus a transfer term, and the transfer term equals minus the kept share times the forwarded share times the penalty.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Hypothesis"
+   ],
+   "display_values": [],
+   "use": [
+    "site"
+   ],
+   "note": "Accuracy, not macro F1. Checked in all 12 pairs by the separate validator, on the development slice (C17) and on the evaluation cohort (C55)."
+  },
+  {
+   "id": "C6",
+   "text": "The data are the 4,163 tweets of SemEval-2016 Task 6 (stance) from the official NRC files, split by a fixed hash rule into a development slice of 416 tweets and an evaluation cohort of 3,747 tweets.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Data",
+    "PROTOCOL.md#Evaluation cohort",
+    "results/dev-1-k4-validation.json#/checks"
+   ],
+   "display_values": [
+    "4,163",
+    "2016",
+    "6",
+    "416",
+    "3,747"
+   ],
+   "use": [
+    "site",
+    "email"
+   ],
+   "note": "The validator re-derived the 416 and 3,747 split from the NRC zip."
+  },
+  {
+   "id": "C7",
+   "text": "The links are four small open models under Apache-2.0 licenses, run locally in 4-bit MLX form: Granite-3.3-2B-Instruct, Qwen2.5-0.5B-Instruct, Qwen2.5-1.5B-Instruct and Qwen3-1.7B.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Methods",
+    "environment/inputs.lock.json"
+   ],
+   "display_values": [],
+   "use": [
+    "site",
+    "email"
+   ],
+   "note": "Qwen3-1.7B runs with thinking disabled."
+  },
+  {
+   "id": "C8",
+   "text": "A fifth model, SmolLM2-360M-Instruct, was screened on the development slice and dropped before the seal because it labeled all 416 tweets as \"for\".",
+   "label": "actual local execution",
+   "evidence": [
+    "BASELINE_FIDELITY.md#Verdict",
+    "results/dev/dev-1/analysis.json"
+   ],
+   "display_values": [
+    "416"
+   ],
+   "use": [
+    "site"
+   ],
+   "note": "The five-model analysis was not separately validated or rerun."
+  },
+  {
+   "id": "C9",
+   "text": "The primary measure is the penalty averaged over the 12 ordered pairs of the four models, with a 95% interval: an interval wider than 6 points is inconclusive, an interval inside plus or minus 3 points is a tie, and a penalty of at least 5 points with the interval above zero counts as correlated.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Primary endpoint",
+    "PROTOCOL.md#Hypothesis",
+    "PROTOCOL.md#Analysis plan"
+   ],
+   "display_values": [
+    "12",
+    "95",
+    "6",
+    "3",
+    "5"
+   ],
+   "use": [
+    "site"
+   ],
+   "note": "Abridged from outcome rules 1 to 3; the site links the full six rules in PROTOCOL.md."
+  },
+  {
+   "id": "C10",
+   "text": "The protocol, code, tests and lockfiles were sealed by sha256 on 1 December 2026, before any model labeled an evaluation tweet; this is a local freeze, not a public preregistration.",
+   "label": "locally frozen",
+   "evidence": [
+    "results/freeze.json",
+    "results/exposure-ledger.md",
+    "PROTOCOL.md#Status at registration"
+   ],
+   "display_values": [
+    "1",
+    "2026"
+   ],
+   "use": [
+    "site"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "On the 3,747 evaluation tweets, the pooled forwarding penalty over the 12 ordered pairs was plus 2.37 points (95% interval plus 1.41 to plus 3.34): the next link failed more often on the tweets a link forwarded, so the links' errors are correlated, but the penalty fell short of the 5-point target.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/run-1/analysis.json#/penalty/pooled_penalty",
+    "results/extension/run-1/analysis.json#/penalty/ci95",
+    "results/extension/run-1/analysis.json#/verdict",
+    "results/extension-run-1-validation.json#/passed",
+    "results/rerun-extension-run-1.json#/matched",
+    "PROTOCOL.md#Hypothesis"
+   ],
+   "display_values": [
+    "3,747",
+    "12",
+    "2.37",
+    "95",
+    "1.41",
+    "3.34",
+    "5"
+   ],
+   "use": [
+    "site",
+    "email"
+   ],
+   "note": "Outcome rule 4 of PROTOCOL.md Hypothesis: interval above 0, penalty under 5 points. Values in points, two decimals."
+  },
+  {
+   "id": "C12",
+   "text": "The four model passes over those tweets took 29 minutes on an Apple Silicon Mac, 0.47 seconds per tweet for the four models together, against the 30 minutes estimated from the development slice.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/extension/run-1/progress.jsonl",
+    "results/extension-run.json#/model_passes",
+    "PROTOCOL.md#Costs"
+   ],
+   "display_values": [
+    "29",
+    "0.47",
+    "30"
+   ],
+   "use": [
+    "site",
+    "email"
+   ],
+   "note": "1,755.6 seconds summed over the four model passes in results/extension-run.json (851.5, 138.7, 387.3 and 378.1); 0.4658 seconds per tweet summed over the four labelers' own timings. The pointer to results/extension/run-1/receipts was replaced by the public execute record, because the public build leaves the receipts out."
+  },
+  {
+   "id": "C13",
+   "text": "On the development slice the reimplementation showed the paper's ordering at this scale: over the 24 chains of length 4, mean macro F1 was 55.70 for the forward chain, 49.85 for random forwarding and 46.42 for the average single link.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_means/4/forward_f1",
+    "results/dev/dev-1-k4/analysis.json#/baseline_means/4/random_f1",
+    "results/dev/dev-1-k4/analysis.json#/baseline_means/4/avg_single_f1",
+    "results/rerun.json#/matched",
+    "BASELINE_FIDELITY.md#Verdict"
+   ],
+   "display_values": [
+    "24",
+    "4",
+    "55.70",
+    "49.85",
+    "46.42"
+   ],
+   "use": [
+    "site",
+    "email"
+   ],
+   "note": "Also recomputed by the separate validator. Show two decimals as written."
+  },
+  {
+   "id": "C14",
+   "text": "On the same slice the rank ensemble beat the forward chain by 0.10 points, against 0.72 in the paper, and the slice's 95% interval of minus 1.06 to 1.37 points cannot separate the two.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/ordering_bootstrap/ensemble_minus_forward/ci95",
+    "results/dev/dev-1-k4/analysis.json#/baseline_means/4/ensemble_f1",
+    "BASELINE_FIDELITY.md#Reported"
+   ],
+   "display_values": [
+    "0.10",
+    "0.72",
+    "95",
+    "1.06",
+    "1.37"
+   ],
+   "use": [
+    "site"
+   ],
+   "note": "Paper value from Table I."
+  },
+  {
+   "id": "C15",
+   "text": "Only 1 of those 24 chains had a rank-ensemble F1 above its best single link (61.85 against 60.76), while the paper's best stance chain beat its best single model by 1.45 points; our single links are smaller and more uneven, from 27.89 to 60.76 macro F1.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/share_len4_ensemble_beats_best_single",
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4",
+    "results/dev/dev-1-k4/analysis.json#/singles",
+    "GAP.md#Demonstrated"
+   ],
+   "display_values": [
+    "1",
+    "24",
+    "61.85",
+    "60.76",
+    "1.45",
+    "27.89"
+   ],
+   "use": [
+    "site"
+   ],
+   "note": "Paper value from Table III. A difference in setup observed on the slice, not a test."
+  },
+  {
+   "id": "C16",
+   "text": "On the slice, random forwarding scored 49.16, 49.69 and 49.85 at chain lengths 2, 3 and 4, against 46.42 for the average single link; the paper's Figure 3 shows random forwarding within about 1 point across chain lengths 1 to 4.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_means",
+    "BASELINE_FIDELITY.md#Reported"
+   ],
+   "display_values": [
+    "49.16",
+    "49.69",
+    "49.85",
+    "2",
+    "3",
+    "4",
+    "46.42",
+    "1"
+   ],
+   "use": [
+    "site"
+   ],
+   "note": "Paper value read from the Figure 3 plot. Slice observation."
+  },
+  {
+   "id": "C17",
+   "text": "A validator written separately from the analysis code recomputed the development-slice analysis from the raw label files: 119 of 119 gating checks passed, 15 of 15 planted corruptions were rejected, and both gain identities held in all 12 pairs.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/dev-1-k4-validation.json#/passed",
+    "results/dev-1-k4-validation.json#/n_gating_failed",
+    "results/dev-1-k4-validation.json#/corruption_tests",
+    "results/dev-1-k4-validation.json#/checks/90",
+    "results/dev-1-k4-validation.json#/checks/91"
+   ],
+   "display_values": [
+    "119",
+    "15",
+    "12"
+   ],
+   "use": [
+    "site",
+    "email"
+   ],
+   "note": "122 checks in all; the 3 non-gating ones are informational."
+  },
+  {
+   "id": "C18",
+   "text": "A clean rerun in a fresh environment with the network blocked reproduced the slice exactly: 4 of 4 label files were byte-identical and 1,098 of 1,098 analysis values were equal.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun.json#/matched",
+    "results/rerun.json#/details/model_passes",
+    "results/rerun.json#/details/analysis_identical_labels/leaves"
+   ],
+   "display_values": [
+    "4",
+    "1,098"
+   ],
+   "use": [
+    "site",
+    "email"
+   ]
+  },
+  {
+   "id": "C19",
+   "text": "These checks cover the development slice only: they show that the pipeline computes what the protocol states and reproduces on this machine; the evaluation run was validated and rerun on its own (C55, C56).",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/dev-1-k4-validation.json#/scope",
+    "results/rerun.json#/scope",
+    "results/extension-run-1-validation.json#/scope",
+    "results/rerun-extension-run-1.json#/scope"
+   ],
+   "display_values": [],
+   "use": [
+    "site"
+   ],
+   "note": "Must sit next to C17 and C18 wherever they appear. results/rerun.json#/scope was written at 02:18 IST, before the evaluation run; its second sentence, that the evaluation run is unrun and was not rerun, is out of date, and rerun records are not rewritten. The evaluation rerun is results/rerun-extension-run-1.json (C56). results/dev-1-k4-validation.json#/scope, written in stage 10 before the evaluation run, likewise still says the evaluation run is unrun; the evaluation validations are C55 and C58."
+  },
+  {
+   "id": "C20",
+   "text": "Scaled to 3,747 tweets, the slice's bootstrap spread projected a 95% interval of about plus or minus 0.95 points on the pooled penalty and a minimum detectable penalty of about 1.4 points at 80% power; the evaluation run's interval came out at plus or minus 0.97 points.",
+   "label": "actual local execution",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/projected_at_eval_n/penalty_ci95_halfwidth",
+    "results/dev/discriminating-power.md",
+    "results/extension/run-1/analysis.json#/penalty/ci95"
+   ],
+   "display_values": [
+    "3,747",
+    "95",
+    "0.95",
+    "1.4",
+    "80",
+    "0.97"
+   ],
+   "use": [
+    "site"
+   ],
+   "note": "The projection was made before the seal; 0.97 is half the width of the measured interval."
+  },
+  {
+   "id": "C21",
+   "text": "The result applies to four small open models on one English stance task, not to the paper's models (Llama 3.1 8B, Flan-UL2, Mistral-7B, Phi-3-medium and GPT-4o) or to its ideology and misinformation tasks.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Question",
+    "PROTOCOL.md#Validation scope"
+   ],
+   "display_values": [
+    "3.1"
+   ],
+   "use": [
+    "site",
+    "email"
+   ]
+  },
+  {
+   "id": "C22",
+   "text": "Tweets, item keys and gold labels stay private under the dataset's research-use terms; public files carry aggregate numbers only.",
+   "label": "locally frozen",
+   "evidence": [
+    "PROTOCOL.md#Data",
+    "PROTOCOL.md#Validation scope"
+   ],
+   "display_values": [],
+   "use": [
+    "site"
+   ]
+  },
+  {
+   "id": "C23",
+   "text": "The chain code here is a reimplementation written for this study; the paper's repository has no license, so none of its code is used or redistributed.",
+   "label": "locally frozen",
+   "evidence": [
+    "BASELINE_FIDELITY.md#Ours",
+    "GAP.md#Reproducible here",
+    "results/freeze.json"
+   ],
+   "display_values": [],
+   "use": [
+    "site"
+   ]
+  },
+  {
+   "id": "C24",
+   "text": "Four checks were not run: a separate validation of the five-model development analysis that includes the dropped model, a spoken screen-reader session, a usability test with people, and hosted page-speed checks.",
+   "label": "unrun",
+   "evidence": [
+    "FINDINGS.md#Unrun",
+    "qa/qa-report.json#/unverified"
+   ],
+   "display_values": [],
+   "use": [
+    "site"
+   ]
+  },
+  {
+   "id": "C25",
+   "text": "On the development slice of 416 tweets, the four links alone scored macro F1 60.76 (Qwen3-1.7B), 55.60 (Granite-3.3-2B), 41.42 (Qwen2.5-1.5B) and 27.89 (Qwen2.5-0.5B).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/singles/qwen3_17b/macro_f1",
+    "results/dev/dev-1-k4/analysis.json#/singles/granite33_2b/macro_f1",
+    "results/dev/dev-1-k4/analysis.json#/singles/qwen25_15b/macro_f1",
+    "results/dev/dev-1-k4/analysis.json#/singles/qwen25_05b/macro_f1",
+    "results/rerun.json#/matched"
+   ],
+   "display_values": [
+    "416",
+    "60.76",
+    "55.60",
+    "41.42",
+    "27.89"
+   ],
+   "use": [
+    "site"
+   ],
+   "note": "Development-slice values, exploratory. Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C26",
+   "text": "On the development slice, the order Granite-3.3-2B, Qwen2.5-0.5B, Qwen2.5-1.5B, Qwen3-1.7B gave its four links 416, 312, 208 and 104 tweets, of which they kept 104, 104, 104 and 104; macro F1 was 54.94 for the forward chain, 52.26 for the rank ensemble and 50.33 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/0",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "208",
+    "104",
+    "54.94",
+    "52.26",
+    "50.33"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "granite33_2b",
+    "qwen25_05b",
+    "qwen25_15b",
+    "qwen3_17b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C27",
+   "text": "On the development slice, the order Granite-3.3-2B, Qwen2.5-0.5B, Qwen3-1.7B, Qwen2.5-1.5B gave its four links 416, 312, 208 and 103 tweets, of which they kept 104, 104, 105 and 103; macro F1 was 52.65 for the forward chain, 51.91 for the rank ensemble and 50.08 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/1",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "208",
+    "103",
+    "104",
+    "105",
+    "52.65",
+    "51.91",
+    "50.08"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "granite33_2b",
+    "qwen25_05b",
+    "qwen3_17b",
+    "qwen25_15b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C28",
+   "text": "On the development slice, the order Granite-3.3-2B, Qwen2.5-1.5B, Qwen2.5-0.5B, Qwen3-1.7B gave its four links 416, 312, 208 and 104 tweets, of which they kept 104, 104, 104 and 104; macro F1 was 57.07 for the forward chain, 56.84 for the rank ensemble and 50.23 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/2",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "208",
+    "104",
+    "57.07",
+    "56.84",
+    "50.23"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "granite33_2b",
+    "qwen25_15b",
+    "qwen25_05b",
+    "qwen3_17b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C29",
+   "text": "On the development slice, the order Granite-3.3-2B, Qwen2.5-1.5B, Qwen3-1.7B, Qwen2.5-0.5B gave its four links 416, 312, 208 and 104 tweets, of which they kept 104, 104, 104 and 104; macro F1 was 57.21 for the forward chain, 60.26 for the rank ensemble and 50.01 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/3",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "208",
+    "104",
+    "57.21",
+    "60.26",
+    "50.01"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "granite33_2b",
+    "qwen25_15b",
+    "qwen3_17b",
+    "qwen25_05b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C30",
+   "text": "On the development slice, the order Granite-3.3-2B, Qwen3-1.7B, Qwen2.5-0.5B, Qwen2.5-1.5B gave its four links 416, 312, 207 and 103 tweets, of which they kept 104, 105, 104 and 103; macro F1 was 53.68 for the forward chain, 55.66 for the rank ensemble and 49.32 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/4",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "207",
+    "103",
+    "104",
+    "105",
+    "53.68",
+    "55.66",
+    "49.32"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "granite33_2b",
+    "qwen3_17b",
+    "qwen25_05b",
+    "qwen25_15b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C31",
+   "text": "On the development slice, the order Granite-3.3-2B, Qwen3-1.7B, Qwen2.5-1.5B, Qwen2.5-0.5B gave its four links 416, 312, 207 and 104 tweets, of which they kept 104, 105, 103 and 104; macro F1 was 57.38 for the forward chain, 60.55 for the rank ensemble and 50.76 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/5",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "207",
+    "104",
+    "105",
+    "103",
+    "57.38",
+    "60.55",
+    "50.76"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "granite33_2b",
+    "qwen3_17b",
+    "qwen25_15b",
+    "qwen25_05b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C32",
+   "text": "On the development slice, the order Qwen2.5-0.5B, Granite-3.3-2B, Qwen2.5-1.5B, Qwen3-1.7B gave its four links 416, 312, 208 and 104 tweets, of which they kept 104, 104, 104 and 104; macro F1 was 56.57 for the forward chain, 52.53 for the rank ensemble and 50.14 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/6",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "208",
+    "104",
+    "56.57",
+    "52.53",
+    "50.14"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "qwen25_05b",
+    "granite33_2b",
+    "qwen25_15b",
+    "qwen3_17b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C33",
+   "text": "On the development slice, the order Qwen2.5-0.5B, Granite-3.3-2B, Qwen3-1.7B, Qwen2.5-1.5B gave its four links 416, 312, 208 and 103 tweets, of which they kept 104, 104, 105 and 103; macro F1 was 54.39 for the forward chain, 51.01 for the rank ensemble and 50.04 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/7",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "208",
+    "103",
+    "104",
+    "105",
+    "54.39",
+    "51.01",
+    "50.04"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "qwen25_05b",
+    "granite33_2b",
+    "qwen3_17b",
+    "qwen25_15b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C34",
+   "text": "On the development slice, the order Qwen2.5-0.5B, Qwen2.5-1.5B, Granite-3.3-2B, Qwen3-1.7B gave its four links 416, 312, 207 and 104 tweets, of which they kept 104, 105, 103 and 104; macro F1 was 55.86 for the forward chain, 52.72 for the rank ensemble and 49.34 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/8",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "207",
+    "104",
+    "105",
+    "103",
+    "55.86",
+    "52.72",
+    "49.34"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "qwen25_05b",
+    "qwen25_15b",
+    "granite33_2b",
+    "qwen3_17b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C35",
+   "text": "On the development slice, the order Qwen2.5-0.5B, Qwen2.5-1.5B, Qwen3-1.7B, Granite-3.3-2B gave its four links 416, 312, 207 and 103 tweets, of which they kept 104, 105, 104 and 103; macro F1 was 57.91 for the forward chain, 55.20 for the rank ensemble and 50.03 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/9",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "207",
+    "103",
+    "104",
+    "105",
+    "57.91",
+    "55.20",
+    "50.03"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "qwen25_05b",
+    "qwen25_15b",
+    "qwen3_17b",
+    "granite33_2b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C36",
+   "text": "On the development slice, the order Qwen2.5-0.5B, Qwen3-1.7B, Granite-3.3-2B, Qwen2.5-1.5B gave its four links 416, 312, 206 and 103 tweets, of which they kept 104, 106, 103 and 103; macro F1 was 54.88 for the forward chain, 52.97 for the rank ensemble and 49.37 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/10",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "206",
+    "103",
+    "104",
+    "106",
+    "54.88",
+    "52.97",
+    "49.37"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "qwen25_05b",
+    "qwen3_17b",
+    "granite33_2b",
+    "qwen25_15b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C37",
+   "text": "On the development slice, the order Qwen2.5-0.5B, Qwen3-1.7B, Qwen2.5-1.5B, Granite-3.3-2B gave its four links 416, 312, 206 and 103 tweets, of which they kept 104, 106, 103 and 103; macro F1 was 55.32 for the forward chain, 52.33 for the rank ensemble and 49.94 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/11",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "206",
+    "103",
+    "104",
+    "106",
+    "55.32",
+    "52.33",
+    "49.94"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "qwen25_05b",
+    "qwen3_17b",
+    "qwen25_15b",
+    "granite33_2b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C38",
+   "text": "On the development slice, the order Qwen2.5-1.5B, Granite-3.3-2B, Qwen2.5-0.5B, Qwen3-1.7B gave its four links 416, 312, 208 and 104 tweets, of which they kept 104, 104, 104 and 104; macro F1 was 55.87 for the forward chain, 55.13 for the rank ensemble and 50.49 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/12",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "208",
+    "104",
+    "55.87",
+    "55.13",
+    "50.49"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "qwen25_15b",
+    "granite33_2b",
+    "qwen25_05b",
+    "qwen3_17b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C39",
+   "text": "On the development slice, the order Qwen2.5-1.5B, Granite-3.3-2B, Qwen3-1.7B, Qwen2.5-0.5B gave its four links 416, 312, 208 and 104 tweets, of which they kept 104, 104, 104 and 104; macro F1 was 56.81 for the forward chain, 59.25 for the rank ensemble and 48.85 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/13",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "208",
+    "104",
+    "56.81",
+    "59.25",
+    "48.85"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "qwen25_15b",
+    "granite33_2b",
+    "qwen3_17b",
+    "qwen25_05b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C40",
+   "text": "On the development slice, the order Qwen2.5-1.5B, Qwen2.5-0.5B, Granite-3.3-2B, Qwen3-1.7B gave its four links 416, 312, 208 and 104 tweets, of which they kept 104, 104, 104 and 104; macro F1 was 54.73 for the forward chain, 53.99 for the rank ensemble and 49.73 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/14",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "208",
+    "104",
+    "54.73",
+    "53.99",
+    "49.73"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "qwen25_15b",
+    "qwen25_05b",
+    "granite33_2b",
+    "qwen3_17b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C41",
+   "text": "On the development slice, the order Qwen2.5-1.5B, Qwen2.5-0.5B, Qwen3-1.7B, Granite-3.3-2B gave its four links 416, 312, 208 and 104 tweets, of which they kept 104, 104, 104 and 104; macro F1 was 57.10 for the forward chain, 55.60 for the rank ensemble and 50.38 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/15",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "208",
+    "104",
+    "57.10",
+    "55.60",
+    "50.38"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "qwen25_15b",
+    "qwen25_05b",
+    "qwen3_17b",
+    "granite33_2b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C42",
+   "text": "On the development slice, the order Qwen2.5-1.5B, Qwen3-1.7B, Granite-3.3-2B, Qwen2.5-0.5B gave its four links 416, 312, 208 and 104 tweets, of which they kept 104, 104, 104 and 104; macro F1 was 55.14 for the forward chain, 59.84 for the rank ensemble and 49.56 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/16",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "208",
+    "104",
+    "55.14",
+    "59.84",
+    "49.56"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "qwen25_15b",
+    "qwen3_17b",
+    "granite33_2b",
+    "qwen25_05b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C43",
+   "text": "On the development slice, the order Qwen2.5-1.5B, Qwen3-1.7B, Qwen2.5-0.5B, Granite-3.3-2B gave its four links 416, 312, 208 and 104 tweets, of which they kept 104, 104, 104 and 104; macro F1 was 54.97 for the forward chain, 57.12 for the rank ensemble and 50.16 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/17",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "208",
+    "104",
+    "54.97",
+    "57.12",
+    "50.16"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "qwen25_15b",
+    "qwen3_17b",
+    "qwen25_05b",
+    "granite33_2b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C44",
+   "text": "On the development slice, the order Qwen3-1.7B, Granite-3.3-2B, Qwen2.5-0.5B, Qwen2.5-1.5B gave its four links 416, 312, 208 and 104 tweets, of which they kept 104, 104, 104 and 104; macro F1 was 53.70 for the forward chain, 55.89 for the rank ensemble and 48.95 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/18",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "208",
+    "104",
+    "53.70",
+    "55.89",
+    "48.95"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "qwen3_17b",
+    "granite33_2b",
+    "qwen25_05b",
+    "qwen25_15b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C45",
+   "text": "On the development slice, the order Qwen3-1.7B, Granite-3.3-2B, Qwen2.5-1.5B, Qwen2.5-0.5B gave its four links 416, 312, 208 and 104 tweets, of which they kept 104, 104, 104 and 104; macro F1 was 57.69 for the forward chain, 61.85 for the rank ensemble and 49.42 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/19",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "208",
+    "104",
+    "57.69",
+    "61.85",
+    "49.42"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "qwen3_17b",
+    "granite33_2b",
+    "qwen25_15b",
+    "qwen25_05b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C46",
+   "text": "On the development slice, the order Qwen3-1.7B, Qwen2.5-0.5B, Granite-3.3-2B, Qwen2.5-1.5B gave its four links 416, 312, 208 and 104 tweets, of which they kept 104, 104, 104 and 104; macro F1 was 54.38 for the forward chain, 53.92 for the rank ensemble and 49.48 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/20",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "208",
+    "104",
+    "54.38",
+    "53.92",
+    "49.48"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "qwen3_17b",
+    "qwen25_05b",
+    "granite33_2b",
+    "qwen25_15b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C47",
+   "text": "On the development slice, the order Qwen3-1.7B, Qwen2.5-0.5B, Qwen2.5-1.5B, Granite-3.3-2B gave its four links 416, 312, 208 and 104 tweets, of which they kept 104, 104, 104 and 104; macro F1 was 54.91 for the forward chain, 54.06 for the rank ensemble and 49.67 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/21",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "208",
+    "104",
+    "54.91",
+    "54.06",
+    "49.67"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "qwen3_17b",
+    "qwen25_05b",
+    "qwen25_15b",
+    "granite33_2b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C48",
+   "text": "On the development slice, the order Qwen3-1.7B, Qwen2.5-1.5B, Granite-3.3-2B, Qwen2.5-0.5B gave its four links 416, 312, 208 and 104 tweets, of which they kept 104, 104, 104 and 104; macro F1 was 57.20 for the forward chain, 60.70 for the rank ensemble and 50.00 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/22",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "208",
+    "104",
+    "57.20",
+    "60.70",
+    "50.00"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "qwen3_17b",
+    "qwen25_15b",
+    "granite33_2b",
+    "qwen25_05b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C49",
+   "text": "On the development slice, the order Qwen3-1.7B, Qwen2.5-1.5B, Qwen2.5-0.5B, Granite-3.3-2B gave its four links 416, 312, 208 and 103 tweets, of which they kept 104, 104, 105 and 103; macro F1 was 56.45 for the forward chain, 57.67 for the rank ensemble and 50.01 for random forwarding with the same sizes.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/dev/dev-1-k4/analysis.json#/baseline_rows/4/23",
+    "results/rerun.json#/matched",
+    "results/dev-1-k4-validation.json#/passed"
+   ],
+   "display_values": [
+    "416",
+    "312",
+    "208",
+    "103",
+    "104",
+    "105",
+    "56.45",
+    "57.67",
+    "50.01"
+   ],
+   "use": [
+    "site"
+   ],
+   "order": [
+    "qwen3_17b",
+    "qwen25_15b",
+    "qwen25_05b",
+    "granite33_2b"
+   ],
+   "note": "Development-slice row, exploratory; recomputed by the separate validator (C17) and reproduced by the clean rerun (C18). Written by website/build/order_claims.py for the application."
+  },
+  {
+   "id": "C50",
+   "text": "Under the control, random forwarding with the same counts, the 24 chains of length 4 averaged 47.56 macro F1 on the evaluation tweets, against 52.82 for the forward chain and 43.74 for the average single link.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/run-1/analysis.json#/baseline_means/4/random_f1",
+    "results/extension/run-1/analysis.json#/baseline_means/4/forward_f1",
+    "results/extension/run-1/analysis.json#/baseline_means/4/avg_single_f1",
+    "results/extension-run-1-validation.json#/passed",
+    "results/rerun-extension-run-1.json#/matched"
+   ],
+   "display_values": [
+    "24",
+    "4",
+    "47.56",
+    "52.82",
+    "43.74"
+   ],
+   "use": [
+    "site",
+    "email"
+   ],
+   "note": "Random forwarding: 20 trials per chain, the paper's own baseline. Under it the penalty is zero in expectation."
+  },
+  {
+   "id": "C51",
+   "text": "Averaged over the 12 two-link chains, the accuracy gain over random forwarding was plus 2.79 points: plus 3.39 points from keeping the confident tweets (the selection term) and minus 0.59 points from the correlated errors (the transfer term).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/run-1/analysis.json#/mean_selection",
+    "results/extension/run-1/analysis.json#/mean_transfer",
+    "results/extension/run-1/analysis.json#/penalty/pairs",
+    "results/extension-run-1-validation.json#/passed",
+    "results/rerun-extension-run-1.json#/matched"
+   ],
+   "display_values": [
+    "12",
+    "2.79",
+    "3.39",
+    "0.59"
+   ],
+   "use": [
+    "site"
+   ],
+   "note": "Accuracy in points. 2.79 is the sum of the unrounded means, plus 3.385 and minus 0.592, so the rounded terms add to 2.80 (C5)."
+  },
+  {
+   "id": "C52",
+   "text": "Per pair the penalty ranged from minus 12.65 to plus 12.79 points and was positive in 8 of the 12 pairs; its median was plus 6.36 points over the 6 pairs that join Granite-3.3-2B with a Qwen model, plus 0.84 over the 4 pairs that join a Qwen2.5 model with Qwen3-1.7B, and minus 8.64 over the 2 pairs of Qwen2.5-1.5B with Qwen2.5-0.5B.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/run-1/analysis.json#/penalty/pairs",
+    "results/extension/run-1/analysis.json#/pair_groups",
+    "results/extension-run-1-validation.json#/passed",
+    "results/rerun-extension-run-1.json#/matched"
+   ],
+   "display_values": [
+    "12.65",
+    "12.79",
+    "8",
+    "12",
+    "6.36",
+    "6",
+    "0.84",
+    "4",
+    "8.64",
+    "2"
+   ],
+   "use": [
+    "site"
+   ],
+   "note": "Descriptive (PROTOCOL.md Secondary measures items 4 and 5); no interval per pair or group."
+  },
+  {
+   "id": "C53",
+   "text": "Within each gold class the penalty stayed above zero: plus 7.25 points among the 1,915 tweets labeled against, plus 1.05 among the 939 labeled for and plus 1.07 among the 893 labeled neutral.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/run-1/analysis.json#/per_gold_class_penalty",
+    "results/extension-run-1-validation.json#/passed",
+    "results/rerun-extension-run-1.json#/matched"
+   ],
+   "display_values": [
+    "7.25",
+    "1,915",
+    "1.05",
+    "939",
+    "1.07",
+    "893"
+   ],
+   "use": [
+    "site"
+   ],
+   "note": "Descriptive. Checks that the pooled penalty is not only class composition (PROTOCOL.md Secondary measures item 6)."
+  },
+  {
+   "id": "C54",
+   "text": "On the chain fixed for the paired tests (Qwen3-1.7B, Granite-3.3-2B, Qwen2.5-1.5B, Qwen2.5-0.5B), the rank ensemble did not differ from its best single link, Qwen3-1.7B (409 against 390 discordant tweets, Holm-adjusted p 0.52), beat its forward chain (183 against 97, p below 0.001), and the forward chain beat random forwarding (737 against 525, p below 0.001).",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/run-1/analysis.json#/chain_tests",
+    "results/extension-run-1-validation.json#/passed",
+    "results/rerun-extension-run-1.json#/matched",
+    "PROTOCOL.md#Secondary measures"
+   ],
+   "display_values": [
+    "409",
+    "390",
+    "0.52",
+    "183",
+    "97",
+    "0.001",
+    "737",
+    "525"
+   ],
+   "use": [
+    "site"
+   ],
+   "note": "Exact McNemar, Holm-adjusted over the three tests; all three clear the 30-pair discordance floor. The third test uses one random draw."
+  },
+  {
+   "id": "C55",
+   "text": "A validator written separately from the analysis code recomputed the evaluation analysis from the raw label files: 132 of 132 gating checks passed, among them both gain identities in all 12 pairs and the three paired tests, and 19 of 19 planted corruptions were rejected.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-run-1-validation.json#/passed",
+    "results/extension-run-1-validation.json#/n_gating_failed",
+    "results/extension-run-1-validation.json#/corruption_tests",
+    "results/extension-run-1-validation.json#/recomputed"
+   ],
+   "display_values": [
+    "132",
+    "12",
+    "19"
+   ],
+   "use": [
+    "site",
+    "email"
+   ],
+   "note": "133 checks in all; the non-gating ones are informational. Written by website/build/eval_check_claims.py."
+  },
+  {
+   "id": "C56",
+   "text": "A clean rerun of the evaluation run in a fresh environment with the network blocked reproduced it exactly: 4 of 4 label files were byte-identical and 1,108 of 1,108 analysis values were equal.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/rerun-extension-run-1.json#/matched",
+    "results/rerun-extension-run-1.json#/details/model_passes",
+    "results/rerun-extension-run-1.json#/details/analysis_identical_labels/leaves"
+   ],
+   "display_values": [
+    "4",
+    "1,108"
+   ],
+   "use": [
+    "site",
+    "email"
+   ],
+   "note": "Byte identity from the sha256 of the label files in private/runs/. Written by website/build/eval_check_claims.py."
+  },
+  {
+   "id": "C57",
+   "text": "On the evaluation tweets the rank ensemble beat the forward chain by 0.66 points of macro F1 on average over the 24 chains of length 4, against 0.72 in the paper, and 5 of those 24 chains had a rank-ensemble F1 above their best single link.",
+   "label": "clean rerun",
+   "evidence": [
+    "results/extension/run-1/analysis.json#/baseline_means/4/ensemble_f1",
+    "results/extension/run-1/analysis.json#/baseline_means/4/forward_f1",
+    "results/extension/run-1/analysis.json#/share_len4_ensemble_beats_best_single",
+    "BASELINE_FIDELITY.md#Reported",
+    "results/extension-run-1-validation.json#/passed",
+    "results/rerun-extension-run-1.json#/matched"
+   ],
+   "display_values": [
+    "0.66",
+    "24",
+    "4",
+    "0.72",
+    "5"
+   ],
+   "use": [
+    "site"
+   ],
+   "note": "Paper value from Table I. 0.66 is the difference of the two means; no interval on the cohort (the ordering bootstrap ran on the slice only)."
+  },
+  {
+   "id": "C58",
+   "text": "A second validator, written by a fresh agent without reading the analysis code or the first validator, recomputed the evaluation analysis from the raw label files: 807 of 807 gating checks passed, and 17 of 17 planted corruptions were rejected, none by a file hash.",
+   "label": "separately implemented local validation",
+   "evidence": [
+    "results/extension-run-1-crosscheck-validation.json#/passed",
+    "results/extension-run-1-crosscheck-validation.json#/summary",
+    "results/extension-run-1-crosscheck-validation.json#/independence",
+    "results/extension-run-1-crosscheck-validation.json#/corruption_note"
+   ],
+   "display_values": [
+    "807",
+    "17"
+   ],
+   "use": [
+    "site"
+   ],
+   "note": "813 checks in all; the 6 non-gating ones are informational, among them the token-id reading of free_token_not_label. Added in the writer pass after the second validation; on the site since the stage 14 to 16 rebuild."
+  }
+ ]
+}

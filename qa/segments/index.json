@@ -1,0 +1,769 @@
+{
+ "generated_at": "2026-12-01T05:25:49.791Z",
+ "tool": "tools/qa_segments.mjs",
+ "limit_px": 16384,
+ "states": [
+  {
+   "name": "desktop-expanded",
+   "viewport_width": 1440,
+   "segment_height": 2400,
+   "text_percent": 100,
+   "all_disclosures_open": true,
+   "page_height": 22580,
+   "segments_distinct": true,
+   "covers_page": true,
+   "landmarks": [
+    {
+     "selector": "#application",
+     "found": true,
+     "top": 975,
+     "bottom": 4273
+    },
+    {
+     "selector": "#extension",
+     "found": true,
+     "top": 4273,
+     "bottom": 6404
+    },
+    {
+     "selector": "#reproduction",
+     "found": true,
+     "top": 6404,
+     "bottom": 8259
+    },
+    {
+     "selector": "#methods",
+     "found": true,
+     "top": 8259,
+     "bottom": 9288
+    },
+    {
+     "selector": "#evidence",
+     "found": true,
+     "top": 9288,
+     "bottom": 21924
+    },
+    {
+     "selector": "#claims-list > li:last-child",
+     "found": true,
+     "top": 21629,
+     "bottom": 21860
+    },
+    {
+     "selector": "#sources",
+     "found": true,
+     "top": 21924,
+     "bottom": 22398
+    },
+    {
+     "selector": ".site-footer",
+     "found": true,
+     "top": 22446,
+     "bottom": 22580
+    }
+   ],
+   "segments": [
+    {
+     "file": "desktop-expanded-01.png",
+     "y0": 0,
+     "y1": 2400,
+     "sha256": "08029565064c1c0187287e56e42bfd3e9530735dc04fdf44c4e9b8d4feae4e2c",
+     "shows": [
+      "#application"
+     ]
+    },
+    {
+     "file": "desktop-expanded-02.png",
+     "y0": 2400,
+     "y1": 4800,
+     "sha256": "663867271dedc6fcc0cd84cf482373982e3e1cf13b1e799787dcec0e74c93ec6",
+     "shows": [
+      "#application",
+      "#extension"
+     ]
+    },
+    {
+     "file": "desktop-expanded-03.png",
+     "y0": 4800,
+     "y1": 7200,
+     "sha256": "1ba9e8574e7930d1e3d94e7fc13e536aaad93a263a22094ac58c194efad7bc28",
+     "shows": [
+      "#extension",
+      "#reproduction"
+     ]
+    },
+    {
+     "file": "desktop-expanded-04.png",
+     "y0": 7200,
+     "y1": 9600,
+     "sha256": "eb776c5c713698158da24d9cba1bdf8d1a1fcc7cf7fbc43990a6fe4918f745c4",
+     "shows": [
+      "#reproduction",
+      "#methods",
+      "#evidence"
+     ]
+    },
+    {
+     "file": "desktop-expanded-05.png",
+     "y0": 9600,
+     "y1": 12000,
+     "sha256": "56da6bdd4801cc793ca917ff1ee7860179b2712893853b628dd3effae23a2fa6",
+     "shows": [
+      "#evidence"
+     ]
+    },
+    {
+     "file": "desktop-expanded-06.png",
+     "y0": 12000,
+     "y1": 14400,
+     "sha256": "9473e1dadf86316ed7ca820499b0a1ee1f62e0761461030ea7d17c83745c0422",
+     "shows": [
+      "#evidence"
+     ]
+    },
+    {
+     "file": "desktop-expanded-07.png",
+     "y0": 14400,
+     "y1": 16800,
+     "sha256": "580662254c5c7588f60b69c95b6134f2b5b16e3146d063147426319db1b7cb3f",
+     "shows": [
+      "#evidence"
+     ]
+    },
+    {
+     "file": "desktop-expanded-08.png",
+     "y0": 16800,
+     "y1": 19200,
+     "sha256": "683ea53f31113d19a12afe69cbd67fcf6695394b921d2793900fc6ace001ea81",
+     "shows": [
+      "#evidence"
+     ]
+    },
+    {
+     "file": "desktop-expanded-09.png",
+     "y0": 19200,
+     "y1": 21600,
+     "sha256": "5a57f32b9d786e9b47f7f06f60ea3e652a21df769e8253d13624e822eba046de",
+     "shows": [
+      "#evidence"
+     ]
+    },
+    {
+     "file": "desktop-expanded-10.png",
+     "y0": 21600,
+     "y1": 22580,
+     "sha256": "44d05a52c1de1026714598a958c5ac229918cff27a249b75d8a70021d6e02e3c",
+     "shows": [
+      "#evidence",
+      "#claims-list > li:last-child",
+      "#sources",
+      ".site-footer"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tablet-expanded",
+   "viewport_width": 768,
+   "segment_height": 2400,
+   "text_percent": 100,
+   "all_disclosures_open": true,
+   "page_height": 26761,
+   "segments_distinct": true,
+   "covers_page": true,
+   "landmarks": [
+    {
+     "selector": "#application",
+     "found": true,
+     "top": 1453,
+     "bottom": 7420
+    },
+    {
+     "selector": "#extension",
+     "found": true,
+     "top": 7420,
+     "bottom": 9577
+    },
+    {
+     "selector": "#reproduction",
+     "found": true,
+     "top": 9577,
+     "bottom": 11458
+    },
+    {
+     "selector": "#methods",
+     "found": true,
+     "top": 11458,
+     "bottom": 12487
+    },
+    {
+     "selector": "#evidence",
+     "found": true,
+     "top": 12487,
+     "bottom": 26084
+    },
+    {
+     "selector": "#claims-list > li:last-child",
+     "found": true,
+     "top": 25789,
+     "bottom": 26020
+    },
+    {
+     "selector": "#sources",
+     "found": true,
+     "top": 26084,
+     "bottom": 26557
+    },
+    {
+     "selector": ".site-footer",
+     "found": true,
+     "top": 26605,
+     "bottom": 26761
+    }
+   ],
+   "segments": [
+    {
+     "file": "tablet-expanded-01.png",
+     "y0": 0,
+     "y1": 2400,
+     "sha256": "7057d11e795d8878f2104d44e625e9b92648840c9d9d7435804d179050b10fe9",
+     "shows": [
+      "#application"
+     ]
+    },
+    {
+     "file": "tablet-expanded-02.png",
+     "y0": 2400,
+     "y1": 4800,
+     "sha256": "4ca217ce3bdce5ae348797c8ae30bd4795f895b2c859705d023d89a14d273cc1",
+     "shows": [
+      "#application"
+     ]
+    },
+    {
+     "file": "tablet-expanded-03.png",
+     "y0": 4800,
+     "y1": 7200,
+     "sha256": "1afb15aea3a5052264156274cdcb4a86c45acf5b00da295589fc5798c5a05154",
+     "shows": [
+      "#application"
+     ]
+    },
+    {
+     "file": "tablet-expanded-04.png",
+     "y0": 7200,
+     "y1": 9600,
+     "sha256": "fe120442131cc1962878f4d04ada8af80ae1859eabb6d744d920a8242f1056c8",
+     "shows": [
+      "#application",
+      "#extension",
+      "#reproduction"
+     ]
+    },
+    {
+     "file": "tablet-expanded-05.png",
+     "y0": 9600,
+     "y1": 12000,
+     "sha256": "6bbcfd7ec1ceb04492be89d3763a86ad3ee9b6fffab75e1b6215eb73d105dfec",
+     "shows": [
+      "#reproduction",
+      "#methods"
+     ]
+    },
+    {
+     "file": "tablet-expanded-06.png",
+     "y0": 12000,
+     "y1": 14400,
+     "sha256": "600866b25ff0bb02d97b4951ebdbe1c2d1d645a244777d7a154a311ae7b1b427",
+     "shows": [
+      "#methods",
+      "#evidence"
+     ]
+    },
+    {
+     "file": "tablet-expanded-07.png",
+     "y0": 14400,
+     "y1": 16800,
+     "sha256": "ff33a16735f8fc79e28d98fe6e9c3256323344941b07f8cf3a4f0162ac6ec098",
+     "shows": [
+      "#evidence"
+     ]
+    },
+    {
+     "file": "tablet-expanded-08.png",
+     "y0": 16800,
+     "y1": 19200,
+     "sha256": "d85ac20d1970912cd4afb69385d84962716902f6ba45022c2d6157d345251c2a",
+     "shows": [
+      "#evidence"
+     ]
+    },
+    {
+     "file": "tablet-expanded-09.png",
+     "y0": 19200,
+     "y1": 21600,
+     "sha256": "85facca6672c4dbbc3f6e987ea479f143978e979b058cf4a84935247998cc000",
+     "shows": [
+      "#evidence"
+     ]
+    },
+    {
+     "file": "tablet-expanded-10.png",
+     "y0": 21600,
+     "y1": 24000,
+     "sha256": "2a519d541ad5caa3f59fefd93411dc5d99a212ffbd2a3987837433960854fc24",
+     "shows": [
+      "#evidence"
+     ]
+    },
+    {
+     "file": "tablet-expanded-11.png",
+     "y0": 24000,
+     "y1": 26400,
+     "sha256": "e496a3545e1ed0c577849d23d97f237948a1e29175b1cc8c975482d6dddcd7a9",
+     "shows": [
+      "#evidence",
+      "#claims-list > li:last-child",
+      "#sources"
+     ]
+    },
+    {
+     "file": "tablet-expanded-12.png",
+     "y0": 26400,
+     "y1": 26761,
+     "sha256": "399bd126ae5b12a03ae4ef92f6e2a70e77934ac5e2c8dac06a89c01814a07fd7",
+     "shows": [
+      "#sources",
+      ".site-footer"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "phone-expanded",
+   "viewport_width": 390,
+   "segment_height": 2400,
+   "text_percent": 100,
+   "all_disclosures_open": true,
+   "page_height": 40511,
+   "segments_distinct": true,
+   "covers_page": true,
+   "landmarks": [
+    {
+     "selector": "#application",
+     "found": true,
+     "top": 2028,
+     "bottom": 9336
+    },
+    {
+     "selector": "#extension",
+     "found": true,
+     "top": 9336,
+     "bottom": 12733
+    },
+    {
+     "selector": "#reproduction",
+     "found": true,
+     "top": 12733,
+     "bottom": 15834
+    },
+    {
+     "selector": "#methods",
+     "found": true,
+     "top": 15834,
+     "bottom": 17370
+    },
+    {
+     "selector": "#evidence",
+     "found": true,
+     "top": 17370,
+     "bottom": 39560
+    },
+    {
+     "selector": "#claims-list > li:last-child",
+     "found": true,
+     "top": 39011,
+     "bottom": 39496
+    },
+    {
+     "selector": "#sources",
+     "found": true,
+     "top": 39560,
+     "bottom": 40285
+    },
+    {
+     "selector": ".site-footer",
+     "found": true,
+     "top": 40333,
+     "bottom": 40511
+    }
+   ],
+   "segments": [
+    {
+     "file": "phone-expanded-01.png",
+     "y0": 0,
+     "y1": 2400,
+     "sha256": "7601889484d5b4d84811c77f48253f6a0ca80a040f4b6b88ce6214a4605a0569",
+     "shows": [
+      "#application"
+     ]
+    },
+    {
+     "file": "phone-expanded-02.png",
+     "y0": 2400,
+     "y1": 4800,
+     "sha256": "de1e43c0817dca29bfbe3c4d4d4026bef695166a3ee159d95372086fd16aae16",
+     "shows": [
+      "#application"
+     ]
+    },
+    {
+     "file": "phone-expanded-03.png",
+     "y0": 4800,
+     "y1": 7200,
+     "sha256": "43527c4b6601642a5cc4b1c1dd22e38f8e5b42a7342f913f18ed447a65401ef6",
+     "shows": [
+      "#application"
+     ]
+    },
+    {
+     "file": "phone-expanded-04.png",
+     "y0": 7200,
+     "y1": 9600,
+     "sha256": "d357c0a8b17619f945abbe8b99bd33db4e1317284fa013d5c886f937cbf68813",
+     "shows": [
+      "#application",
+      "#extension"
+     ]
+    },
+    {
+     "file": "phone-expanded-05.png",
+     "y0": 9600,
+     "y1": 12000,
+     "sha256": "9df4347500b5c3068e16507d038dbb6807708935c15e194487397abc134c4368",
+     "shows": [
+      "#extension"
+     ]
+    },
+    {
+     "file": "phone-expanded-06.png",
+     "y0": 12000,
+     "y1": 14400,
+     "sha256": "4211166050ac9cee10d59c5dad2833d08e74460bf69463699b89df2b791532e3",
+     "shows": [
+      "#extension",
+      "#reproduction"
+     ]
+    },
+    {
+     "file": "phone-expanded-07.png",
+     "y0": 14400,
+     "y1": 16800,
+     "sha256": "67845b850c6152024f9115bcec70c6e5eae8d2dd719638e9f21b0cf097028580",
+     "shows": [
+      "#reproduction",
+      "#methods"
+     ]
+    },
+    {
+     "file": "phone-expanded-08.png",
+     "y0": 16800,
+     "y1": 19200,
+     "sha256": "62f599f6136cd902b74087fc4641c52e1aedad066f273c4302d58c39632de0f9",
+     "shows": [
+      "#methods",
+      "#evidence"
+     ]
+    },
+    {
+     "file": "phone-expanded-09.png",
+     "y0": 19200,
+     "y1": 21600,
+     "sha256": "aa17b4ea79b9eb658a156fb4ae6743db2a2296613b4e7be5ec4baf54490220a9",
+     "shows": [
+      "#evidence"
+     ]
+    },
+    {
+     "file": "phone-expanded-10.png",
+     "y0": 21600,
+     "y1": 24000,
+     "sha256": "bf27208b6eca770d80e948c6abc535f3370ebdee5169333c269fc456659098e2",
+     "shows": [
+      "#evidence"
+     ]
+    },
+    {
+     "file": "phone-expanded-11.png",
+     "y0": 24000,
+     "y1": 26400,
+     "sha256": "70f25084ca87904e0d38b995765e80767285c6d60b179642145c6328d721697e",
+     "shows": [
+      "#evidence"
+     ]
+    },
+    {
+     "file": "phone-expanded-12.png",
+     "y0": 26400,
+     "y1": 28800,
+     "sha256": "cc0c54ba6f66c3b501cb97f3f5de97c17dd8ee650c8ea3d2024f560764198de8",
+     "shows": [
+      "#evidence"
+     ]
+    },
+    {
+     "file": "phone-expanded-13.png",
+     "y0": 28800,
+     "y1": 31200,
+     "sha256": "833b65ea003ad14b3b1a2332c0cf45838589d9cc761871e935c2a11bb9dcd71f",
+     "shows": [
+      "#evidence"
+     ]
+    },
+    {
+     "file": "phone-expanded-14.png",
+     "y0": 31200,
+     "y1": 33600,
+     "sha256": "c46c3d019fba943908f5999661ba7f48bcd5e6af044349fbf295fe1518eac535",
+     "shows": [
+      "#evidence"
+     ]
+    },
+    {
+     "file": "phone-expanded-15.png",
+     "y0": 33600,
+     "y1": 36000,
+     "sha256": "f91478f9c9799318d888d7f994dc8c19a6eac0dc5507a64bba7d1c6c8c8b25b3",
+     "shows": [
+      "#evidence"
+     ]
+    },
+    {
+     "file": "phone-expanded-16.png",
+     "y0": 36000,
+     "y1": 38400,
+     "sha256": "dbf23f1687b380d3d9a0d991a3bad31ca025e765538104fda8b4bb6381801c69",
+     "shows": [
+      "#evidence"
+     ]
+    },
+    {
+     "file": "phone-expanded-17.png",
+     "y0": 38400,
+     "y1": 40511,
+     "sha256": "37534e00f1d62c314e3f87a43216fd6ce22c0c1f1da175cf8b09e8d82eb1731a",
+     "shows": [
+      "#evidence",
+      "#claims-list > li:last-child",
+      "#sources",
+      ".site-footer"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "tablet-text-200",
+   "viewport_width": 768,
+   "segment_height": 4000,
+   "text_percent": 200,
+   "all_disclosures_open": false,
+   "page_height": 13347,
+   "segments_distinct": true,
+   "covers_page": true,
+   "landmarks": [
+    {
+     "selector": "#application",
+     "found": true,
+     "top": 4313,
+     "bottom": 11799
+    },
+    {
+     "selector": "#extension",
+     "found": true,
+     "top": 11799,
+     "bottom": 12113
+    },
+    {
+     "selector": "#reproduction",
+     "found": true,
+     "top": 12113,
+     "bottom": 12411
+    },
+    {
+     "selector": "#methods",
+     "found": true,
+     "top": 12411,
+     "bottom": 12552
+    },
+    {
+     "selector": "#evidence",
+     "found": true,
+     "top": 12552,
+     "bottom": 12753
+    },
+    {
+     "selector": "#claims-list > li:last-child",
+     "found": true,
+     "top": 55947,
+     "bottom": 56968
+    },
+    {
+     "selector": "#sources",
+     "found": true,
+     "top": 12753,
+     "bottom": 12895
+    },
+    {
+     "selector": ".site-footer",
+     "found": true,
+     "top": 12991,
+     "bottom": 13347
+    }
+   ],
+   "segments": [
+    {
+     "file": "tablet-text-200-01.png",
+     "y0": 0,
+     "y1": 4000,
+     "sha256": "69191357e0a5d6a55a80d193ab5b1a2528406bb8b3ca7b4f59fa35fe21db0fd0",
+     "shows": []
+    },
+    {
+     "file": "tablet-text-200-02.png",
+     "y0": 4000,
+     "y1": 8000,
+     "sha256": "245246c5c05d93baa9b440f6e2feebb6b3f7efa5c8eb01fb37b205935b7a31d0",
+     "shows": [
+      "#application"
+     ]
+    },
+    {
+     "file": "tablet-text-200-03.png",
+     "y0": 8000,
+     "y1": 12000,
+     "sha256": "5763719584bac1e692122ed0b609c14b70e2c4feaa3ab550e7f5f7996718afa7",
+     "shows": [
+      "#application",
+      "#extension"
+     ]
+    },
+    {
+     "file": "tablet-text-200-04.png",
+     "y0": 12000,
+     "y1": 13347,
+     "sha256": "48d0c3334790c1ffb62bc9b42651b250bf319caf60b3730b8def5dcb7444d435",
+     "shows": [
+      "#extension",
+      "#reproduction",
+      "#methods",
+      "#evidence",
+      "#sources",
+      ".site-footer"
+     ]
+    }
+   ]
+  },
+  {
+   "name": "phone-text-250",
+   "viewport_width": 390,
+   "segment_height": 4000,
+   "text_percent": 250,
+   "all_disclosures_open": false,
+   "page_height": 13380,
+   "segments_distinct": true,
+   "covers_page": true,
+   "landmarks": [
+    {
+     "selector": "#application",
+     "found": true,
+     "top": 9777,
+     "bottom": 10411
+    },
+    {
+     "selector": "#extension",
+     "found": true,
+     "top": 10411,
+     "bottom": 10977
+    },
+    {
+     "selector": "#reproduction",
+     "found": true,
+     "top": 10977,
+     "bottom": 11592
+    },
+    {
+     "selector": "#methods",
+     "found": true,
+     "top": 11592,
+     "bottom": 11848
+    },
+    {
+     "selector": "#evidence",
+     "found": true,
+     "top": 11848,
+     "bottom": 12166
+    },
+    {
+     "selector": "#claims-list > li:last-child",
+     "found": true,
+     "top": 128022,
+     "bottom": 130721
+    },
+    {
+     "selector": "#sources",
+     "found": true,
+     "top": 12166,
+     "bottom": 12423
+    },
+    {
+     "selector": ".site-footer",
+     "found": true,
+     "top": 12543,
+     "bottom": 13380
+    }
+   ],
+   "segments": [
+    {
+     "file": "phone-text-250-01.png",
+     "y0": 0,
+     "y1": 4000,
+     "sha256": "119e053d700dd4f0a1fc7cc39481e23427570a78b395109e17735c3957ff1e38",
+     "shows": []
+    },
+    {
+     "file": "phone-text-250-02.png",
+     "y0": 4000,
+     "y1": 8000,
+     "sha256": "ef18c9539b268df3d3e21254b42c2e32e5bef62fee12fb6453e3f6ae3886cf17",
+     "shows": []
+    },
+    {
+     "file": "phone-text-250-03.png",
+     "y0": 8000,
+     "y1": 12000,
+     "sha256": "4b6ac85236c55877361de8eb7a5c53da1f2bbffe10ba6f04ff7a7cc20815af98",
+     "shows": [
+      "#application",
+      "#extension",
+      "#reproduction",
+      "#methods",
+      "#evidence"
+     ]
+    },
+    {
+     "file": "phone-text-250-04.png",
+     "y0": 12000,
+     "y1": 13380,
+     "sha256": "23abff95aaea4202645d0165b3e3f9971e530f2e17099763479a5709178a5555",
+     "shows": [
+      "#evidence",
+      "#sources",
+      ".site-footer"
+     ]
+    }
+   ]
+  }
+ ],
+ "rendered": "qa/rendered/index.html (desktop, every disclosure open; .slip .pos, .ptrs and <wbr> removed)",
+ "passed": true
+}

@@ -1,0 +1,25 @@
+{
+ "label": "protocol",
+ "sealed_at": "2026-12-01T01:32:47+0530",
+ "files": {
+  "PROTOCOL.md": "88d143fcc03dffa272dc64a8d735048bfdfd46b2a7f30f6f8e2af076c4ed4a2b",
+  "environment/chat_templates.json": "2a7609bd118271d7a4ca61f3bdda8ac685913c711a79c350ccd52223d42d1672",
+  "environment/inputs.lock.json": "2c0d138f61f4e5e4862d905642a64550b8dfe6b17d2fd925d8263ebe3d3d3236",
+  "environment/pyproject.toml": "c786d982b74fd2ae687ba90ca8fb5ee633709abbc2619f057f69179f6e5bb99f",
+  "environment/uv.lock": "6ed769b26733654a9b9753dbc1164f3185b1fee73411593e54e6e7fda82eba23",
+  "scripts/dev_pipeline.sh": "deaa24d1f1bb20811308330805b234d4e36e3be9f2250e5719e2a54818b690f9",
+  "scripts/fetch_inputs.py": "9864805881ec6f7edfce7244dcf4bea4e380b454f3e2343db77709131ad3dea7",
+  "scripts/render_templates.py": "18efa3efbf0018be922fb73c7e835e1e9f0b7270d37261483e0e6d8332e05601",
+  "scripts/run_analysis.py": "adb6d61a63ea805b319e894064e6df55f896dbe28fd54d3fee12c591e6e606e4",
+  "scripts/run_labels.py": "582a7437fe426a6c02a547cfc09142b24db2da553ee92820290e7555f9ef8e63",
+  "src/chainerr/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/chainerr/analysis.py": "428df9cc6bbadc66843806978d6313a01a4afdef4e93ce12ce53dce01c354935",
+  "src/chainerr/chain.py": "61eed27694e38b3630c4e7fd8c1ba12bed3ad16cf53094fdcc68f5732ba6ba9f",
+  "src/chainerr/data.py": "e25c7d85d29d2076a273e212493ef57502509735e37ba19a6d5812d3e7c5a33c",
+  "src/chainerr/label.py": "869ff65c37a71d7374b601c40612f734d71ca63c6f5f24c9a5940f1e481014d4",
+  "src/chainerr/metrics.py": "e50514f304d197a5a8a02aa8455f374d55d62fb67e0869a8bbd3f21393b6ceec",
+  "src/chainerr/prompts.py": "a786db732d0ac1718f9b739f8dd7b6dbb90337eafd504df51df29fa6784a527c",
+  "tests/test_chain.py": "4cfe0d1f0e47cbac6ef590e6be07c817bcb724c5d4bcb81dbeaecd11e247ad0e",
+  "tests/test_runners.py": "1e76ada42ee8cd1919c033c596d45ec267c11bde8e014bf60c5560a62e6e2600"
+ }
+}
